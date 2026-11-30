@@ -239,11 +239,12 @@ def format_macro_event_text(event_text):
 
     return text
 
-def generate_html_dashboard(df):
+def generate_html_dashboard(df, dedup=False):
     print("🎨 스케줄 대시보드 HTML 파일 생성 중...")
     
-    # 동일 날짜 SBERT 임베딩 중복 정제
-    df = deduplicate_schedules_by_embedding(df, threshold=0.70)
+    # 동일 날짜 SBERT 임베딩 중복 정제 (필요한 경우에만 수행)
+    if dedup:
+        df = deduplicate_schedules_by_embedding(df, threshold=0.70)
     
     update_time = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     today_dt = datetime.today()
@@ -381,52 +382,46 @@ def generate_html_dashboard(df):
         try:
             df_vip = pd.read_csv(vip_csv_path)
             
-            # 의미적 중복 데이터 정제 및 병합 (이중 필터링 도입)
+            # 의미적 중복 데이터 정제 및 병합 (배치 텐서 연산으로 초고속 처리)
             from sentence_transformers import SentenceTransformer, util
             import torch
             embed_model = SentenceTransformer('jhgan/ko-sroberta-multitask')
             
-            keep_indices = []
-            seen_issues = []
-            
-            def is_semantic_duplicate(text1, text2, embed_model, threshold_high=0.70, threshold_low=0.55):
-                try:
-                    emb1 = embed_model.encode(text1, convert_to_tensor=True)
-                    emb2 = embed_model.encode(text2, convert_to_tensor=True)
-                    sim = float(util.cos_sim(emb1, emb2)[0][0])
-                except Exception as e:
-                    print(f"      ⚠️ 임베딩 유사도 연산 에러: {e}")
-                    return False
-                
-                if sim >= threshold_high:
-                    return True
-                
-                if sim >= threshold_low:
-                    import re
-                    words1 = set([w for w in re.findall(r'[가-힣a-zA-Z0-9]{2,}', text1)])
-                    words2 = set([w for w in re.findall(r'[가-힣a-zA-Z0-9]{2,}', text2)])
-                    common_words = words1.intersection(words2)
-                    core_keywords = {'젠슨', '황', '엔비디아', '새만금', '한일', '국방', '방산', '안보', '회동', '방한', '투자', 'MOU', '골프', '정상'}
-                    overlapping_cores = common_words.intersection(core_keywords)
-                    
-                    if len(common_words) >= 3 or len(overlapping_cores) >= 1:
-                        return True
-                return False
-            
+            valid_indices = []
+            valid_texts = []
             for idx, row in df_vip.iterrows():
                 issue_text = str(row.get('issue', '')).strip()
-                if not issue_text or issue_text == "N/A":
-                    continue
-                
-                is_dupe = False
-                for seen_issue in seen_issues:
-                    if is_semantic_duplicate(issue_text, seen_issue, embed_model):
-                        is_dupe = True
-                        break
-                
-                if not is_dupe:
-                    keep_indices.append(idx)
-                    seen_issues.append(issue_text)
+                if issue_text and issue_text != "N/A":
+                    valid_indices.append(idx)
+                    valid_texts.append(issue_text)
+            
+            keep_indices = []
+            if valid_texts:
+                try:
+                    vip_embs = embed_model.encode(valid_texts, convert_to_tensor=True)
+                    sim_mat = util.cos_sim(vip_embs, vip_embs)
+                    core_keywords = {'젠슨', '황', '엔비디아', '새만금', '한일', '국방', '방산', '안보', '회동', '방한', '투자', 'MOU', '골프', '정상'}
+                    kept_pos = []
+                    for i in range(len(valid_texts)):
+                        is_dupe = False
+                        for j in kept_pos:
+                            sim = float(sim_mat[i][j])
+                            if sim >= 0.70:
+                                is_dupe = True
+                                break
+                            if sim >= 0.55:
+                                words1 = set(re.findall(r'[가-힣a-zA-Z0-9]{2,}', valid_texts[i]))
+                                words2 = set(re.findall(r'[가-힣a-zA-Z0-9]{2,}', valid_texts[j]))
+                                common_words = words1.intersection(words2)
+                                if len(common_words) >= 3 or len(common_words.intersection(core_keywords)) >= 1:
+                                    is_dupe = True
+                                    break
+                        if not is_dupe:
+                            kept_pos.append(i)
+                            keep_indices.append(valid_indices[i])
+                except Exception as e:
+                    print(f"      ⚠️ 임베딩 유사도 연산 에러: {e}")
+                    keep_indices = valid_indices
             
             df_vip_cleaned = df_vip.loc[keep_indices]
             
