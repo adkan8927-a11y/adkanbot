@@ -1,0 +1,116 @@
+{
+  "scr_date": "2026-12-02",
+  "trade_date": "2026-12-02 (진입예정)",
+  "results": {
+    "1": [
+      {
+        "code": "011070",
+        "name": "LG이노텍",
+        "close": 310000,
+        "amount": 54252170000,
+        "change_rate": -1.43,
+        "support_ma": "3일선",
+        "sawitgam": false,
+        "is_adk_top1": false,
+        "frgn_20": 0.0,
+        "orgn_20": 0.0,
+        "reason": "과거 2026-11-30 기준봉 후 현재 3일선 지지"
+      },
+      {
+        "code": "006800",
+        "name": "미래에셋증권",
+        "close": 25400,
+        "amount": 42294022600,
+        "change_rate": -1.93,
+        "support_ma": "3일선",
+        "sawitgam": false,
+        "is_adk_top1": false,
+        "frgn_20": 0.0,
+        "orgn_20": 0.0,
+        "reason": "과거 2026-11-27 기준봉 후 현재 3일선 지지"
+      },
+      {
+        "code": "000650",
+        "name": "천일고속",
+        "close": 200000,
+        "amount": 3092400000,
+        "change_rate": 0.76,
+        "support_ma": "3일선",
+        "sawitgam": true,
+        "is_adk_top1": false,
+        "frgn_20": 0.0,
+        "orgn_20": 0.0,
+        "reason": "🚨[매물대 저항] 과거 2026-11-26 기준봉 후 현재 3일선 지지"
+      }
+    ],
+    "2": [
+      {
+        "code": "030210",
+        "name": "다올투자증권",
+        "close": 3820,
+        "amount": 4815763220,
+        "change_rate": 0.53,
+        "support_ma": "5일선",
+        "sawitgam": false,
+        "is_adk_top1": false,
+        "frgn_20": 0.0,
+        "orgn_20": 0.0,
+        "reason": "과거 2026-11-24 매집봉 ➔ 240일선 근접 지지 (+0.11%)"
+      },
+      {
+        "code": "008700",
+        "name": "아남전자",
+        "close": 1329,
+        "amount": 449183394,
+        "change_rate": -1.34,
+        "support_ma": "5일선",
+        "sawitgam": false,
+        "is_adk_top1": false,
+        "frgn_20": 0.0,
+        "orgn_20": 0.0,
+        "reason": "과거 2026-11-16 매집봉 ➔ 240일선 근접 지지 (+2.34%)"
+      },
+      {
+        "code": "007540",
+        "name": "샘표",
+        "close": 47000,
+        "amount": 192841000,
+        "change_rate": 0.97,
+        "support_ma": "5일선",
+        "sawitgam": false,
+        "is_adk_top1": false,
+        "frgn_20": 0.0,
+        "orgn_20": 0.0,
+        "reason": "과거 2026-11-03 매집봉 ➔ 240일선 근접 지지 (-2.04%)"
+      },
+      {
+        "code": "013700",
+        "name": "까뮤이앤씨",
+        "close": 1345,
+        "amount": 76624650,
+        "change_rate": -1.54,
+        "support_ma": "5일선",
+        "sawitgam": false,
+        "is_adk_top1": false,
+        "frgn_20": 0.0,
+        "orgn_20": 0.0,
+        "reason": "과거 2026-10-12 매집봉 ➔ 240일선 근접 지지 (-1.73%)"
+      }
+    ],
+    "3": [
+      {
+        "code": "018880",
+        "name": "한온시스템",
+        "close": 3685,
+        "amount": 42602259205,
+        "change_rate": 5.89,
+        "support_ma": "5일선",
+        "sawitgam": false,
+        "is_adk_top1": false,
+        "frgn_20": -21441000000.0,
+        "orgn_20": 11845000000.0,
+        "reason": "52주 고점 대비 (62.0%) ➔ 20일 메이저 수급 100억+ 유입 ➔ 없음 지지 안착"
+      }
+    ]
+  }
+}
