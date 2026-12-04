@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-12-04 장후 시황 리포트</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #4f46e5;
+            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --font-outfit: 'Outfit', 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            line-height: 1.75;
+            padding: 3rem 1.5rem;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.06) 0%, transparent 40%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1rem;
+            background: #e0e7ff;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #c7d2fe;
+            transform: translateX(-3px);
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.2s ease;
+        }
+
+        .back-btn:hover svg {
+            transform: translateX(-2px);
+        }
+
+        h1 {
+            font-family: var(--font-outfit);
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        h2 {
+            font-family: var(--font-outfit);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-family: var(--font-outfit);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e1b4b;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-left: 0.8rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        blockquote {
+            background: #f1f5f9;
+            border-left: 4px solid #6366f1;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        blockquote p {
+            margin-bottom: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.92rem;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            border: 1px solid #cbd5e1;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 0.85rem 1rem;
+            border-bottom: 2px solid #cbd5e1;
+            text-align: left;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        tr:hover td {
+            background: #eef2ff;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+            margin: 1.2rem 0;
+        }
+
+        ul {
+            margin-bottom: 1.5rem;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 1.5rem;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        li a {
+            color: #4f46e5;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-block;
+            margin-bottom: 0.3rem;
+        }
+
+        li a:hover {
+            color: #4338ca;
+            text-decoration: underline;
+        }
+
+        li p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-left: 0.5rem;
+            display: inline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 2.5rem 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #334155;
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-btn">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            대시보드로 돌아가기
+        </a>
+        
+        <h1>금일 부각된 뉴스</h1>
+<blockquote>
+<p>수집 시간: 2026-12-04 15:30 ~ 2026-12-04 21:30</p>
+</blockquote>
+<h3>경제 일반</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/056/0012307144?sid=101">［시사플랫폼］ “한은, 금리 인상은 불가피한 조치라고 판단…내년 초 한...</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/215/0001275054?sid=101">［매크로 인사이트］ “장기채는 지금 절대 사지 마세요”…한은 3.75% 인상...</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/009/0005773540?sid=101">美 고용 탄탄, 금리인상 유력</a></li>
+<li><a href="https://www.wikileaks-kr.org/news/articleView.html?idxno=195814">［증권 NOW］ 한국투자증권·NH투자증권·삼성증권</a></li>
+<li><a href="https://www.hanyangeconomy.com/news/articleView.html?idxno=80107">［마감시황］ 코스피, '오픈AI 쇼크'·외국인 매도 폭탄에 5.01% 급락…5240...</a></li>
+<li><a href="https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065600900550227">［인터뷰］ 김동익 NH투자증권 100세시대연구소장 “퇴직연금시장, 적립금...</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/015/0005362155?sid=101">오픈AI 성장정체 우려에 휘청…코스피·코스닥 매도 사이드카</a></li>
+</ul>
+<h3>부동산</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/047/0002538384?sid=100">경기도 전세 매물 1년새 33% 급감… 집값보다 더 오른 전셋값</a></li>
+<li><a href="http://www.financialreview.co.kr/news/articleView.html?idxno=46890">현대건설, 압구정3구역 재건축 사업 수주...도시정비사업 '사상 최대' 규...</a></li>
+<li><a href="http://www.enewstoday.co.kr/news/articleView.html?idxno=2500826">서울 집값 140주 상승세 꺾였다···'세금·금리 인상' 먹혔나</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/015/0005362078?sid=102">추미애, 정부에 전월세 정책 보완 건의…경기도 전세 매물 33% 급감</a></li>
+<li><a href="https://weekly.hankooki.com/news/articleView.html?idxno=7196984">［함영진의 부동산화수분］ 내년 주택시장은?…'구매력·임대차시장' 주목</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/011/0004689551?sid=101">［단독］ 새마을금고, 정기예금 유동화증권 발행 첫 추진 ［시그널］</a></li>
+<li><a href="http://www.econonews.co.kr/news/articleView.html?idxno=448220">하나금융, 하나생명 남궁원·하나저축은행 양동원 사장 연임 추천</a></li>
+</ul>
+<h3>국제 - 미국</h3>
+<ul>
+<li><a href="https://www.seoulfn.com/news/articleView.html?idxno=644984">［미리보는 FOMC］ 빅스텝 가능성 낮아졌지만 매파 기조 불변</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/011/0004689620?sid=104">블랙아웃 기간인데…트럼프, 워시 통화 공개하며 금리인하 압박</a></li>
+</ul>
+<h3>국제 - 그외</h3>
+<ul>
+<li><a href="https://www.asiatime.co.kr/article/20261204500290">SK증권 "전력 투자, 발전 설비서 송배전 계통으로 이동"</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/052/0002442227?sid=104">중국에 팔린 엔비디아 칩...이란의 미군 기지 공격에 사용?</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/018/0006420392?sid=101">［이정훈의 크립토네이션］ 국경 넘는 거래소 경쟁, 정책은 우물 안</a></li>
+</ul>
+<h3>원자재</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/011/0004689597?sid=101">한 돈 100만원 넘게 주고 샀는데 “나 어쩌면 좋아”…알고보니 수익률...</a></li>
+</ul>
+<h3>정부정책</h3>
+<ul>
+<li><a href="https://www.nspna.com/news/?mode=view&amp;newsid=839238">［오늘의 행정 일기］이상일 용인특례시장,경희대서 ‘용인의 오늘과 내일...</a></li>
+<li><a href="https://biz.newdaily.co.kr/site/data/html/2026/12/04/2026120450089.html">3.2조 송금하고도 '깜깜이' … 대미투자 1호부터 흔들린 통제권, 최대 2...</a></li>
+<li><a href="https://www.newspim.com/news/view/20261204001111">금융권, 기후리스크 관리 범위 넓힌다…여신·보험 업무에도 반영</a></li>
+<li><a href="https://weekly.hankooki.com/news/articleView.html?idxno=7197375">방송통신전파진흥원, 정책학회 동계학술대회 '특별세션' 개최</a></li>
+<li><a href="http://www.queen.co.kr/news/articleView.html?idxno=467435">정부, 수출 1조 달러 시대 선언…"제품 수출 넘어 함께 성장하는 무역으...</a></li>
+</ul>
+<h3>반도체</h3>
+<ul>
+<li><a href="https://www.theguru.co.kr/news/article.html?no=110494">［영상］ 中 창신메모리, 32Gb DDR5 양산 돌입…삼성·SK 진짜 비상 걸렸나...</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/092/0002448357?sid=105">인텔, 'EMIB-T' 내년 양산 본격화...메모리 빅3와 검증 완료</a></li>
+<li><a href="https://hbnpress.com/news/view/1065588092134293">800조 호남 반도체 클러스터 시동 2030년 첫 양산 목표…광주 군공항 터...</a></li>
+<li><a href="https://www.econovill.com/news/articleView.html?idxno=759690">돌아온 '인텔맨' 이석희… HBM 신화, 패키징으로 이어간다</a></li>
+<li><a href="https://www.econovill.com/news/articleView.html?idxno=759647">인텔 파운드리, 대형 AI 패키지 로드맵 발표 "비교 대상 없다"</a></li>
+<li><a href="https://www.siminilbo.co.kr/news/newsview.php?ncode=1160272613927142">이상일 용인특례시장, 경희대서 청년정책·반도체 산업 특강</a></li>
+<li><a href="https://www.dongponews.net/news/articleView.html?idxno=62097">젠슨황 스캔들로 격화되는 미·중 AI전쟁…중국 반도체 숨통 옥죈다</a></li>
+</ul>
+<h3>자동차</h3>
+<ul>
+<li><a href="http://www.4th.kr/news/articleView.html?idxno=2123438">［4th-Infra］ "무인 자율주행 시대…사고책임 법·보험체계 재정비해야"</a></li>
+<li><a href="https://sateconomy.co.kr/news/view/1065613346481307">따라잡기 버거운 중국 배터리....K-배터리, 중국 외 시장서도 점유율 간...</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/025/0003570222?sid=101">美서 무인택시 시작한 현대차…'내 차 자율주행' 2++는 왜 늦어지나</a></li>
+<li><a href="https://daily.hankooki.com/news/articleView.html?idxno=1432458">치열한 집안싸움…현대차-기아, 올해 내수 격차 1만8000여 대</a></li>
+<li><a href="https://www.polinews.co.kr/news/articleView.html?idxno=750020">삼성SDI, 美서 LFP 배터리 ESS 첫 출하···전기차 넘어 사업 다변화</a></li>
+<li><a href="https://www.greened.kr/news/articleView.html?idxno=356511">'2조→2.6조' 현대차 울산EV공장, 몸값 6천억 뛴 이유</a></li>
+<li><a href="https://www.econovill.com/news/articleView.html?idxno=759695">울산에서 확인한 현대차의 '저력'</a></li>
+</ul>
+<h3>이차전지</h3>
+<ul>
+<li><a href="http://www.fieldnews.kr/news/articleView.html?idxno=33673">배터리 3사, 전기차 라인 전환해 올해 美 ESS 수조원 계약…전력망 환경...</a></li>
+<li><a href="https://www.woodkorea.co.kr/news/articleView.html?idxno=93015">"만들 땐 액체, 쓸 땐 고체"… 서울대 연구팀, 5900회 충전 거뜬한 전고...</a></li>
+</ul>
+<h3>전력 / 에너지</h3>
+<ul>
+<li><a href="https://www.wikileaks-kr.org/news/articleView.html?idxno=195813">美전력망 투자 문턱 낮아진다…LS일렉트릭, 북미 사업 가속페달</a></li>
+<li><a href="https://www.esgeconomy.com/news/articleView.html?idxno=17652">EU '탄소 제거 및 탄소 농업' 탄소 크레딧 계약 규모 1.2억유로</a></li>
+<li><a href="https://www.womentimes.co.kr/news/articleView.html?idxno=108545">방산·원전·조선업계, 수주 릴레이...2027년에도 호조세 전망</a></li>
+<li><a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4028484">구자균 LS일렉트릭 회장, 북미 집중 전략 결실…수주잔고 7조원 돌파</a></li>
+<li><a href="http://www.hansbiz.co.kr/news/articleView.html?idxno=890634">세계 전력시장 판도 뒤집힌다…2034년 태양광, 석탄 추월</a></li>
+<li><a href="https://www.techm.kr/news/articleView.html?idxno=158084">［탄소중립과 혁신V］ (14)재생에너지 100GW 시대, 전력망은 준비됐는가</a></li>
+<li><a href="https://www.topdaily.kr/articles/113329">［기업 Check!］ ［가온전선］ 성장 속 커진 차입 부담…북미 이익창출력으...</a></li>
+</ul>
+<h3>AI / 로봇</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/469/0000969606?sid=101">［현장］ 로봇팔이 부품 체결하고 사람이 검수… 미래 여는 현대차 EV공장</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/123/0002395510?sid=104">머스크 "테슬라 미래 매출 80%는 로봇"…전기차 넘어 AI 기업으로</a></li>
+<li><a href="https://kr.aving.net/news/articleView.html?idxno=1817840">온디바이스 AI 경쟁, 수출 성과로 번진다… 딥엑스 'DX-M1' 앞세워 200만...</a></li>
+<li><a href="https://kr.aving.net/news/articleView.html?idxno=1817818">［CES 2027 혁신상 수상 특집］ 인공지능(Artificial Intelligence) 부문 ①...</a></li>
+<li><a href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=720681">［데일리픽］ 일론 머스크 "비트코인, 당분간 안전" 속뜻은…테슬라 'AI4.5...</a></li>
+<li><a href="http://www.hansbiz.co.kr/news/articleView.html?idxno=889901">한컴, AI로 일하는 방식 바꿨다…경영혁신 국무총리상</a></li>
+<li><a href="http://www.biztribune.co.kr/news/articleView.html?idxno=363825">SK AX, 제조AI·현장 중심 조직 강화…고객사 AX 가속화</a></li>
+</ul>
+<h3>IT / 신기술</h3>
+<ul>
+<li><a href="https://www.insightkorea.co.kr/news/articleView.html?idxno=260593">양자컴퓨터주 이틀째 급등…美 암호체계 전환에 보안주 강세</a></li>
+<li><a href="https://www.boannews.com/news/articleView.html?idxno=147786">［한국정보보호학회 칼럼］ '지금 수확해 나중에 해독'하는 양자 위협... ...</a></li>
+<li><a href="https://www.venturesquare.net/1134203/">지니더바틀 조윤수 대표, K-키즈 뷰티 20개국 수출 성과…성평등가족부...</a></li>
+<li><a href="https://www.kbmaeil.com/article/20261204500198">정부, 기업용 양자내성암호 전환 지침 마련</a></li>
+<li><a href="https://www.moneystorm.kr/news/articleView.html?idxno=9227">［특징주］ 미국발 양자암호 호재도 역부족…급락장에 양자컴·보안주 '널...</a></li>
+<li><a href="http://www.popcornnews.net/news/articleView.html?idxno=142880">LG디스플레이, 강태욱 상무 무역의 날 철탑산업훈장 수훈…OLED 수출 확...</a></li>
+<li><a href="https://www.smartbizn.com/news/articleView.html?idxno=161605">출석·퀴즈로 매일 접속···앱테크 앞세운 카드사 플랫폼 주도권 경쟁</a></li>
+</ul>
+<h3>BIO / 의료AI</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/296/0000108203?sid=102">비만치료제 열풍에 가려진 당뇨병 환자⋯“GLP-1 계열 혁신신약 건보 적...</a></li>
+<li><a href="https://www.medigatenews.com/news/2359306802">보건복지부·진흥원, 원격중환자실 협력 네트워크 사업 성과보고회 개최</a></li>
+<li><a href="https://www.kpanews.co.kr/news/articleView.html?idxno=550732">위고비·마운자로 반년 처방 186만건…안전관리 강화해야</a></li>
+<li><a href="http://www.dailysmart.co.kr/news/articleView.html?idxno=133662">한국바이오협회, 바이오경제 전망 세미나 개최…미래 성장동력 모색</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/018/0006420531?sid=105">암 치료 후보물질 찾고 의사 진료 돕는다…구글, 의료 AI 확대</a></li>
+<li><a href="https://www.polinews.co.kr/news/articleView.html?idxno=750024">대웅제약 '씽크' 2만 병상 돌파···AI 병상 모니터링 확산 시험대</a></li>
+<li><a href="https://it.donga.com/110075/">SBA “DIPS 글로벌 밋업 in 아세안 성과 속속…초격차 스타트업 해외 진...</a></li>
+</ul>
+<h3>조선 / 해운</h3>
+<ul>
+<li><a href="https://www.ksg.co.kr/news/main_newsView.jsp?pNum=148658">HD한국조선해양, 아시아서 1조 규모 LNG운반선 수주</a></li>
+<li><a href="https://www.businesspost.co.kr/BP?command=article_view&amp;num=453747">중국 조선업 수주 급증에 고부가가치선까지 추격, HD현대·한화오션·삼...</a></li>
+<li><a href="https://weeklytrade.co.kr/news/view.html?section=1&amp;category=3&amp;item=&amp;no=102647">［제63회 무역의 날-동탑산업훈장］ 최명수 | 한화오션 상무</a></li>
+<li><a href="https://www.wikileaks-kr.org/news/articleView.html?idxno=195781">HD현대, 가스운반선 전 세계 누적 발주 50% 점유…중국 추격 속 기술 우...</a></li>
+</ul>
+<h3>우주 / 항공</h3>
+<ul>
+<li><a href="https://www.polinews.co.kr/news/articleView.html?idxno=750021">KT, 5G 기지국을 센서로···드론 추적 넘어 6G 인프라 확장</a></li>
+<li><a href="https://www.kpinews.kr/newsView/1065592545639234">韓 통신시장 틈새 노리는 스타링크…가정용 반값 할인·해상용은 인상</a></li>
+</ul>
+<h3>코인 / STO</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/011/0004689604?sid=105">AI·양자컴에 비트코인 근간 뚫리나...해법은 ‘양자내성’ 전환</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/011/0004689606?sid=101">‘비트코인=디지털 금’ 신뢰 흔들...美 금리인상 땐 약세 길어질 듯</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/024/0000110109?sid=101">‘귀찮음’이 만든 이익이 흔들린다 ［AI 딥다이브］</a></li>
+<li><a href="http://coinreaders.com/275913">온체인 데이터 분석가 "이더리움(ETH)은 바닥, 비트코인(BTC)은 아직"</a></li>
+<li><a href="https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html">사상 최대 규모의 투항 이후 5만 달러 선 위협받는 비트코인</a></li>
+<li><a href="https://www.ajunews.com/view/20261204165839199">가상자산 과세까지 2년…민관 워킹그룹 이달 구성</a></li>
+<li><a href="https://www.gamevu.co.kr/news/articleView.html?idxno=62852">［게임뉴스］ 호요버스 및 스마일게이트 소식 외</a></li>
+</ul>
+<h3>IP / 엔터</h3>
+<ul>
+<li><a href="https://www.tfmedia.co.kr/news/article.html?no=209479">［AGF 2026］ 게임·애니메이션 넘어 콘텐츠 다변화…기업 간 협력 확대 모...</a></li>
+<li><a href="https://m.entertain.naver.com/article/109/0005649301">코르티스, 데뷔 1년 만에 세계가 주목하다…앨범 2장으로 이룬 ‘초고속...</a></li>
+<li><a href="https://m.entertain.naver.com/article/312/0000787566">제니는 'GTA 6', 아이브는 '배그'…K팝이 게임에 빠진 이유 ［TEN스타필드...</a></li>
+<li><a href="https://m.entertain.naver.com/article/468/0001285588">마시로·피프티피프티, ‘하이원 e스포츠 대상’ 축하무대 선다…K팝과...</a></li>
+</ul>
+<h3>건설 / 인프라</h3>
+<ul>
+<li><a href="https://gg.newdaily.co.kr/site/data/html/2026/12/04/2026120450262.html">용인특례시 이상일 시장 인구 150만 용인, 철도 지도를 다시 그리다</a></li>
+<li><a href="https://www.newsclaim.co.kr/news/articleView.html?idxno=3085653">용인특례시 6개 철도 사업 제5차 국가철도망 공청회 반영</a></li>
+</ul>
+<h3>국방 / 방산</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/015/0005362131?sid=100">韓·美 핵협의…北 비핵화 메시지 촉각</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/366/0001209542?sid=101">한미, 핵협의그룹 회의 7~8일 개최… 북핵 대응 강화 논의</a></li>
+<li><a href="https://www.ktv.go.kr/content/view?content_id=765089">다음 주 한미 NCG 개최···핵 억제·대응 태세 논의</a></li>
+</ul>
+<h3>정치</h3>
+<ul>
+<li><a href="https://weekly.hankooki.com/news/articleView.html?idxno=7196677">［신율 칼럼］ 與野 내부 갈등, 도가 지나치다</a></li>
+<li><a href="https://www.ntoday.co.kr/news/articleView.html?idxno=131391">민주당, 청년 대책 빠진 정년연장법 발의 하루 만에 선 긋기 속사정</a></li>
+<li><a href="https://www.slist.kr/news/articleView.html?idxno=787231">'김민석 일병 구하기' 李대통령 "尹계엄 확신…金 '미친' 예측에 대비"</a></li>
+</ul>
+<h3>M&amp;A / 주요 공시</h3>
+<ul>
+<li><a href="https://www.greened.kr/news/articleView.html?idxno=356525">와이엠씨, 자사주 50% 소각…"주주환원 지속적 확대"</a></li>
+<li><a href="https://www.newstopkorea.com/ko-kr/articles/49539">한투지주, 한 달 만에 한투증권에 5000억 추가 수혈</a></li>
+<li><a href="https://www.e-science.co.kr/news/articleView.html?idxno=141567">영풍 오너 일가 경영권 영향력 확대…전문경영인 체제와 책임론 사이</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/018/0006420406?sid=101">와이엠씨, 자사주 115만주 소각…올해 발행주식 5.91% 줄였다</a></li>
+<li><a href="https://news.dealsitetv.com/articles/179678">［증권 투데이］ 메리츠증권, 무료 수수료 후속 'Super365 플랜' 사전 신청...</a></li>
+</ul>
+<h3>기타</h3>
+<ul>
+<li><a href="https://www.meconomynews.com/news/articleView.html?idxno=204536">연말 앞두고 K뷰티 수출 성과 눈길... 중국 재도약에도 관심</a></li>
+<li><a href="https://it.donga.com/110080/">K-뷰티 B2B 마케팅 플랫폼 ‘슬록’, 중소 뷰티기업 해외 판로 개척 돕는...</a></li>
+<li><a href="http://www.bizwnews.com/news/articleView.html?idxno=154199">신한금융, CDP 기후변화 평가 'Leadership A' 획득…3년 연속</a></li>
+</ul>
+        
+        <footer>
+            <p>© 2026 Daily Stock News Crawler System. Powered by Gemini Pro & Antigravity AI.</p>
+        </footer>
+    </div>
+</body>
+</html>
