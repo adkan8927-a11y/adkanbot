@@ -5,5 +5,12 @@ __pycache__/
 local_schedule_*.log
 *.log
 
+# Cache & Scratch (GitHub Pages 1GB 용량 한도 방어 및 Rebase 충돌 방지)
+docs_cache/
+data_cache/
+scratch/
+*.pkl
+*.parquet
+
 # Security
 .env

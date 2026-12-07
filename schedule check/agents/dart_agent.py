@@ -1,6 +1,12 @@
+import os
 import OpenDartReader
 import re
 from datetime import datetime, timedelta
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".env"))
+except ImportError:
+    pass
 
 def clean_html(raw_html):
     """HTML/XML 태그 제거 및 공백 정제"""
@@ -124,7 +130,7 @@ def extract_dates_from_report(doc_text, report_nm):
 def get_dart_schedules():
     """DART 공시 일정 수집 및 핵심 미래 일정 정밀 추출"""
     print("📥 DART 공시 일정 및 미래 투자 일정 분석 중...")
-    api_key = '63cfc7d9c10a4c87a2e735d31f8ff4c4351207de'
+    api_key = os.environ.get("DART_API_KEY", "")
     
     try:
         dart = OpenDartReader(api_key)
@@ -224,7 +230,7 @@ if __name__ == "__main__":
     # 2026-06-25의 '레몬' 유상증자(20260625000509) 테스트
     print("\n--- 1. 레몬 유상증자 샘플 데이터 단독 테스트 ---")
     try:
-        dart = OpenDartReader('63cfc7d9c10a4c87a2e735d31f8ff4c4351207de')
+        dart = OpenDartReader(os.environ.get("DART_API_KEY", ""))
         doc = dart.document('20260625000509')
         if doc:
             doc_text = clean_html(doc)

@@ -32,11 +32,17 @@ except ImportError:
     from sentence_transformers import SentenceTransformer, util
     import torch
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".env"))
+except ImportError:
+    pass
+
 # ==========================================
-# [설정] 환경에 맞게 수정하세요.
+# [설정] 환경변수(.env)에서 API 키 로드
 # ==========================================
-NAVER_CLIENT_ID     = "pgpbMmGVrHyECNJtvIG1"
-NAVER_CLIENT_SECRET = "AJjwBxBc7f"
+NAVER_CLIENT_ID     = os.environ.get("NAVER_CLIENT_ID", "")
+NAVER_CLIENT_SECRET = os.environ.get("NAVER_CLIENT_SECRET", "")
 
 # 다른 에이전트와 동일하게 OpenAI 호환 엔드포인트 사용
 OLLAMA_URL  = "http://localhost:11434/v1/chat/completions"

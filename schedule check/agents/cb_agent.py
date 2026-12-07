@@ -4,6 +4,11 @@ from datetime import datetime
 from dateutil.relativedelta import relativedelta
 import time
 import os
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".env"))
+except ImportError:
+    pass
 
 def get_historical_cb_overhang():
     print("⏳ [CB 백필링 에이전트] 1년 전 DART CB 공시 스캔 중...")
@@ -16,8 +21,8 @@ def get_historical_cb_overhang():
     bgn_de = target_start.strftime("%Y%m%d")
     end_de = target_end.strftime("%Y%m%d")
     
-    # dart_agent.py와 동일한 DART API KEY 사용
-    DART_API_KEY = os.environ.get("DART_API_KEY", "63cfc7d9c10a4c87a2e735d31f8ff4c4351207de")
+    # dart_agent.py와 동일한 DART API KEY (.env) 사용
+    DART_API_KEY = os.environ.get("DART_API_KEY", "")
     
     try:
         import OpenDartReader

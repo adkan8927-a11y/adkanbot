@@ -35,8 +35,8 @@ ANALYTICS_CSV_PATH = os.path.join(BASE_DIR, "schedule check", "keyword_analytics
 OLLAMA_URL = "http://localhost:11434/v1/chat/completions"
 MODEL_NAME = "gemma4:e4b"
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-NAVER_CLIENT_ID = os.environ.get("NAVER_CLIENT_ID") or "pgpbMmGVrHyECNJtvIG1"
-NAVER_CLIENT_SECRET = os.environ.get("NAVER_CLIENT_SECRET") or "AJjwBxBc7f"
+NAVER_CLIENT_ID = os.environ.get("NAVER_CLIENT_ID", "")
+NAVER_CLIENT_SECRET = os.environ.get("NAVER_CLIENT_SECRET", "")
 
 def load_keywords():
     """키워드3.json 파일 로드"""

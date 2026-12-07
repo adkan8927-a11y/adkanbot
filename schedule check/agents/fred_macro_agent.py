@@ -1,7 +1,13 @@
+import os
 import requests
 from datetime import datetime, timedelta
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".env"))
+except ImportError:
+    pass
 
-API_KEY = "e7d85567b65d7dec6884a801bdf9af4c"
+API_KEY = os.environ.get("FRED_API_KEY", "")
 
 class FredMacroAgent:
     def __init__(self, api_key: str):
