@@ -1,5 +1,6 @@
 ﻿일자,종목코드,종목명,증권사,목표가상승률(%),리포트제목,PDF링크
 <<<<<<< HEAD
+<<<<<<< HEAD
 2026-12-10,009420,한올바이오파마,다올투자,13.24,,
 2026-12-10,009420,한올바이오파마,현대차,7.53,,
 2026-12-10,058610,에스피지,iM,6.25,레인보우로보틱스향 감속기 공급 업체,https://m.stock.naver.com/research/company/98706
@@ -10,6 +11,10 @@
 2026-12-09,064400,LG씨엔에스,한화투자,10.0,2027년 성장 동력의 다변화,https://m.stock.naver.com/research/company/98692
 =======
 >>>>>>> 49514baa (Build: Auto-update investment schedule database and dashboard)
+=======
+2026-12-09,267250,HD현대,흥국,22.22,,
+2026-12-09,064400,LG씨엔에스,한화투자,10.0,2027년 성장 동력의 다변화,https://m.stock.naver.com/research/company/98692
+>>>>>>> 3e588f74 (Build: Auto-update investment schedule database and dashboard)
 2026-12-08,181710,NHN,키움,32.14,AI 브레이크다운,https://m.stock.naver.com/research/company/98673
 2026-12-08,018260,삼성에스디에스,신영,29.63,,
 2026-12-08,011210,현대위아,다올투자,10.39,,
@@ -168,6 +173,7 @@
 2026-11-10,009420,한올바이오파마,다올투자,4.62,,
 2026-11-10,068270,셀트리온,메리츠,3.33,,
 2026-11-10,128940,한미약품,메리츠,2.82,,
+<<<<<<< HEAD
 2026-11-09,006360,GS건설,한국투자,96.3,,
 2026-11-09,375500,DL이앤씨,한국투자,44.0,,
 2026-11-09,028050,삼성E＆A,한국투자,42.86,,
@@ -183,3 +189,5 @@
 2026-11-09,251970,펌텍코리아,IBK투자,6.25,,
 2026-11-09,112610,씨에스윈드,교보,3.9,,
 >>>>>>> 49514baa (Build: Auto-update investment schedule database and dashboard)
+=======
+>>>>>>> 3e588f74 (Build: Auto-update investment schedule database and dashboard)
