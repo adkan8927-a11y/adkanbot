@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-12-18 장전 시황 리포트</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #4f46e5;
+            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --font-outfit: 'Outfit', 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            line-height: 1.75;
+            padding: 3rem 1.5rem;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.06) 0%, transparent 40%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1rem;
+            background: #e0e7ff;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #c7d2fe;
+            transform: translateX(-3px);
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.2s ease;
+        }
+
+        .back-btn:hover svg {
+            transform: translateX(-2px);
+        }
+
+        h1 {
+            font-family: var(--font-outfit);
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        h2 {
+            font-family: var(--font-outfit);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-family: var(--font-outfit);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e1b4b;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-left: 0.8rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        blockquote {
+            background: #f1f5f9;
+            border-left: 4px solid #6366f1;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        blockquote p {
+            margin-bottom: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.92rem;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            border: 1px solid #cbd5e1;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 0.85rem 1rem;
+            border-bottom: 2px solid #cbd5e1;
+            text-align: left;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        tr:hover td {
+            background: #eef2ff;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+            margin: 1.2rem 0;
+        }
+
+        ul {
+            margin-bottom: 1.5rem;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 1.5rem;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        li a {
+            color: #4f46e5;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-block;
+            margin-bottom: 0.3rem;
+        }
+
+        li a:hover {
+            color: #4338ca;
+            text-decoration: underline;
+        }
+
+        li p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-left: 0.5rem;
+            display: inline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 2.5rem 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #334155;
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-btn">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            대시보드로 돌아가기
+        </a>
+        
+        <h1>미리보는 뉴스</h1>
+<blockquote>
+<p>수집 시간: 2026-12-17 21:30 ~ 2026-12-18 04:30</p>
+</blockquote>
+<h3>경제 일반</h3>
+<ul>
+<li><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4450192">미 달러화 약세…엔화, '당국 개입 경계감'에 추가 강세</a></li>
+</ul>
+<h3>부동산</h3>
+<ul>
+<li><a href="https://www.ziksir.com/news/articleView.html?idxno=157061">［안중열 직썰］ 반쪽짜리 집값 안정, 토허제 손질이 해법이다</a></li>
+</ul>
+<h3>미중패권전쟁</h3>
+<ul>
+<li><a href="https://www.getnews.co.kr/news/articleView.html?idxno=891160">中 "미중 무역휴전 연장할 것…소통 강화·상호 우려 존중"</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/469/0000972154?sid=104">일본-대만 경제 협정 맺자...중국 "선 넘는 행동 중단하라" 발끈</a></li>
+</ul>
+<h3>국제 - 미국</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/421/0009352016?sid=104">미 연은 총재들, 물가 상승 장기화 경고…내년 추가 금리 인상 시사</a></li>
+<li><a href="https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html">유럽중앙은행(ECB), 영국의 예상 밖 금리 동결에 이어 연준을 따라 금리 인상 단행</a></li>
+<li><a href="https://www.jemin.com/news/articleView.html?idxno=852630">미국 연준(Fed), 1월 금리 인상 가능성 80.4%…10년물 국채금리 4.91%까지...</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/009/0005779575?sid=101">“연준, 백미러만 보고 운전중” 베선트 일침…긴축에 흔들리는 美경기</a></li>
+</ul>
+<h3>국제 - 유럽</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/374/0000550056?sid=101">잉글랜드은행, 기준금리 동결…"2월 추가 인상은 가능"</a></li>
+<li><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4450194">임기 막바지 ECB 총재, '절제된 매파' 색채…"중립금리, 파악 힘든 개념...</a></li>
+<li><a href="https://www.jemin.com/news/articleView.html?idxno=852615">유럽중앙은행(ECB), 기준금리 2.75%로 인상…올해 세 번째 긴축 단행</a></li>
+<li><a href="https://www.newspim.com/news/view/20261218000043">유럽증시, ECB 금리 인상·영란은행 동결 결정 소화하며 상승… 기술주...</a></li>
+</ul>
+<h3>반도체</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/015/0005367147?sid=104">트럼프의 엔비디아 구출작전…마이크론 실적 앞두고 월가 긴장［박신영의...</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/023/0004016094?sid=105">삼성·TSMC 투자 업은 美, AI 칩 설계 이어 생산까지 움켜쥔다</a></li>
+<li><a href="https://www.thefairnews.co.kr/news/articleView.html?idxno=98053">마이크론, 매출 356% 폭증 전망…메모리 슈퍼사이클 시험대</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/374/0000550065?sid=101">"엔비디아, GPU 임대 수익 배분 구체화…시간당 5달러 우선 수취"</a></li>
+<li><a href="http://www.kjdaily.com/article.php?aid=1797519931695801276">삼기·E8 상한가…반도체·정보보안주 강세</a></li>
+<li><a href="https://www.newspim.com/news/view/20261217001345">뉴욕증시 프리뷰, 美 주가지수 선물 일제히 상승…반도체주 반등에 나스...</a></li>
+<li><a href="https://www.thefairnews.co.kr/news/articleView.html?idxno=98035">［더페어 돋보기］ 반도체 투톱 위험프리미엄 2.5%p 상향…규제 우려속 밸...</a></li>
+</ul>
+<h3>자동차</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/011/0004694100?sid=110">［사설］ 자율주행 골든타임 2년, 규제 혁파에 전력 쏟아야</a></li>
+<li><a href="http://www.bizwnews.com/news/articleView.html?idxno=155672">［車산업 HOT 뉴스］ 기름 먹는 하마·좁은 뒷좌석…'뒤늦은 숙제' 풀어낸...</a></li>
+<li><a href="https://www.newscj.com/news/articleView.html?idxno=3458534">전남광주 자율주행차 내년 1월 200대 실증 운행… 택시업계와 협력</a></li>
+<li><a href="http://www.worktoday.co.kr/news/articleView.html?idxno=94000">정부, 자율주행차 3000대 투입…2028년 로보택시 전환 본격화</a></li>
+<li><a href="https://www.g-enews.com/view.php?ud=202612171531469198906806b77b_1">［김대호 진단］ 미국의 중국차 수입금지... 한국 자동차 이해득실?</a></li>
+</ul>
+<h3>전력 / 에너지</h3>
+<ul>
+<li><a href="https://n.news.naver.com/mnews/article/008/0005457108?sid=110">［사설］ '원전 확대' 시민 권고, 로드맵 서두를 때</a></li>
+</ul>
+<h3>AI / 로봇</h3>
+<ul>
+<li><a href="https://www.irobotnews.com/news/articleView.html?idxno=50172">［제6회 국방로봇학회 학술대회］ 초청강연 1, 2, 3, 4</a></li>
+<li><a href="http://www.biztribune.co.kr/news/articleView.html?idxno=364646">롯데이노베이트, 산업 특화 AI 사업화 속도… 대외 시장 공략</a></li>
+<li><a href="https://www.aitimes.kr/news/articleView.html?idxno=43294">"하나의 AI보다 협업하는 AI가 강하다"…퍼플렉시티, 3210억 파라미터 멀...</a></li>
+<li><a href="https://platum.kr/archives/301564">대국민 AI '모두의 AI'에 민간 에이전트 '피클' 붙이나…배경훈 부총리...</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/018/0006427303?sid=103">자동차가 제자리서 360도 회전…HL만도, CES서 신기술 시연</a></li>
+<li><a href="https://www.newspim.com/news/view/20261218000040">［2027 해외 유망주］ 앱러빈 ① 막대한 설비투자 없이 AI로 돈 버는 기업</a></li>
+<li><a href="https://www.newsverse.kr/news/articleView.html?idxno=12276">모두의 AI 써보니 아쉬운 '고객 경험'...결국 '나만의 AI'가 돼야 하는 ...</a></li>
+</ul>
+<h3>BIO / 의료AI</h3>
+<ul>
+<li><a href="http://www.cctimes.kr/news/articleView.html?idxno=943073">오송 바이오기업 적대적 M&amp;A `주주협의회' 새 변수 급부상</a></li>
+</ul>
+<h3>조선 / 해운</h3>
+<ul>
+<li><a href="https://www.koreareport.co.kr/news/articleView.html?idxno=56118">한화오션, 4만5000㎥급 가스운반선 2척 수주...22년 만에 중형선 시장 복...</a></li>
+<li><a href="https://www.ksilbo.co.kr/news/articleView.html?idxno=1075523">HD현대, 필리핀 조선소 첫 선박 건조 완료</a></li>
+</ul>
+<h3>코인 / STO</h3>
+<ul>
+<li><a href="https://www.jemin.com/news/articleView.html?idxno=852647">싱가포르 "해외 발행 스테이블코인도 인정"…조건은 규제 동등성</a></li>
+<li><a href="https://www.jemin.com/news/articleView.html?idxno=852645">코인베이스, 베이스에 블랙록 ETF 11종 토큰 상장…지수·국채·금까지 ...</a></li>
+</ul>
+<h3>건설 / 인프라</h3>
+<ul>
+<li><a href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612171552109470851">［사설］ 해외건설 거점 재편, 민관 협력으로 수주 경쟁력 높여라</a></li>
+</ul>
+<h3>국방 / 방산</h3>
+<ul>
+<li><a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4450200">'12억弗 수출 후' 무기 너머 산업까지…K-방산의 페루 실험</a></li>
+<li><a href="https://www.g-enews.com/view.php?ud=20261218033613540420990b2dc5_1">세계 핵추진 잠수함 시장의 판도 변화...핵연료 넘어 도크·부품 공급망...</a></li>
+<li><a href="https://n.news.naver.com/mnews/article/014/0005621157?sid=100">李·후지모리, 방산협력 확대…잠수함 공동건조·FTA 공동위 재가동</a></li>
+</ul>
+        
+        <footer>
+            <p>© 2026 Daily Stock News Crawler System. Powered by Gemini Pro & Antigravity AI.</p>
+        </footer>
+    </div>
+</body>
+</html>
