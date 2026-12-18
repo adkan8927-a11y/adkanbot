@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-12-13 위클리 브리핑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #4f46e5;
+            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --font-outfit: 'Outfit', 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            line-height: 1.75;
+            padding: 3rem 1.5rem;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.06) 0%, transparent 40%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1rem;
+            background: #e0e7ff;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #c7d2fe;
+            transform: translateX(-3px);
+        }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.2s ease;
+        }
+
+        .back-btn:hover svg {
+            transform: translateX(-2px);
+        }
+
+        h1 {
+            font-family: var(--font-outfit);
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        h2 {
+            font-family: var(--font-outfit);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-family: var(--font-outfit);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e1b4b;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-left: 0.8rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        blockquote {
+            background: #f1f5f9;
+            border-left: 4px solid #6366f1;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        blockquote p {
+            margin-bottom: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.92rem;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            border: 1px solid #cbd5e1;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 0.85rem 1rem;
+            border-bottom: 2px solid #cbd5e1;
+            text-align: left;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        tr:hover td {
+            background: #eef2ff;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+            margin: 1.2rem 0;
+        }
+
+        ul {
+            margin-bottom: 1.5rem;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 1.5rem;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        li a {
+            color: #4f46e5;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-block;
+            margin-bottom: 0.3rem;
+        }
+
+        li a:hover {
+            color: #4338ca;
+            text-decoration: underline;
+        }
+
+        li p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-left: 0.5rem;
+            display: inline;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+            margin: 2.5rem 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #334155;
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-btn">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            대시보드로 돌아가기
+        </a>
+        
+        <h3>📊 지난주 상한가/고가29% 5대 핵심 섹터 (2026-12-13)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">섹터명</th>
+<th style="text-align: left;">강했던 이유 및 핵심 업황</th>
+<th style="text-align: left;">주요 일정</th>
+<th style="text-align: left;">종목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>IT·AI·SaaS·클라우드</strong></td>
+<td style="text-align: left;">① 글로벌 빅테크와의 온디바이스 AI 및 자율형 에이전트(Agentic AI) 솔루션 공동 고도화 소식이 전해지며 단기 유동성 자금이 집중되어 3일선 및 5일선 이평선을 완벽히 상향 돌파했습니다.<br><br>② 국내 공공 및 금융 섹터의 클라우드 네이티브 전환 사업 본격화에 따라 고도화된 SaaS 및 전사적자원관리(ERP) 데이터 플랫폼의 실적 턴어라운드 기대감이 매수세를 견인했습니다.<br><br>③ 대형 기관 및 외국인 수급이 IT·소프트웨어 중소형 테마로 동반 유입되면서 거래대금이 급증했고, AI 인프라 효율화를 위한 솔루션 수요가 주가 재평가를 이끌어냈습니다.<br></td>
+<td style="text-align: left;">① 2026년 12월 말 예정된 주요 국내외 AI·클라우드 융합 기술 데모데이 및 SaaS 파트너십 성과 발표.<br><br>② 2027년 1분기 공공 클라우드 전면 도입 및 대형 AI 에이전트 구축 관련 본계약 체결 공시 집중 구간 진입.</td>
+<td style="text-align: left;">코난테크놀로지, 아이티센엔텍, 타임X AI, 에이전트AI, 폴라리스AI핸디</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>통신·5G·장비</strong></td>
+<td style="text-align: left;">① 글로벌 통신사들의 차세대 6G 선행 연구 가속화 및 북미·유럽 중심의 오픈랜(O-RAN) 인프라 투자 확대에 따라, 네트워크 장비 및 광통신 부품 전반으로 기관·외국인 수급의 대규모 순매수세가 유입되며 섹터 전반의 거래대금 쏠림 현상이 발생했습니다.<br><br>② 대표 포착 종목인 한국정보통신을 비롯한 관련 장비주들이 단기 이동평균선(3일선·5일선)을 강하게 돌파하며 기술적 안착에 성공했고, 하반기 통신사들의 망 고도화 예산 집행 기대감이 더해져 매수 우위의 수급 주도권이 형성되었습니다.<br><br>③ 국내 통신 3사의 설비투자(CAPEX) 효율화 기조 속에서도 특화망(이음5G) 및 데이터센터(DC) 연계 초고속 네트워크 구축 수요가 실적 방어력을 입증하며, 저가 매수세가 꾸준히 유입되는 선순환 구조가 만들어졌습니다.<br></td>
+<td style="text-align: left;">① 2026년도 연말 통신사별 네트워크 고도화 최종 투자 집행 실적 및 내년도(2027년) CAPEX 가이드라인 발표 임박.<br></td>
+<td style="text-align: left;">한국정보통신</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>사이버보안·네트워크</strong></td>
+<td style="text-align: left;">① 글로벌 공급망 공격 및 AI 고도화에 따른 지능형 사이버 위협이 급증하면서, 공공 및 민간 부문 전반의 제로트러스트(Zero Trust) 보안 아키텍처 전환 수요가 폭발적으로 유입되었기 때문<br><br>② 네트워크 보안 시장 내에서 엔드포인트 탐지 및 대응(EDR) 솔루션의 국산화 수혜가 집중되면서 기관과 외인의 대규모 쌍끌이 수급이 유입되어 3일선 및 5일선 단기 이평선 안착에 성공했기 때문<br><br>③ 정부의 사이버 보안 예산 증액 기조와 더불어 주요 방화벽 및 보안 관제 시스템의 교체 주기가 맞물려, 실적 턴어라운드 기대감이 매수세를 강하게 견인했기 때문<br></td>
+<td style="text-align: left;">① 2026년 하반기 및 연간 실적 최종 마감에 따른 주요 보안 기업들의 어닝 서프라이즈 기대감 및 2027년도 공공 보안 예산 집행 가이드라인 발표 임박<br><br>② 국내외 주요 정보보호 및 제로트러스트 실증 사업(PoC) 결과 발표와 함께, 상반기 글로벌 보안 전시회 참가 및 신제품 솔루션 론칭 모멘텀 대기 중<br></td>
+<td style="text-align: left;">지니언스</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>로봇·스마트팩토리·자동화</strong></td>
+<td style="text-align: left;">① 글로벌 인력 부족 심화와 제조 현장의 고도화 요구 속에서 스마트팩토리 및 자율이동로봇(AMR) 도입이 선택이 아닌 필수로 자리 잡으며, 섹터 전반으로 대규모 기관 및 외국인 수급이 강하게 유입되었습니다.<br><br>② 대표 포착 종목인 에이엘로봇을 비롯한 주요 로봇·자동화 관련 주들이 단기 이평선(3일선·5일선)을 완벽하게 우상향 안착시키며 기술적 매수세와 거래대금 집중 현상이 동반되었습니다.<br><br>③ 대기업들의 생산라인 무인화 투자 가속화와 협동로봇의 적용처 다변화 기대감이 맞물려 실적 턴어라운드 가시성이 높아진 점이 주가 하방을 견고하게 지지했습니다.<br></td>
+<td style="text-align: left;">② 국내외 주요 지능형 로봇 및 자동화 관련 기업들의 연말·연초 대규모 수주 공시 릴레이와 함께, 정부의 첨단 로봇 산업 육성 정책에 따른 실질적 정책 모멘텀이 이어질 예정입니다.<br></td>
+<td style="text-align: left;">에이엘로봇</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>K-푸드·음식료·필수소비재</strong></td>
+<td style="text-align: left;">① 글로벌 시장에서 K-푸드 및 프리미엄 HMR(가정간편식)의 수요가 폭발적으로 증가하며 대형 수출주를 중심으로 외국인과 기관의 순매수세가 집중되었고, 3일선 및 5일선 단기 이평선 안착과 함께 거래대금이 강하게 유입되었습니다.<br><br>② 고물가·고환율 국면 속에서도 가격 전가력을 확보한 필수소비재 및 건기식 섹터가 방어주 매력과 실적 안정성을 동시에 부각시키며 코스피 하방 경직성을 주도했습니다.<br><br>③ 대표 포착 종목인 '푸드나무'를 필두로 롯데칠성, 빙그레, 사조대림, 대한제당 등 개별 종목들이 밸류체인 전반의 원가 개선 기대감과 맞물려 연말 기관 수급의 강한 랠리를 연출했습니다.<br></td>
+<td style="text-align: left;">① 2026년 4분기 및 연간 잠정 실적 발표 시즌(2027년 1월~2월 예정)을 앞두고 주요 음식료 및 HMR 수출 기업들의 해외 법인 실적 가이던스 상향 조정 기대감이 선반영되고 있습니다.<br><br>② 국내외 주요 유통사의 2027년 상반기 신제품 입점 및 글로벌 바이어향 K-푸드 대규모 수주 공시가 이달 중순부터 집중될 예정입니다.</td>
+<td style="text-align: left;">푸드나무</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>📊 최근 3일선 또는 5일선 안착 5대 핵심 섹터 (2026-12-13)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">섹터명</th>
+<th style="text-align: left;">강했던 이유 및 핵심 업황</th>
+<th style="text-align: left;">주요 일정</th>
+<th style="text-align: left;">종목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>제약·바이오·헬스케어</strong></td>
+<td style="text-align: left;">① 글로벌 공급망 재편 속에서 미·중 갈등 반사이익으로 국내 CDMO 및 원료의약품(CMO) 생태계가 부각되며 외국인 및 기관의 수급 유입이 집중되었기 때문<br><br>② 아리바이오랩, 강스템바이오텍 등 첨단 세포·유전자 치료제 파이프라인의 임상 가시성과 기술수출 기대감이 맞물려 단기 모멘텀이 극대화되었기 때문<br><br>③ 레이, 레이언스 등 혁신 의료기기 및 헬스케어 관련주들이 3일선 및 5일선 이동평균선 안착 이후 거래대금이 급증하며 기술적 수급 파동을 형성했기 때문<br></td>
+<td style="text-align: left;">② 주요 포착 종목들의 내년도 실적 가이던스 발표 및 신규 의료기기 품목 허가에 따른 실적 턴어라운드 공시 집중 예정</td>
+<td style="text-align: left;">아리바이오랩, 바이오플러스, 강스템바이오텍, 프롬바이오, 레이언스, 쎌바이오텍, 알리코제약, 하이퍼코퍼레이션, 경남제약, 레이</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>철강·금속·소재</strong></td>
+<td style="text-align: left;">① 글로벌 친환경 인프라 투자 확대 기조와 맞물려 저탄소 철강 및 알루미늄 가공 소재에 대한 수요가 급증하며 3일선과 5일선 이평선을 완벽히 상향 돌파하는 강한 기술적 파동이 연출되었습니다.<br><br>② 비철금속 및 핵심 소재 공급망 재편 속에서 실적 턴어라운드 기대감이 유입되었고, 관련 종목군으로 기관과 외국인의 양매수세가 집중되며 거래대금이 강하게 쏠렸습니다.<br><br>③ 대형주 중심의 안정적인 펀더멘털과 개별 소재주의 탄력적인 순환매가 맞물려 철강·금속·소재 섹터 전반의 벨류에이션 재평가 흐름이 뚜렷하게 나타났습니다.<br></td>
+<td style="text-align: left;">① 2026년도 연간 실적 가이던스 최종 확정 및 주요 철강사들의 친환경 설비 투자(그린스틸 전환) 진척도 공시가 대거 예정되어 있습니다.<br><br>② 내년도 상반기 글로벌 원자재 수급 전망 컨퍼런스와 주요 광산 및 메탈 공급 계약 갱신 일정이 다가오며 추가적인 모멘텀 확장이 기대됩니다.<br></td>
+<td style="text-align: left;">강동씨앤엘, DRB동일, 동일고무벨트, 세동, 동일스틸럭스, 광동헬스바이오</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AI 반도체·소부장</strong></td>
+<td style="text-align: left;">① 글로벌 빅테크들의 차세대 HBM4 및 저전력 온디바이스 AI용 LPDDR 수요 급증에 따라, 국내 메모리 반도체 생태계 전반으로 외국인 및 기관의 대규모 순매수세가 유입되며 5일 이동평균선을 강하게 돌파했기 때문.<br><br>② 첨단 패키징 공정 필수 요소인 미세 공정용 웨이퍼 가공 및 소부장 국산화 수혜 기대감이 맞물려, 관련 종목들의 일일 거래대금이 연일 연초 대비 최고치를 경신하며 섹터 내 강한 수급 쏠림 현상이 나타났기 때문.<br><br>③ 초미세 공정 확대에 따른 부품 세정·코팅 수요 증가와 차량용·엣지 디바이스용 온디바이스 AI 칩셋 융합 가속화로 인해 실적 턴어라운드 가시성이 높아지며 기술적 반등 파동이 완벽히 안착했기 때문.<br></td>
+<td style="text-align: left;">① 주요 메모리 반도체 및 소부장 기업들의 2026년 4분기 잠정 실적 발표가 다가오는 가운데, 북미 빅테크향 HBM 및 첨단 패키징 라인 공급 물량 확대 공시가 본격화될 예정.<br><br>② 세계 최대 규모의 글로벌 IT·가전 전시회 및 첨단 반도체 학회(CES 2027 등) 개막을 앞두고 온디바이스 AI 구현을 위한 차세대 반도체 솔루션 및 소부장 기술 협력 모멘텀이 지속적으로 부각될 전망.</td>
+<td style="text-align: left;">SFA반도체, 후성, 코미코, 아이티엠반도체, 앤씨앤</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>K-콘텐츠·게임·엔터</strong></td>
+<td style="text-align: left;">① 글로벌 OTT 플랫폼과의 대규모 오리지널 콘텐츠 동시 방영 및 IP 라이선싱 계약 체결 소식이 집중되며, 기관과 외국인의 양매수세가 유입되어 5일 이동평균선을 강하게 돌파했습니다.<br><br>② 주요 게임사들의 대형 신작 글로벌 테스트 흥행과 중국 판호 발급 기대감이 맞물려, 섹터 전반으로 거래대금이 급증하며 단기 모멘텀이 극대화되었습니다.<br><br>③ 글로벌 팬덤 기반의 아티스트 지식재산권(IP) 확장과 MD·콘서트 매출 다변화가 확인되면서, 실적 턴어라운드 기대감이 밸류에이션 매력을 높였습니다.<br></td>
+<td style="text-align: left;">① 2026년 하반기 실적 가이던스 발표 및 주요 대형 엔터·게임사의 신작 라인업 공개 쇼케이스가 예정되어 있습니다.<br></td>
+<td style="text-align: left;">와이지엔터테인먼트, 하이브, SAMG엔터, 티엔엔터테인먼트, TJ미디어</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>IT·AI·SaaS·클라우드</strong></td>
+<td style="text-align: left;">① 글로벌 빅테크 기업들의 인프라 투자 가속화와 맞물려 국내 클라우드 및 SaaS 플랫폼 기업들의 전사적자원관리(ERP) 연동 수요가 급증하며 섹터 전반으로 대규모 기관 매수세와 거래대금이 강하게 유입되었습니다.<br><br>② 오이솔루션, 삼기에너지솔루션즈, 에이테크솔루션 등 핵심 수혜주들이 단기 이평선(3일선·5일선)을 완벽히 상향 돌파하며 기술적 파동을 형성했고, 데이터 및 AI 솔루션 고도화 기대감이 주가 상단을 열어주었습니다.<br><br>③ 기업들의 디지털 전환(DT) 필수재인 빅데이터 분석과 AI 기반 업무 자동화 솔루션 도입이 가속화되면서, 폴라리스AI핸디와 데이터스트림즈를 중심으로 실적 턴어라운드 가시성이 높아진 점이 주도주 안착을 견인했습니다.<br></td>
+<td style="text-align: left;">① 2026년도 하반기 및 4분기 실적 가이던스 발표 시즌을 맞아, 주요 SaaS 및 클라우드 솔루션 공급 기업들의 신규 수주 공시와 어닝 서프라이즈 기대감이 주가 모멘텀을 지지할 예정입니다.<br><br>② 내년 초 개최 예정인 글로벌 IT·AI 전시회(CES 2027 등)를 앞두고 첨단 AI 인프라 및 지능형 플랫폼 관련 기업들의 기술 제휴 및 대규모 국책 과제 결과 발표가 이어지며 추가적인 상승 파동을 자극할 전망입니다.<br></td>
+<td style="text-align: left;">오이솔루션, 삼기에너지솔루션즈, 폴라리스AI핸디, 에이테크솔루션, 데이터스트림즈</td>
+</tr>
+</tbody>
+</table>
+<hr />
+        
+        <footer>
+            <p>© 2026 Daily Stock News Crawler System. Powered by Gemini Pro & Antigravity AI.</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -879,12 +879,11 @@ def generate_html_dashboard(df, dedup=False):
     print(f"✅ HTML 대시보드 빌드 완료: '{html_path}'")
     
 def git_push_changes():
-    print("🔄 [Git 배포] 변경사항 깃허브 업로드 진행...")
-    
+    print("🔄 [Git 배포] 변경사항 무충돌 병합 및 깃허브 업로드 진행...")
+
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(script_dir)
-    
-    # 메인 대시보드 및 전체 리포트 배포 통합 (6시간 주기)
+
     import subprocess
     try:
         # 1. adkan연구3의 최신 리포트와 차트를 adkan연구2로 복사
@@ -895,25 +894,18 @@ def git_push_changes():
         subprocess.run(f"cp -r '{src_reports}'/* '{dst_reports}'/ 2>/dev/null || true", shell=True, cwd=project_root)
         subprocess.run(f"cp -r '{src_charts}'/* '{dst_charts}'/ 2>/dev/null || true", shell=True, cwd=project_root)
 
-        # 2. 메인 대시보드 (index.html) 업데이트 
-        subprocess.run(["python3", "generate_index.py"], cwd=project_root, check=True)
+        # 2. 무충돌 헬퍼(git_sync_helper)로 락 + 선커밋 + origin/main merge + index.html 재빌드 + push
+        if project_root not in sys.path:
+            sys.path.insert(0, project_root)
+        from git_sync_helper import sync_and_push
 
-        # 3. 전체 변경사항 add (schedule check, reports, charts, index.html 모두 포함)
-        subprocess.run(["git", "add", "-A"], cwd=project_root, check=True)
-        
-        # 커밋할 변경사항이 있는지 상태 확인
-        status_res = subprocess.run(["git", "status", "--porcelain"], cwd=project_root, capture_output=True, text=True)
-        if status_res.stdout.strip():
-            subprocess.run(["git", "commit", "-m", "Build: Auto-update investment schedule database and dashboard"], cwd=project_root, check=True)
-            try:
-                print("⬇️ 원격 저장소 변경사항 병합 중...")
-                subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=project_root, check=True)
-            except subprocess.CalledProcessError as e:
-                print(f"⚠️ Git Pull 실패 (수동 충돌 해결 필요): {e}")
-            subprocess.run(["git", "push", "origin", "main"], cwd=project_root, check=True)
-            print("✅ 깃허브 원격 저장소 배포 완료!")
-        else:
-            print("✅ 변경사항이 없어 커밋을 건너뜁니다.")
+        ok = sync_and_push(
+            commit_msg="Build: Auto-update investment schedule database and dashboard",
+            rebuild_index=True,
+            cwd=project_root,
+        )
+        if not ok:
+            print("❌ Git 배포 실패: sync_and_push 반환 실패")
     except Exception as e:
         print(f"❌ Git 배포 실패: {e}")
 

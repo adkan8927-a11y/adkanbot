@@ -52,15 +52,9 @@ else
     exit 1
 fi
 
-# 3. index.html 대시보드 재빌드
-echo "🔧 [STEP 3] 메인 대시보드 index.html 재빌드..."
-/usr/bin/python3 generate_index.py
-
-# 4. GitHub Pages 배포 (git push)
-echo "🚀 [STEP 4] GitHub Pages 배포..."
-git add -A
-git commit -m "auto: ${TODAY} 위클리 브리핑 발행" || echo "변경사항 없음 (커밋 스킵)"
-git push origin main || echo "⚠️ git push 실패 (네트워크 확인 필요)"
+# 3 & 4. 무충돌 병합 + index.html 재빌드 + GitHub Pages 배포
+echo "🚀 [STEP 3] 메인 대시보드 재빌드 및 GitHub Pages 무충돌 배포..."
+/usr/bin/python3 "$PROJ_DIR/git_sync_helper.py" sync -m "auto: ${TODAY} 위클리 브리핑 발행" || echo "⚠️ git sync/push 실패 (네트워크 확인 필요)"
 
 echo "========================================"
 echo "✅ 위클리 브리핑 자동 발행 완료: $TODAY"
