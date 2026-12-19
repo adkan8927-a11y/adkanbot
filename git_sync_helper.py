@@ -117,30 +117,29 @@ def ensure_on_main(cwd=REPO_DIR):
                 _run(["git", "stash", "drop"], cwd=cwd)
 
 
-def _resolve_merge_conflicts(cwd=REPO_DIR):
-    """병합 충돌 시 생성물/로컬 정본 파일은 --ours로 수습하고 병합 커밋을 완료합니다."""
+def _resolve_merge_conflicts(cwd=REPO_DIR, prefer_theirs_data: bool = False):
+    """병합 충돌 시 생성물/로컬 정본 파일은 --ours로 수습하고, CI(--prefer-theirs-data)는 원격 데이터 파일(--theirs)을 보존합니다."""
     u_res = _run(["git", "-c", "core.quotePath=false", "diff", "--name-only", "--diff-filter=U"], cwd=cwd)
     conflicted = [line.strip() for line in u_res.stdout.splitlines() if line.strip()]
     if not conflicted:
         return True
 
     for path in conflicted:
-        # 보고서/차트/자동생성파일 모두 로컬(--ours) 우선 유지 후 stage
-        # (원격의 고유 날짜 리포트 파일은 충돌 자체가 발생하지 않고 그대로 유입됨)
-        _run(["git", "checkout", "--ours", "--", path], cwd=cwd)
+        strategy = "--theirs" if (prefer_theirs_data and path in AUTO_GENERATED_FILES and path != "index.html") else "--ours"
+        _run(["git", "checkout", strategy, "--", path], cwd=cwd)
         _run(["git", "add", "--", path], cwd=cwd)
 
     commit_res = _run(["git", "commit", "--no-edit"], cwd=cwd)
     return commit_res.returncode == 0
 
 
-def _merge_commit_ref(target_ref, cwd=REPO_DIR):
+def _merge_commit_ref(target_ref, cwd=REPO_DIR, prefer_theirs_data: bool = False):
     """target_ref(예: origin/main)를 main으로 무손실 병합합니다."""
     m_res = _run(["git", "merge", "--no-edit", target_ref], cwd=cwd)
     if m_res.returncode == 0:
         return True
-    print(f"⚠️ 병합 충돌 감지({target_ref}) ➔ 자동 생성물/로컬 정본 기준 안전 해결 중...")
-    if _resolve_merge_conflicts(cwd=cwd):
+    print(f"⚠️ 병합 충돌 감지({target_ref}) ➔ 자동 생성물/정본 기준 안전 해결 중...")
+    if _resolve_merge_conflicts(cwd=cwd, prefer_theirs_data=prefer_theirs_data):
         return True
     _run(["git", "merge", "--abort"], cwd=cwd)
     return False
@@ -178,6 +177,7 @@ def sync_and_push(
     paths=None,
     rebuild_index: bool = True,
     max_retries: int = 3,
+    prefer_theirs_data: bool = False,
     cwd=REPO_DIR,
 ) -> bool:
     """
@@ -203,7 +203,7 @@ def sync_and_push(
                 ahead_cnt = int(ahead_res.stdout.strip() or "0") if ahead_res.returncode == 0 else 0
                 if ahead_cnt > 0:
                     print(f"⬇️ 원격 신규 커밋 {ahead_cnt}건 병합 중...")
-                    if not _merge_commit_ref("origin/main", cwd=cwd):
+                    if not _merge_commit_ref("origin/main", cwd=cwd, prefer_theirs_data=prefer_theirs_data):
                         print("❌ 원격 병합 실패")
                         return False
 
@@ -235,12 +235,18 @@ def main():
     parser.add_argument("--paths", nargs="*", help="스테이징할 특정 경로들")
     parser.add_argument("--exclude", nargs="*", help="스테이징 제외 경로들")
     parser.add_argument("--no-index", action="store_true", help="generate_index.py 재빌드 생략")
+    parser.add_argument("--prefer-theirs-data", action="store_true", help="CI용: 충돌 시 원격 스케줄/리포트 CSV 보존")
     args = parser.parse_args()
 
     if args.action == "commit":
         commit_local(args.message, paths=args.paths, exclude=args.exclude)
     else:
-        ok = sync_and_push(args.message, paths=args.paths, rebuild_index=not args.no_index)
+        ok = sync_and_push(
+            args.message,
+            paths=args.paths,
+            rebuild_index=not args.no_index,
+            prefer_theirs_data=args.prefer_theirs_data,
+        )
         if not ok:
             sys.exit(1)
 

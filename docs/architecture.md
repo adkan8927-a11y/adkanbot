@@ -96,3 +96,9 @@
 - **`adkan연구3` 독립 Git 저장소 도입 (`daa6733`, `887205e`)**: `.env`, `state/`, `logs/`, `data_cache/` 등을 `.gitignore`로 제외하고 Phase 2(모듈화·Rate Limiter·비동기 손절·부분체결 동기화·`15:18` 크론 확장) 및 Phase 3(OHLCV `universe`/`session` 캐시 분리·`count=520`·단일 `targets.json` TOP3 스키마·`master_schedule_db.csv` 직접 조회·뉴스 매칭 교정) 기준선 구축.
 - **남은 보안/용량 후속 항목**: `adkan연구2/.git/config` 내 GitHub PAT Keychain 이전, `TELEGRAM_GROUP_ID` `.env`/GitHub Secrets 분리, `charts/`(`665M`, `.git` `1.0G`) 보존/압축 정책 결정.
 
+### [2026-12-19] Wave 1·2 CSV 정합성, 수집기 보강, 대시보드 보안 & CI 단일화
+- **CSV 정합성 회복**: `master_schedule_db.csv`(`3,038` ➔ `3,007`행) 및 `vip_momentum_alerts.csv`(`690` ➔ `689`행) 충돌 마커 및 비정상 날짜 제거, `adkan연구3` `check_archive_schedule_risk()`의 `date` 소문자/BOM 정규화 연동 완료.
+- **섹터 분류 & 위클리 연동**: `sector_classifier.py`의 최장 키워드 매칭 전환 및 전력기기 3종 오분류 해소; `adkan연구3/news_momentum_parser.py`가 직전 `*_위클리브리핑.md` 섹터 헤더와 연동(`+0.5점`).
+- **수집 에이전트 & 대시보드·CI**: `dart_agent.py` 8종 공시 누락 복구, `dapa_agent.py` 키 이중 인코딩 방지, `broker_report_agent.py` 정규화·`±1일` 매칭, `keyword_manager.py` 후보 저장 및 섹터별 30일 가지치기, `rss_global`/`rss_policy` 기준일 주입, `schedule_orchestrator.py` HTML 태그 정리, `generate_index.py` `mtime` 증분 빌드·VIP 3건 보장·티커 XSS 방지(`esc()`), `git_sync_helper.py --prefer-theirs-data` 및 `daily_news.yml` 동기화 로직 통합, `requirements.txt` 의존성 보완.
+- **Wave 4 보류**: `데일리뉴스(장전|장중|장후|주말).py` 4종 개편, `charts/`(`665M`) 보존·압축 정책, PAT/텔레그램 보안 키 이전·교체, `adkan연구3` 원격 저장소 연결.
+

@@ -66,33 +66,5 @@ jobs:
         git config --global user.name "github-actions[bot]"
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-        # 1. 인덱스 페이지 자동 생성
-        python3 generate_index.py
-
-        # 2. 변경사항 전체 스테이징
-        git add -A
-
-        # 새로운 리포트가 커밋될 때만 무충돌 병합 & push 진행
-        if ! git diff --cached --exit-code; then
-          git commit -m "docs: 데일리 시황 리포트 및 인덱스 허브 자동 업데이트 ($(date +'%Y-%m-%d %H:%M'))"
-          for attempt in 1 2 3; do
-            if git push origin main; then
-              echo "✅ GitHub Pages Push 완료"
-              break
-            fi
-            echo "⬇️ 원격 변경사항 무충돌 병합 시도 ($attempt/3)..."
-            git fetch origin main
-            if ! git merge --no-edit origin/main; then
-              echo "⚠️ index.html 등 병합 충돌 감지 ➔ --ours 유지 후 generate_index.py 재빌드"
-              git diff --name-only --diff-filter=U | while IFS= read -r f; do
-                git checkout --ours -- "$f"
-                git add -- "$f"
-              done
-              python3 generate_index.py
-              git add -A
-              git commit --no-edit
-            fi
-          done
-        else
-          echo "변경 사항 없음"
-        fi
+        # git_sync_helper로 무충돌 병합 + index.html 재빌드 + 안전 push (인라인 --ours 덮어쓰기 제거)
+        python3 git_sync_helper.py sync --prefer-theirs-data -m "docs: 데일리 시황 리포트 및 인덱스 허브 자동 업데이트 ($(date +'%Y-%m-%d %H:%M'))"

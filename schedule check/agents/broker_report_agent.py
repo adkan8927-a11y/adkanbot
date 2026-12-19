@@ -75,6 +75,12 @@ class BrokerReportAgent:
         except Exception as e:
             print(f"⚠️ 와이즈리포트 크롤링 에러: {e}")
 
+        def _norm_stock(s: str) -> str:
+            return str(s).replace("＆", "&").replace(" ", "").strip()
+
+        def _norm_broker(s: str) -> str:
+            return str(s).replace("증권", "").replace("투자", "").replace("금융", "").replace(" ", "").strip()
+
         # 2. 네이버 증권 신규 JSON API 스캔 (최근 5페이지, 페이지당 60건 = 300건 넉넉히 스캔)
         naver_reports = {}
         try:
@@ -93,26 +99,31 @@ class BrokerReportAgent:
                     link = item.get("endUrl", "")
                     
                     if date_str and stock and broker:
-                        b_simple = broker.replace("증권", "").replace("투자", "")
-                        naver_reports[(date_str, stock, b_simple)] = {"title": title, "link": link}
+                        naver_reports[(date_str, _norm_stock(stock), _norm_broker(broker))] = {"title": title, "link": link}
                         
             print(f"✅ 네이버 증권 JSON API 스캔 완료 (총 {len(naver_reports)}건)")
         except Exception as e:
             print(f"⚠️ 네이버 리서치 API 크롤링 에러: {e}")
 
-        # 3. 융합 (Cross-matching)
+        # 3. 융합 (Cross-matching: 전각문자/증권사명 정규화 + ±1일 근접 매칭 폴백)
         for item in wise_data:
             item_date = item["일자"]
-            stock = item["종목명"]
-            b_simple = item["증권사"].replace("투자", "")
+            stock_n = _norm_stock(item["종목명"])
+            b_simple = _norm_broker(item["증권사"])
             
-            match = naver_reports.get((item_date, stock, b_simple))
+            match = naver_reports.get((item_date, stock_n, b_simple))
             if not match:
-                # Fallback: 같은 날짜 + 브로커 이름 부분 일치
                 for (n_date, n_stock, n_broker), data in naver_reports.items():
-                    if item_date == n_date and stock == n_stock and (b_simple in n_broker or n_broker in b_simple):
-                        match = data
-                        break
+                    if stock_n == n_stock and (b_simple in n_broker or n_broker in b_simple):
+                        try:
+                            diff_d = abs((datetime.strptime(item_date, "%Y-%m-%d") - datetime.strptime(n_date, "%Y-%m-%d")).days)
+                            if diff_d <= 1:
+                                match = data
+                                break
+                        except Exception:
+                            if item_date == n_date:
+                                match = data
+                                break
             
             if match:
                 item["리포트제목"] = match["title"]

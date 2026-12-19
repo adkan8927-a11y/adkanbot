@@ -12,12 +12,18 @@ DAPA_API_KEY = os.environ.get("DAPA_API_KEY", "")
 
 def get_dapa_contracts():
     print("🔫 [방사청 에이전트] 방위사업청 계약 수주 현황 수집 중...")
-    
-    # 방위사업청 국외계약 정보 오픈 API URL
+    if not DAPA_API_KEY:
+        print("  ⚠️ DAPA_API_KEY 미설정 (.env 확인)")
+        return []
+
+    from urllib.parse import unquote
+    decoded_key = unquote(DAPA_API_KEY)
+
+    # 방위사업청 국외계약 정보 오픈 API URL (이중 인코딩 방지: 디코딩 후 requests params 전달)
     url = "https://apis.data.go.kr/1690000/CntrctInfoService/getOutnatnCntrctInfoList"
     
     params = {
-        'serviceKey': DAPA_API_KEY,
+        'serviceKey': decoded_key,
         'pageNo': '1',
         'numOfRows': '100',
         'resultType': 'xml'

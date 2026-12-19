@@ -302,12 +302,13 @@ def generate_index():
                 # HTML 파일 생성 (스토커/스크리닝/피드백/당일상한가급등 등 커스텀 리치 HTML이 존재하는 경우 오버라이드 방지)
                 title_str = f"{date_str} 당일 상한가/급등주 분석" if report_type == "당일상한가급등" else (f"{date_str} 위클리 브리핑" if "위클리" in report_type or "5대섹터" in report_type else (f"{date_str} {report_type} 리포트" if report_type in ("스크리닝", "피드백") else f"{date_str} {report_type} 시황 리포트"))
                 is_custom_html = report_type in ("스크리닝", "피드백", "당일상한가급등", "위클리브리핑") and os.path.exists(html_filepath)
-                if not is_custom_html:
+                is_fresh = os.path.exists(html_filepath) and os.path.getmtime(html_filepath) >= os.path.getmtime(filepath)
+                if not is_custom_html and not is_fresh:
                     try:
                         convert_md_to_html(filepath, html_filepath, title_str)
                     except Exception as e:
                         print(f"Error compiling HTML for {filename}: {e}")
-                else:
+                elif is_custom_html:
                     print(f"🎨 커스텀 리치 HTML 리포트 보존: {html_filepath}")
                 
                 # 루트 및 월별 서브폴더 양방향 fallback HTML 복사 (옛/신 텔레그램 링크 모두 404 방지)
@@ -491,24 +492,24 @@ def generate_index():
             df_vip['date_captured'] = df_vip['date_captured'].astype(str).str.strip()
             df_vip = df_vip.sort_values(by='date_captured', ascending=False)
             
+            vip_added = 0
             for _, row in df_vip.iterrows():
                 event_date = str(row['date_captured']).strip()
                 try:
                     target_dt = datetime.strptime(event_date, '%Y-%m-%d')
                     diff_days = (target_dt.date() - today_dt.date()).days
-                except:
+                except Exception:
                     continue
                 
-                # 캡처일 기준 과거 3일까지는 탐색
+                # 캡처일 기준 과거 3일까지는 탐색 (VIP 전용 최대 3건 보장, 기존 매크로/공시에 의해 잘리지 않도록 분리)
                 if diff_days >= -3:
                     timeline_str = str(row.get('estimated_timeline', 'N/A')).strip()
-                    
-                    # '단기', '중기' 등 모호한 표현 제외, 실제 월/일이 지정된 경우만 노출
                     if re.search(r'\d+월|\d+일', timeline_str):
                         event_text = f"[{row.get('sector', '기타')}] {row.get('issue', 'N/A')} ({timeline_str})"
                         vip_link = str(row.get('link', '')).strip()
                         ticker_items.append({"badge": "VIP모멘텀", "date": event_date, "text": event_text, "link": vip_link})
-                        if len(ticker_items) >= 5:
+                        vip_added += 1
+                        if vip_added >= 3:
                             break
         except Exception as e:
             print(f"Error loading vip db: {e}")
@@ -1559,15 +1560,17 @@ def generate_index():
                 const el = item.link && item.link !== 'nan' ? document.createElement('a') : document.createElement('div');
                 el.className = `ticker-item ${{index === 0 ? 'active' : ''}}`;
                 el.id = `ticker-item-${{index}}`;
-                if (item.link && item.link !== 'nan') {{
+                if (item.link && item.link !== 'nan' && /^https?:\/\//i.test(item.link)) {{
                     el.href = item.link;
                     el.target = "_blank";
+                    el.rel = "noopener noreferrer";
                     el.style.textDecoration = "none";
                 }}
+                const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
                 el.innerHTML = `
-                    <span class="ticker-badge">${{item.badge}}</span>
-                    <span class="ticker-date">${{item.date}}</span>
-                    <span class="ticker-text">${{item.text}}</span>
+                    <span class="ticker-badge">${{esc(item.badge)}}</span>
+                    <span class="ticker-date">${{esc(item.date)}}</span>
+                    <span class="ticker-text">${{esc(item.text)}}</span>
                 `;
                 viewport.appendChild(el);
             }});

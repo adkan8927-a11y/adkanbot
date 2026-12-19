@@ -49,13 +49,15 @@ def get_global_schedules():
             
             # 학회/전시회/발표 관련 핵심 키워드 체크
             if any(keyword in title.lower() or keyword in snippet.lower() for keyword in ['conference', 'symposium', 'exhibition', 'meeting', 'seminar', 'summit', '개최', '학회', '박람회', '발표회']):
+                today_iso = datetime.today().strftime("%Y-%m-%d")
                 prompt = f"""당신은 글로벌 기술 및 바이오 일정 분석기입니다.
-아래 뉴스 요약본에서 '해외 학회/컨퍼런스/행사 이름'과 '개최 날짜(YYYY-MM-DD)'를 추출해 주세요.
+기준일(오늘)은 {today_iso} 입니다. 아래 뉴스 요약본에서 '해외 학회/컨퍼런스/행사 이름'과 '향후 개최 날짜(YYYY-MM-DD)'를 추출해 주세요.
 
 [출력 규칙]
 1. 반드시 한 줄로 "날짜: YYYY-MM-DD | 행사명: [내용]" 포맷으로만 출력하세요.
-2. 일정이 구체적이지 않거나 확인되지 않는다면 아무것도 출력하지 마세요 (빈 응답).
-3. 다른 서론이나 꼬리표는 일절 금지합니다.
+2. 연도가 생략된 경우 기준일({today_iso}) 이후의 가장 가까운 연도로 해석하세요.
+3. 일정이 구체적이지 않거나 확인되지 않는다면 아무것도 출력하지 마세요 (빈 응답).
+4. 다른 서론이나 꼬리표는 일절 금지합니다.
 
 기사 제목: {title}
 기사 내용: {snippet}

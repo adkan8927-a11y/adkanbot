@@ -66,7 +66,6 @@ SECTOR_MAPPER = {
         "한화솔루션", "SK이터닉스", "씨에스윈드", "동국S&C", "삼강엠앤티",
         "웅진에너지", "OCI", "신성이엔지", "에스에너지", "현대에너지솔루션",
         "두산퓨얼셀", "에스퓨얼셀", "비나텍", "일진하이솔루스",
-        "LS ELECTRIC", "HD현대일렉트릭", "효성중공업",
     ],
 
     # ── 자동차·전장부품 ───────────────────────────────────────
@@ -259,15 +258,20 @@ SECTOR_MAPPER = {
 def classify_stock_to_sector(name: str, code: str) -> str:
     """
     종목명 기반으로 가장 적합한 핵심 섹터 분류
-    - 1차: 딕셔너리 상단 우선순위 키워드 매칭
-    - 2차: 매칭 실패 시 종목명 자체가 키워드인지 재검색
+    - 1차: 완전 일치 키워드 우선
+    - 2차: 부분 일치 시 가장 긴(구체적인) 키워드 우선 (예: 'HD현대'보다 'HD현대일렉트릭' 우선)
     - 최종: 미분류 → '기타 주도주'
     """
+    best_sector = None
+    best_len = 0
     for sector_name, keywords in SECTOR_MAPPER.items():
         for kw in keywords:
-            if kw in name:
+            if name == kw:
                 return sector_name
-    return "기타 주도주"
+            if kw in name and len(kw) > best_len:
+                best_len = len(kw)
+                best_sector = sector_name
+    return best_sector or "기타 주도주"
 
 
 def get_top_sectors(screened_stocks: list, top_n: int = 5) -> list:

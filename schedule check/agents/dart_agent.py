@@ -217,6 +217,16 @@ def get_dart_schedules():
                     # 미래 일정이 정상 추출되었다면 그 일정만 캘린더 DB로 반환 (단순 당일 공시접수 노이즈 전면 차단)
                     if target_schedules:
                         schedules.extend(target_schedules)
+                else:
+                    # 나머지 핵심 공시 8종(주식소각·분할·단기과열·투자경고·투자주의·거래정지·추가상장·불성실·상장폐지) 접수일 기준 등록
+                    risk_kw_hits = [k for k in ['소각', '분할', '단기과열', '투자경고', '투자주의', '거래정지', '추가상장', '불성실', '상장폐지'] if k in report_nm]
+                    if risk_kw_hits:
+                        schedules.append({
+                            "date": rcept_dt_formatted,
+                            "category": "리스크/공시" if any(k in report_nm for k in ['거래정지', '투자경고', '투자주의', '단기과열', '불성실', '상장폐지']) else "경제 일반",
+                            "event": f"[DART] {corp_name} {report_nm}",
+                            "source": "DART"
+                        })
                         
         return schedules
     except Exception as e:

@@ -4,6 +4,12 @@ sentence-transformers
 torch
 OpenDartReader
 pandas
+numpy
+pyarrow
 lxml
 html5lib
-
+beautifulsoup4
+python-dotenv
+pdfplumber
+yfinance
+markdown

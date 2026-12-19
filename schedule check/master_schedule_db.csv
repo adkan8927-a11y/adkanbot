@@ -1,31 +1,4 @@
 ﻿date,category,event,source
-0000-00-00,정부정책,[문체부] 에이펙 관광장관회의,문체부 RSS
-2019-11-19,해외학회/전시,MWC27,Google Alerts 3
-2023-06-26,해외학회/전시,"Microsoft ""Build"" conference",Google Alerts 3
-2023-06-27,해외학회/전시,Automatica,Google Alerts 2
-2023-09-01,해외학회/전시,국제포럼,Google Alerts 1
-2023-10-05,해외학회/전시,국제우주대회(IAC),Google Alerts 1
-2023-10-24,해외학회/전시,ESMO Presidential Symposium,Google Alerts 4
-2023-11-04,해외학회/전시,41st SITC Annual Meeting,Google Alerts 4
-2023-11-16,해외학회/전시,제3회 한국다양성포럼,Google Alerts 1
-2023-11-18,해외학회/전시,38th EORTC-NCI-AACR Symposium on Molecular Targets,Google Alerts 4
-2023-12-12,해외학회/전시,ASH meeting,Google Alerts 4
-2023-12-13,해외학회/전시,ASH Meeting,Google Alerts 4
-2023-12-17,해외학회/전시,ICRA virtual investor meeting with Stockpro Advisors,Google Alerts 2
-2024-01-04,해외학회/전시,CES,Google Alerts 3
-2024-01-11,해외학회/전시,J.P. Morgan Healthcare Conference,Google Alerts 4
-2024-01-12,해외학회/전시,CES 2027 대전통합관 발대식,Google Alerts 3
-2024-01-21,해외학회/전시,ASCO Gastrointestinal Cancers Symposium,Google Alerts 4
-2024-03-03,해외학회/전시,SIGEP,Google Alerts 2
-2024-03-13,해외학회/전시,ASH,Google Alerts 4
-2024-03-26,해외학회/전시,선전판 CES,Google Alerts 3
-2024-05-05,해외학회/전시,SDV와 미래모빌리티 & CES 2026 프리뷰 세미나,Google Alerts 3
-2024-05-23,해외학회/전시,제3회 증례 교류 심포지엄(CES),Google Alerts 3
-2024-05-26,해외학회/전시,모바일 월드 콩그레스 2024,Google Alerts 3
-2024-06-26,정부정책,[복지부] 제6기 사회보장 평가전문위원회(이하 ‘평가전문위’) 2026년도 제3차 회의,복지부 RSS
-2024-08-23,해외학회/전시,벳아너스 CES,Google Alerts 3
-2024-10-13,해외학회/전시,CES 아시아 언베일드 서울 (CES Asia Unveiled Seoul),Google Alerts 3
-2024-10-20,해외학회/전시,IAC의 첫 회의,Google Alerts 1
 2025-01-06,해외학회/전시,CES,Google Alerts 3
 2025-01-31,해외학회/전시,CES 2025,Google Alerts 3
 2025-05-20,해외학회/전시,ASCO Gastrointestinal Cancers Symposium,Google Alerts 4
@@ -3033,7 +3006,3 @@
 2030-01-01,정부정책,[대한민국정부] 차세대 쇄빙연구선 북극 연구 시작,korea.kr 파서
 2033-01-01,정부정책,[대한민국정부] 정지궤도 환경·해양위성(천리안위성 6호) 발사,korea.kr 파서
 2036-12-31,정부정책,[대한민국정부] 국내생산세액공제 적용 기한,korea.kr 파서
-<<<<<<< HEAD,,nan,
-=======,,nan,
->>>>>>> 3e588f74 (Build: Auto-update investment schedule database and dashboard),,nan,
->>>>>>> 49514baa (Build: Auto-update investment schedule database and dashboard),,nan,

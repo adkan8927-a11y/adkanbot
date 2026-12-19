@@ -216,6 +216,20 @@ def discover_hot_keywords():
             print(f"\n🎉 [발굴 성공] 총 {len(discovered_keywords)}개의 신규 주도재료 키워드 도출:")
             for idx, kw in enumerate(discovered_keywords, 1):
                 print(f"  {idx}. {kw}")
+            if discovered_keywords:
+                keyword_db = load_keywords()
+                target_bucket = "신규발굴_후보"
+                existing_set = set(keyword_db.get(target_bucket, []))
+                added = 0
+                for kw in discovered_keywords:
+                    kw_s = str(kw).strip()
+                    if kw_s and kw_s not in existing_set:
+                        keyword_db.setdefault(target_bucket, []).append(kw_s)
+                        existing_set.add(kw_s)
+                        added += 1
+                if added > 0:
+                    save_keywords_with_backup(keyword_db)
+                    print(f"💾 신규 키워드 {added}개 '{target_bucket}' 섹터에 병합 저장 완료!")
         else:
             print("⚠️ JSON 형태를 파싱하지 못했습니다. 원문:")
             print(response_text[:300])
@@ -285,17 +299,22 @@ def prune_stale_keywords():
         return
         
     df = pd.read_csv(ANALYTICS_CSV_PATH)
-    zero_hit_keywords = set(df[df["total_hit_count"] == 0]["keyword"].tolist())
+    cutoff_dt = pd.Timestamp.now().normalize() - pd.Timedelta(days=30)
+    last_dt = pd.to_datetime(df["last_hit_date"], errors="coerce") if "last_hit_date" in df.columns else pd.Series([pd.NaT] * len(df))
+    stale_mask = (df["total_hit_count"] == 0) | (last_dt.notna() & (last_dt < cutoff_dt))
+    stale_keywords = set(df[stale_mask]["keyword"].tolist())
     
     pruned_count = 0
     new_db = {}
     
     for sector, kw_list in keyword_db.items():
-        # 히트 수가 0인 키워드가 목록에 있고, 섹터당 최소 5개 키워드는 보존
+        # 섹터별 로컬 카운터 사용: 섹터당 최소 5개 키워드는 보존
         filtered_list = []
+        sector_pruned = 0
         for kw in kw_list:
-            if kw in zero_hit_keywords and len(kw_list) - pruned_count > 5:
-                print(f"  🗑️ [가지치기 대상] [{sector}] '{kw}' (히트 수 0)")
+            if kw in stale_keywords and len(kw_list) - sector_pruned > 5:
+                print(f"  🗑️ [가지치기 대상] [{sector}] '{kw}' (30일 무반응/히트 0)")
+                sector_pruned += 1
                 pruned_count += 1
             else:
                 filtered_list.append(kw)

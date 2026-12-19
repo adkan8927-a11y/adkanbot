@@ -89,3 +89,19 @@
   - 유지: `collector.py`, `screener.py`, `config.py` (매주 일요일 `09:00` 실행되는 `run_sector_report_pipeline.py`가 직접 import)
 - **일정 DB·뉴스 연동 안내**: `adkan연구3`의 `trade_agent.py`가 `schedule check/master_schedule_db.csv`(`-1~+7일` 유상증자·의무보유·보호예수·권리락·전환사채 등)를 직접 참조하고, `news_momentum_parser.py`가 `reports/*_장전.md` 헤드라인 내 종목명/코드 포함 매칭을 수행하도록 정렬됨.
 - **용량 점검 기준**: `data_cache/`(`20M`), `docs_cache/`(`8.3M`), `local_schedule_run.log`(`20M`)는 `.gitignore` 적용(Git 추적 0건). 현재 `.git` `1.0G` / `charts/` `665M`(5,269 PNG)로 추후 30~60일 경과 차트 정리 또는 WebP 압축 검토 필요.
+
+### [2026-12-19] Wave 1·2 데이터 정제, 수집 에이전트 & 대시보드·CI 안정화
+- **CSV 충돌·오류 날짜 정리**: `schedule check/master_schedule_db.csv`(`3,038` ➔ `3,007`행), `vip_momentum_alerts.csv`(`690` ➔ `689`행) 내 Git 충돌 마커(`<<<<<<<`/`=======`/`>>>>>>>`), `0000-00-00`, 2025년 이전 오류 행 제거.
+- **일정·리포트 에이전트 보강**:
+  - `schedule_orchestrator.py`: 고아 `</div>` 태그 제거.
+  - `dart_agent.py`: 기존 누락되던 8종 공시(`소각`/`분할`/`단기과열`/`투자경고`/`투자주의`/`거래정지`/`추가상장`/`불성실`/`상장폐지`) `else:` 분기 수집 추가(`rcept_dt_formatted`).
+  - `dapa_agent.py`: `DAPA_API_KEY` 미설정 가드 및 `urllib.parse.unquote(DAPA_API_KEY)` 이중 인코딩 방지.
+  - `broker_report_agent.py`: `_norm_stock`(전각 `＆` 정규화·공백 제거), `_norm_broker`(`증권`/`투자`/`금융` 제거) 및 `±1일` 매칭 폴백 추가.
+  - `keyword_manager.py`: `--discover` 결과를 `"신규발굴_후보"`로 영속 저장(`save_keywords_with_backup()`), `--prune` 전역 카운터 버그를 섹터별 `sector_pruned`로 수정 및 30일 미반응/0히트 기준 정리.
+  - `rss_global_agent.py` · `rss_policy_agent.py`: LLM 프롬프트에 `today_iso` 기준일 주입.
+- **섹터 분류·대시보드·CI 개선**:
+  - `sector_classifier.py`: `LS ELECTRIC`·`HD현대일렉트릭`·`효성중공업`을 `신재생에너지(태양광·풍력·ESS)`에서 제거하고 `classify_stock_to_sector()`를 완전 일치 우선 ➔ 최장 키워드 일치 순으로 교정(모두 `전력기기·전선·변압기`로 정상 분류).
+  - `generate_index.py`: `mtime` 기반 증분 HTML 컴파일(`is_fresh`), 티커 내 VIP 전용 3건 보장(`vip_added >= 3`), `const esc =` XSS 이스케이프·`^https?://` 프로토콜 검증·`rel="noopener noreferrer"` 적용.
+  - `git_sync_helper.py` · `.github/workflows/daily_news.yml`: `--prefer-theirs-data` 옵션 추가 및 원격 CI 인라인 `git merge --ours` 블록을 `git_sync_helper.py sync --prefer-theirs-data`로 일원화.
+  - `requirements.txt`: `numpy`, `pyarrow`, `beautifulsoup4`, `python-dotenv`, `pdfplumber`, `yfinance`, `markdown` 추가.
+- **보류 항목 (Wave 4)**: `데일리뉴스(장전|장중|장후|주말).py` 4종, `charts/` 용량 정리, `.git/config` PAT Keychain 이전 및 `TELEGRAM_GROUP_ID`/BotFather 토큰 교체.

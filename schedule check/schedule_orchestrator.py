@@ -748,9 +748,6 @@ def generate_html_dashboard(df, dedup=False):
         </header>
         
         {vip_hero_html}
-        
-
-        </div>
 
         <!-- 6분할 그리드 대시보드 레이아웃 시작 -->
         <div class="dashboard-grid">
