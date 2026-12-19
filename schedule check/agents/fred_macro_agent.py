@@ -60,6 +60,7 @@ class FredMacroAgent:
             "file_type": "json",
             "realtime_start": today.strftime("%Y-%m-%d"),
             "realtime_end": end_date.strftime("%Y-%m-%d"),
+            "include_release_dates_with_no_data": "true",
         }
         
         try:

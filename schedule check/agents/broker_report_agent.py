@@ -118,16 +118,32 @@ class BrokerReportAgent:
                 item["리포트제목"] = match["title"]
                 item["PDF링크"] = match["link"]
                 
-        # 4. CSV 저장 (최근 30일치 데이터로 교체 저장)
+        # 4. CSV 저장 (기존 파일과 병합하여 기매칭 리포트제목/PDF링크 보존, 최근 30일 유지)
         df_new = pd.DataFrame(wise_data)
         if not df_new.empty:
-            df_new = df_new.sort_values(by=["일자", "목표가상승률(%)"], ascending=[False, False])
+            if CSV_FILE.exists():
+                try:
+                    df_old = pd.read_csv(CSV_FILE)
+                    if not df_old.empty:
+                        df_new = pd.concat([df_old, df_new], ignore_index=True)
+                except Exception:
+                    pass
+            df_new["_has_title"] = (
+                df_new["리포트제목"].notna()
+                & (df_new["리포트제목"].astype(str).str.strip() != "")
+                & (df_new["리포트제목"].astype(str).str.strip() != "nan")
+            ).astype(int)
+            df_new = df_new.sort_values(
+                by=["일자", "_has_title", "목표가상승률(%)"],
+                ascending=[False, False, False],
+            ).drop_duplicates(subset=["일자", "종목명", "증권사"], keep="first")
+            df_new = df_new.drop(columns=["_has_title"])
             
             cutoff_date = (datetime.now() - timedelta(days=30)).strftime("%Y-%m-%d")
             df_new = df_new[df_new["일자"] >= cutoff_date]
             
             df_new.to_csv(CSV_FILE, index=False, encoding="utf-8-sig")
-            print(f"💾 {CSV_FILE} 에 {len(df_new)}건 (최근 30일) 저장 완료!")
+            print(f"💾 {CSV_FILE} 에 {len(df_new)}건 (기존 병합·최근 30일) 저장 완료!")
         else:
             print(f"ℹ️ 와이즈리포트 매칭 건수가 없습니다.")
 
@@ -156,8 +172,10 @@ class BrokerReportAgent:
         ]
         if target_df.empty: return ""
 
-        # 2. 동일 종목 내 동일 리포트 제목 중복 제거 (목표가상승률 높은 순 유지)
-        target_df = target_df.sort_values(by="목표가상승률(%)", ascending=False).drop_duplicates(subset=['종목명', '리포트제목'], keep='first')
+        # 2. 상승률 > 0.0% 필터 + 동일 종목 중복 제거 (목표가상승률 최상위 1건 유지)
+        target_df = target_df[pd.to_numeric(target_df["목표가상승률(%)"], errors="coerce").fillna(0.0) > 0.0]
+        if target_df.empty: return ""
+        target_df = target_df.sort_values(by="목표가상승률(%)", ascending=False).drop_duplicates(subset=['종목명'], keep='first')
         
         md = "| 종목 | 증권사 | 상승률(%) |\n"
         md += "| :--- | :--- | :---: |\n"
@@ -185,8 +203,10 @@ class BrokerReportAgent:
         ]
         if target_df.empty: return ""
 
-        # 2. 동일 종목 내 동일 리포트 제목 중복 제거 (목표가상승률 높은 순 유지)
-        target_df = target_df.sort_values(by="목표가상승률(%)", ascending=False).drop_duplicates(subset=['종목명', '리포트제목'], keep='first')
+        # 2. 상승률 > 0.0% 필터 + 동일 종목 중복 제거 (목표가상승률 최상위 1건 유지)
+        target_df = target_df[pd.to_numeric(target_df["목표가상승률(%)"], errors="coerce").fillna(0.0) > 0.0]
+        if target_df.empty: return ""
+        target_df = target_df.sort_values(by="목표가상승률(%)", ascending=False).drop_duplicates(subset=['종목명'], keep='first')
         
         md = "| 종목 | 증권사 | 상승률(%) | 리포트 |\n"
         md += "| :--- | :--- | :---: | :--- |\n"

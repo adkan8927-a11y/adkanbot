@@ -327,7 +327,7 @@ def generate_html_dashboard(df, dedup=False):
                     </tr>
                     """
                 # 3. 글로벌 학회 및 컨퍼런스
-                elif category in ('해외학회', '글로벌 일정') or source in ('GOOGLE ALERTS', 'PR NEWSWIRE'):
+                elif category in ('해외학회', '해외학회/전시', '글로벌학회', '글로벌 일정') or source in ('GOOGLE ALERTS', 'PR NEWSWIRE'):
                     conference_rows_all += f"""
                     <tr class="{row_class}">
                         <td class="date-cell"><strong>{event_date}</strong></td>

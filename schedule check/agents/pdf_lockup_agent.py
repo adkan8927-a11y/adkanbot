@@ -29,11 +29,30 @@ def get_pdf_lockup_schedules():
     print(f"  ▶ 발견된 PDF 파일: {os.path.basename(unicodedata.normalize('NFC', latest_pdf))}")
     
     schedules = []
-    current_year = datetime.today().year
+    norm_pdf_name = unicodedata.normalize("NFC", os.path.basename(latest_pdf))
+    import re
+    now_dt = datetime.today()
+    ym_match = re.search(r'(20\d{2})[\s_+]*년[\s_+]*(\d{1,2})[\s_+]*월', norm_pdf_name)
+    target_year = int(ym_match.group(1)) if ym_match else now_dt.year
+    target_month = int(ym_match.group(2)) if ym_match else None
     last_company = ""
     
     try:
         with pdfplumber.open(latest_pdf) as pdf:
+            # 파일명에 연월이 없으면 첫 페이지 본문에서 추출 시도
+            if not ym_match and pdf.pages:
+                first_txt = pdf.pages[0].extract_text() or ""
+                body_ym = re.search(r'(20\d{2})\s*년\s*(\d{1,2})\s*월', first_txt)
+                if body_ym:
+                    target_year = int(body_ym.group(1))
+                    target_month = int(body_ym.group(2))
+
+            next_month = 1 if now_dt.month == 12 else now_dt.month + 1
+            next_year = now_dt.year + 1 if now_dt.month == 12 else now_dt.year
+            if now_dt.day >= 25 and (target_year, target_month) != (next_year, next_month):
+                print(f"  ⚠️ [차월 PDF 미배치 경고] 현재 {now_dt.strftime('%Y-%m-%d')}이나 최신 PDF가 {target_year}년 {target_month or '?'}월분입니다. ({next_year}년 {next_month}월 PDF 확인 필요)")
+            print(f"  ▶ 대상 연도 확정: {target_year}년" + (f" {target_month}월" if target_month else ""))
+
             for page in pdf.pages:
                 tables = page.extract_tables()
                 if not tables:
@@ -58,14 +77,19 @@ def get_pdf_lockup_schedules():
                         qty = str(row[2]).replace('\n', '').strip()
                         ratio = str(row[3]).replace('\n', '').strip() if len(row) > 3 else "?"
                         
-                        # 날짜 파싱 (예: "7.11." -> "2026-07-11")
+                        # 날짜 파싱 (예: "1.11." -> "2027-01-11", 연말·연초 경계 연도 자동 보정)
                         if raw_date and raw_date.count('.') >= 1:
                             parts = raw_date.split('.')
                             if len(parts) >= 2:
                                 month = parts[0].strip()
                                 day = parts[1].strip()
                                 if month.isdigit() and day.isdigit():
-                                    date_str = f"{current_year}-{int(month):02d}-{int(day):02d}"
+                                    m_int = int(month)
+                                    d_int = int(day)
+                                    row_year = target_year
+                                    if not ym_match and now_dt.month == 12 and m_int == 1:
+                                        row_year = now_dt.year + 1
+                                    date_str = f"{row_year}-{m_int:02d}-{d_int:02d}"
                                     
                                     # 이벤트 문자열 생성
                                     event_text = f"[보호예수] {company} 의무보유 해제 ({qty} 주, {ratio}%)"

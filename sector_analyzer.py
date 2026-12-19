@@ -176,9 +176,7 @@ def get_dynamic_sector_info(sector_name: str, stocks: list, target_date: str = "
     if llm_res:
         return llm_res
 
-    parser = NewsMomentumParser()
-    bulletins = parser.parse_premarket_news(target_date)
-    
+    # 3차 최종 폴백: 룰 기반 템플릿 (미임포트 NewsMomentumParser 제거)
     top_stocks = stocks[:10]
     target_stocks_str = ", ".join(top_stocks[:3]) if top_stocks else "대표 주도주"
     

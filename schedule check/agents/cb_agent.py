@@ -38,6 +38,8 @@ def get_historical_cb_overhang():
             
             for _, row in cb_reports.iterrows():
                 report_nm = str(row['report_nm'])
+                if '기재정정' in report_nm:
+                    continue
                 company = str(row['corp_name'])
                 rcept_dt = str(row['rcept_dt']) # 예: 20250715
                 

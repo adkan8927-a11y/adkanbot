@@ -301,7 +301,7 @@ def generate_index():
                 
                 # HTML 파일 생성 (스토커/스크리닝/피드백/당일상한가급등 등 커스텀 리치 HTML이 존재하는 경우 오버라이드 방지)
                 title_str = f"{date_str} 당일 상한가/급등주 분석" if report_type == "당일상한가급등" else (f"{date_str} 위클리 브리핑" if "위클리" in report_type or "5대섹터" in report_type else (f"{date_str} {report_type} 리포트" if report_type in ("스크리닝", "피드백") else f"{date_str} {report_type} 시황 리포트"))
-                is_custom_html = report_type in ("스크리닝", "피드백", "당일상한가급등") and os.path.exists(html_filepath)
+                is_custom_html = report_type in ("스크리닝", "피드백", "당일상한가급등", "위클리브리핑") and os.path.exists(html_filepath)
                 if not is_custom_html:
                     try:
                         convert_md_to_html(filepath, html_filepath, title_str)
@@ -461,7 +461,7 @@ def generate_index():
                             major_macro = {"date": event_date, "text": event_text, "cat": "매크로", "is_fallback": False}
                     elif is_general_macro and not major_macro:
                         major_macro = {"date": event_date, "text": event_text, "cat": "매크로", "is_fallback": True}
-                    elif (category == '글로벌학회' or category == '학회') and not major_conf:
+                    elif category in ('글로벌학회', '학회', '해외학회', '해외학회/전시', '글로벌 일정') and not major_conf:
                         major_conf = {"date": event_date, "text": event_text, "cat": "학회"}
                     elif category == '실적발표' and not major_earnings:
                         major_earnings = {"date": event_date, "text": event_text, "cat": "실적"}
@@ -489,7 +489,7 @@ def generate_index():
         try:
             df_vip = pd.read_csv(vip_csv_path)
             df_vip['date_captured'] = df_vip['date_captured'].astype(str).str.strip()
-            df_vip = df_vip.sort_values(by='date_captured')
+            df_vip = df_vip.sort_values(by='date_captured', ascending=False)
             
             for _, row in df_vip.iterrows():
                 event_date = str(row['date_captured']).strip()
@@ -637,11 +637,13 @@ def generate_index():
         except Exception as snap_err:
             print(f"Error parsing latest screening md: {snap_err}")
 
-    # 기본 폴백
+    # 기본 폴백 (가짜 더미 종목 출력 금지)
     if not s1_items_html:
-        s1_items_html = '<li style="line-height: 1.4; margin-bottom: 0;">★ <b>[삼성전자]</b> 239,500원 | 3일선 지지</li>'
-        s2_items_html = '<li style="line-height: 1.4; margin-bottom: 0;">★ <b>[파세코]</b> 7,300원 | 240일선 지지 (이일홍)</li>'
-        s3_items_html = '<li style="line-height: 1.4; margin-bottom: 0;">★ <b>[코오롱티슈진]</b> 14,290원 | 메이저 수급</li>'
+        s1_items_html = '<li style="line-height: 1.4; color:#64748b;">최신 스크리닝 데이터 없음</li>'
+    if not s2_items_html:
+        s2_items_html = '<li style="line-height: 1.4; color:#64748b;">최신 스크리닝 데이터 없음</li>'
+    if not s3_items_html:
+        s3_items_html = '<li style="line-height: 1.4; color:#64748b;">최신 스크리닝 데이터 없음</li>'
 
     import sys
     agents_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "schedule check", "agents")
@@ -813,7 +815,9 @@ def generate_index():
     </div>
     """
 
-    # index.html 파일 작성
+    # index.html 파일 작성 (Python 3.9 f-string 호환: </script> 이스케이프 사전 처리)
+    reports_json_safe = json.dumps(report_list, ensure_ascii=False).replace("</", "<\\/")
+    ticker_json_safe = json.dumps(ticker_items, ensure_ascii=False).replace("</", "<\\/")
     html_content = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -1537,8 +1541,8 @@ def generate_index():
     </footer>
 
     <script>
-        const reportsData = {json.dumps(report_list, ensure_ascii=False)};
-        const tickerData = {json.dumps(ticker_items, ensure_ascii=False)};
+        const reportsData = {reports_json_safe};
+        const tickerData = {ticker_json_safe};
         
         // --- 티커 배너 로직 ---
         let currentTickerIndex = 0;
