@@ -78,3 +78,14 @@
 
 ---
 각 에이전트는 독립적인 스크립트로 구성되어 있으며 단독 실행(`python3 agent_name.py`)을 통해 수집 결과를 테스트할 수 있습니다. 에이전트를 추가하거나 삭제할 때는 오케스트레이터(`schedule_orchestrator.py`)의 호출 로직도 함께 수정해야 합니다.
+
+---
+
+## 🛠️ 최근 변경 이력 (Changelog)
+
+### [2026-12-19] 인프라 정리 및 `adkan연구3` 연동 정합성 반영
+- **미사용 8월 구버전 `연구3` 복제 파일 8종 제거 (커밋 `ac0afd2b`)**:
+  - 삭제: `kis_client.py`, `telegram_bot.py`, `run_screening_pipeline.py`, `run_feedback_pipeline.py`, `run_daily_surge_report_pipeline.py`, `cron_all_pipelines.sh`, `AGENTS_연구3.md`, `ARCHITECTURE_연구3.md`
+  - 유지: `collector.py`, `screener.py`, `config.py` (매주 일요일 `09:00` 실행되는 `run_sector_report_pipeline.py`가 직접 import)
+- **일정 DB·뉴스 연동 안내**: `adkan연구3`의 `trade_agent.py`가 `schedule check/master_schedule_db.csv`(`-1~+7일` 유상증자·의무보유·보호예수·권리락·전환사채 등)를 직접 참조하고, `news_momentum_parser.py`가 `reports/*_장전.md` 헤드라인 내 종목명/코드 포함 매칭을 수행하도록 정렬됨.
+- **용량 점검 기준**: `data_cache/`(`20M`), `docs_cache/`(`8.3M`), `local_schedule_run.log`(`20M`)는 `.gitignore` 적용(Git 추적 0건). 현재 `.git` `1.0G` / `charts/` `665M`(5,269 PNG)로 추후 30~60일 경과 차트 정리 또는 WebP 압축 검토 필요.

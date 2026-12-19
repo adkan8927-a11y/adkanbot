@@ -87,3 +87,12 @@
 1. **API 키 재발급 시 동기화 의무**: API 키(Gemini, Naver, Telegram 등)나 깃허브 PAT 토큰을 새로 발급받았을 경우, **로컬 `.env` 파일과 GitHub Secrets 양쪽 모두에 즉시 동기화 반영**해야 합니다. (Secrets 미업데이트 시 API 예외로 깃허브 액션 종료됨)
 2. **Node.js Deprecation 경고 해석**: 깃허브 액션 로그의 `Node.js 20 is deprecated...` 문구는 Runner 런타임 버전 변경 안내 경고(Warning)이며, 빌드 실패(Exit Code 1)의 직접 원인이 아닙니다. Exit Code 1 발생 시 Secrets 키의 유효성을 최우선 점검해야 합니다.
 
+---
+
+## 6. 📝 시스템 변경 이력 (Architecture Changelog)
+
+### [2026-12-19] 저장소 단일화 1차 정리 & `adkan연구3` Phase 2·3 연동 정렬
+- **`adkan연구2` 루트 레거시 정리 (커밋 `ac0afd2b`)**: 어디서도 import되지 않던 8월 구버전 `연구3` 복제본 8개 파일 삭제. `run_sector_report_pipeline.py` 의존성(`collector.py`, `screener.py`, `config.py`)은 유지.
+- **`adkan연구3` 독립 Git 저장소 도입 (`daa6733`, `887205e`)**: `.env`, `state/`, `logs/`, `data_cache/` 등을 `.gitignore`로 제외하고 Phase 2(모듈화·Rate Limiter·비동기 손절·부분체결 동기화·`15:18` 크론 확장) 및 Phase 3(OHLCV `universe`/`session` 캐시 분리·`count=520`·단일 `targets.json` TOP3 스키마·`master_schedule_db.csv` 직접 조회·뉴스 매칭 교정) 기준선 구축.
+- **남은 보안/용량 후속 항목**: `adkan연구2/.git/config` 내 GitHub PAT Keychain 이전, `TELEGRAM_GROUP_ID` `.env`/GitHub Secrets 분리, `charts/`(`665M`, `.git` `1.0G`) 보존/압축 정책 결정.
+
