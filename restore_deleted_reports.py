@@ -144,10 +144,13 @@ def restore_all_missing(push=True):
         ensure_on_main(cwd=BASE_DIR)
 
     in_head_reports = _get_head_files("reports/")
-    all_hist_reports = _search_files_in_history(["reports/202*"])
+    in_head_basenames = {os.path.basename(p) for p in in_head_reports}
+    all_hist_reports = _search_files_in_history(["reports/202*", "reports/202*-*/202*"])
     missing_reports = [
         f for f in all_hist_reports
-        if f not in in_head_reports and f.count("/") == 1 and re.search(r"reports/\d{4}-\d{2}-\d{2}_", f)
+        if f not in in_head_reports
+        and os.path.basename(f) not in in_head_basenames
+        and re.search(r"reports/(?:\d{4}-\d{2}/)?\d{4}-\d{2}-\d{2}_", f)
     ]
 
     missing_dates = sorted(set(re.search(r"(\d{4}-\d{2}-\d{2})", f).group(1) for f in missing_reports))

@@ -102,3 +102,8 @@
 - **수집 에이전트 & 대시보드·CI**: `dart_agent.py` 8종 공시 누락 복구, `dapa_agent.py` 키 이중 인코딩 방지, `broker_report_agent.py` 정규화·`±1일` 매칭, `keyword_manager.py` 후보 저장 및 섹터별 30일 가지치기, `rss_global`/`rss_policy` 기준일 주입, `schedule_orchestrator.py` HTML 태그 정리, `generate_index.py` `mtime` 증분 빌드·VIP 3건 보장·티커 XSS 방지(`esc()`), `git_sync_helper.py --prefer-theirs-data` 및 `daily_news.yml` 동기화 로직 통합, `requirements.txt` 의존성 보완.
 - **Wave 4 보류**: `데일리뉴스(장전|장중|장후|주말).py` 4종 개편, `charts/`(`665M`) 보존·압축 정책, PAT/텔레그램 보안 키 이전·교체, `adkan연구3` 원격 저장소 연결.
 
+### [2026-12-19] `reports/` 월별 자동 아카이브 구조 전환 (옵션 A)
+- **`reports/` 디렉토리 정책**: 루트에는 **당월(`YYYY-MM`) 리포트**와 활성 파일(`broker_upgrades.csv`, `latest_screening_snapshot.json`, `charts -> ../charts`)만 유지하고, 과거 월 리포트(`.md`, `.html`, `*_targets.json`)는 `reports/YYYY-MM/`에, 과거 백테스트 CSV는 `reports/archive/`에 보관(`archive_monthly_reports.py`).
+- **경로·정본 무결성**: `generate_index.py`가 빌드 시작 시 전월 파일을 자동 아카이브하며, 중복 `.md`는 큰 정본 우선 보존, 하위 HTML의 `../../index.html`·`../../charts/`·월 경계 `../YYYY-MM/` 링크를 멱등 보정, `(date, type)` 중복을 제거(`1,154개 → 135개`, `reportsData` 537건·중복 0건).
+- **교차 저장소 호환**: `keyword_manager.py`, `restore_deleted_reports.py`, `adkan연구3`(`news_momentum_parser.py`, `trade_agent.py`, `run_feedback_pipeline.py`) 모두 `reports/` 및 `reports/YYYY-MM/` 폴백 탐색을 지원 (`데일리뉴스*.py` 4종 무수정).
+

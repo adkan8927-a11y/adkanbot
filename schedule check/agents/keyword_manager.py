@@ -244,19 +244,23 @@ def backfill_historical_reports():
         print("❌ reports 디렉토리가 존재하지 않습니다.")
         return
 
-    md_files = [f for f in os.listdir(reports_dir) if f.endswith(".md")]
+    md_files = []
+    for root, dirs, files in os.walk(reports_dir):
+        dirs[:] = [d for d in dirs if d not in ("archive", "charts")]
+        for f in files:
+            if f.endswith(".md"):
+                md_files.append(os.path.join(root, f))
     print(f"📂 총 {len(md_files)}개의 과거 시황 리포트(.md) 발견.")
 
     keyword_db = load_keywords()
     hit_counts = {}
     last_hit_dates = {}
 
-    for fname in md_files:
+    for fpath in md_files:
+        fname = os.path.basename(fpath)
         # 파일명에서 날짜 추출 (예: 2026-07-27_장후.md -> 2026-07-27)
         date_match = re.search(r'\d{4}-\d{2}-\d{2}', fname)
         file_date = date_match.group(0) if date_match else "2026-07-01"
-
-        fpath = os.path.join(reports_dir, fname)
         try:
             with open(fpath, "r", encoding="utf-8") as f:
                 content = f.read()

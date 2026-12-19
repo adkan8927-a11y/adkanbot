@@ -286,10 +286,25 @@ def generate_index():
     if not os.path.exists(reports_dir):
         os.makedirs(reports_dir)
 
-    # reports 디렉토리 및 모든 월별 서브디렉토리 내의 md 파일 탐색
-    report_list = []
-    
-    for root, _, files in os.walk(reports_dir):
+    # 옵션 A: 과거 월 리포트 자동 아카이브 (당월만 루트 유지, 중복 정본 보존 및 하위 HTML 상대경로 보정)
+    try:
+        from archive_monthly_reports import archive_old_months, fix_subdir_html_links
+        arch_res = archive_old_months(reports_dir=reports_dir)
+        if any(arch_res.get(k, 0) > 0 for k in ("moved_md", "moved_html", "moved_json", "moved_csv", "fixed_html")):
+            print(
+                f"📦 과거 월 자동 아카이브 반영: md={arch_res['moved_md']}, html={arch_res['moved_html']}, "
+                f"json={arch_res['moved_json']}, csv={arch_res['moved_csv']}, 경로보정={arch_res['fixed_html']}"
+            )
+    except Exception as arch_err:
+        print(f"⚠️ 월별 아카이브 단계 경고: {arch_err}")
+        def fix_subdir_html_links(html_text, current_month=None):
+            return html_text
+
+    # reports 디렉토리 및 모든 월별 서브디렉토리 내의 md 파일 탐색 (archive/charts 제외, (date, type) 중복 제거)
+    report_map = {}
+
+    for root, dirs, files in os.walk(reports_dir):
+        dirs[:] = [d for d in dirs if d not in ("archive", "charts")]
         for filename in files:
             match = re.match(r"^(\d{4}-\d{2}-\d{2})_(장전|장중|장후|주말|스크리닝|피드백|5대섹터_통합분석|위클리브리핑|당일상한가급등)\.md$", filename)
             if match:
@@ -298,7 +313,20 @@ def generate_index():
                 filepath = os.path.join(root, filename)
                 html_filename = filename.replace(".md", ".html")
                 html_filepath = os.path.join(root, html_filename)
-                
+                root_html_filepath = os.path.join(reports_dir, html_filename)
+                is_subdir = os.path.normpath(html_filepath) != os.path.normpath(root_html_filepath)
+
+                # 중복 (date, type) 발견 시 크기가 큰 원본 .md 우선 채택
+                md_size = os.path.getsize(filepath) if os.path.exists(filepath) else 0
+                dedup_key = (date_str, report_type)
+                prev = report_map.get(dedup_key)
+                if prev is not None and prev["_md_size"] > md_size:
+                    continue
+                if prev is not None and prev["_md_size"] == md_size and not is_subdir:
+                    # 동일 크기면 당월은 루트, 과거 월은 하위 폴더 우선
+                    if date_str[:7] < datetime.now().strftime("%Y-%m"):
+                        continue
+
                 # HTML 파일 생성 (스토커/스크리닝/피드백/당일상한가급등 등 커스텀 리치 HTML이 존재하는 경우 오버라이드 방지)
                 title_str = f"{date_str} 당일 상한가/급등주 분석" if report_type == "당일상한가급등" else (f"{date_str} 위클리 브리핑" if "위클리" in report_type or "5대섹터" in report_type else (f"{date_str} {report_type} 리포트" if report_type in ("스크리닝", "피드백") else f"{date_str} {report_type} 시황 리포트"))
                 is_custom_html = report_type in ("스크리닝", "피드백", "당일상한가급등", "위클리브리핑") and os.path.exists(html_filepath)
@@ -310,34 +338,46 @@ def generate_index():
                         print(f"Error compiling HTML for {filename}: {e}")
                 elif is_custom_html:
                     print(f"🎨 커스텀 리치 HTML 리포트 보존: {html_filepath}")
-                
-                # 루트 및 월별 서브폴더 양방향 fallback HTML 복사 (옛/신 텔레그램 링크 모두 404 방지)
-                import shutil
-                root_html_filepath = os.path.join(reports_dir, html_filename)
+
+                # 하위 폴더 HTML 상대경로 보정 (../../index.html, ../../charts/)
+                if is_subdir and os.path.exists(html_filepath):
+                    try:
+                        with open(html_filepath, "r", encoding="utf-8", errors="ignore") as hf:
+                            raw_html = hf.read()
+                        fixed_html = fix_subdir_html_links(raw_html, current_month=date_str[:7])
+                        if fixed_html != raw_html:
+                            with open(html_filepath, "w", encoding="utf-8") as hf:
+                                hf.write(fixed_html)
+                    except Exception as fix_err:
+                        print(f"Subdir link fix error for {html_filename}: {fix_err}")
+
+                # 당월 루트 HTML -> 월별 서브폴더 사본 생성 시에도 상대경로 보정 (과거 월 하위 HTML은 루트로 역복사하지 않음)
                 month_subfolder = os.path.join(reports_dir, date_str[:7])
                 subfolder_html_filepath = os.path.join(month_subfolder, html_filename)
-
-                if html_filepath != root_html_filepath and os.path.exists(html_filepath):
-                    try:
-                        shutil.copy2(html_filepath, root_html_filepath)
-                    except Exception as copy_err:
-                        print(f"Fallback copy error for {html_filename}: {copy_err}")
-                elif html_filepath == root_html_filepath and os.path.exists(html_filepath):
+                if not is_subdir and os.path.exists(html_filepath):
                     try:
                         os.makedirs(month_subfolder, exist_ok=True)
-                        shutil.copy2(html_filepath, subfolder_html_filepath)
+                        with open(html_filepath, "r", encoding="utf-8", errors="ignore") as hf:
+                            raw_html = hf.read()
+                        sub_html = fix_subdir_html_links(raw_html, current_month=date_str[:7])
+                        if not os.path.exists(subfolder_html_filepath) or os.path.getmtime(html_filepath) > os.path.getmtime(subfolder_html_filepath):
+                            with open(subfolder_html_filepath, "w", encoding="utf-8") as sf:
+                                sf.write(sub_html)
                     except Exception as copy_err:
                         print(f"Fallback copy to subfolder error for {html_filename}: {copy_err}")
-                
+
                 # 상대 경로 계산 (index.html 기준 경로)
                 rel_html_path = os.path.relpath(html_filepath, ".").replace("\\", "/")
-                report_list.append({
+                report_map[dedup_key] = {
                     "date": date_str,
                     "type": report_type,
                     "filename": filename,
                     "html_path": rel_html_path,
-                    "summary": "당일 상한가/하한가 및 150억+15%+ 폭등주 분석 카드 리포트" if report_type == "당일상한가급등" else ("5대 주도 섹터 업황 분석 및 주간 브리핑 리포트" if report_type in ("위클리브리핑", "5대섹터_통합분석") else ("실전플랜 1 성과 추적 피드백 리포트" if report_type == "피드백" else ("실전플랜 1 기반 매매 후보 스크리닝 리포트" if report_type == "스크리닝" else "")))
-                })
+                    "summary": "당일 상한가/하한가 및 150억+15%+ 폭등주 분석 카드 리포트" if report_type == "당일상한가급등" else ("5대 주도 섹터 업황 분석 및 주간 브리핑 리포트" if report_type in ("위클리브리핑", "5대섹터_통합분석") else ("실전플랜 1 성과 추적 피드백 리포트" if report_type == "피드백" else ("실전플랜 1 기반 매매 후보 스크리닝 리포트" if report_type == "스크리닝" else ""))),
+                    "_md_size": md_size,
+                }
+
+    report_list = [{k: v for k, v in item.items() if k != "_md_size"} for item in report_map.values()]
             
     # 날짜 및 발행 우선순위 내림차순 정렬 (동일 날짜 내: 당일상한가급등 > 피드백 > 스크리닝 > 장후 > 장중 > 장전 > 주말)
     type_order = {"당일상한가급등": 10, "피드백": 9, "스크리닝": 8, "장후": 7, "장중": 6, "장전": 5, "주말": 4, "위클리브리핑": 3, "5대섹터_통합분석": 2}
@@ -523,10 +563,15 @@ def generate_index():
     s2_items_html = ""
     s3_items_html = ""
     
-    scr_files = glob.glob(os.path.join(reports_dir, "202*-*-*_스크리닝.md"))
+    scr_html_path = ""
+    scr_files = (
+        glob.glob(os.path.join(reports_dir, "202*-*-*_스크리닝.md"))
+        + glob.glob(os.path.join(reports_dir, "202*-*", "202*-*-*_스크리닝.md"))
+    )
     if scr_files:
-        latest_file = sorted(scr_files)[-1]
+        latest_file = sorted(scr_files, key=lambda p: os.path.basename(p))[-1]
         scr_date_str = os.path.basename(latest_file).split("_")[0]
+        scr_html_path = os.path.relpath(latest_file.replace(".md", ".html"), ".").replace("\\", "/")
         
         try:
             scr_dt = datetime.strptime(scr_date_str, "%Y-%m-%d")
@@ -681,7 +726,7 @@ def generate_index():
             <h3 style="font-size: 1.15rem; font-weight: 700; color: #047857; display: flex; align-items: center; gap: 0.5rem; margin: 0; border: none; padding: 0;">
                 📈 [실전플랜 1] {trade_date_str} 추천 매매 종목 <span style="font-size: 0.8rem; background: #d1fae5; color: #065f46; padding: 0.25rem 0.75rem; border-radius: 50px; font-weight: 600;">{scr_date_str} 종가 스캔</span>
             </h3>
-            <a href="reports/{scr_date_str}_스크리닝.html" style="text-decoration: none; color: #047857; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.3rem; background: #ffffff; border: 1px solid #a7f3d0; padding: 0.4rem 0.9rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.1); transition: all 0.2s;">
+            <a href="{scr_html_path or f'reports/{scr_date_str}_스크리닝.html'}" style="text-decoration: none; color: #047857; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.3rem; background: #ffffff; border: 1px solid #a7f3d0; padding: 0.4rem 0.9rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.1); transition: all 0.2s;">
                 전체 스크리닝 리포트 보기 &rarr;
             </a>
         </div>

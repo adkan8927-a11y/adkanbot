@@ -105,3 +105,11 @@
   - `git_sync_helper.py` · `.github/workflows/daily_news.yml`: `--prefer-theirs-data` 옵션 추가 및 원격 CI 인라인 `git merge --ours` 블록을 `git_sync_helper.py sync --prefer-theirs-data`로 일원화.
   - `requirements.txt`: `numpy`, `pyarrow`, `beautifulsoup4`, `python-dotenv`, `pdfplumber`, `yfinance`, `markdown` 추가.
 - **보류 항목 (Wave 4)**: `데일리뉴스(장전|장중|장후|주말).py` 4종, `charts/` 용량 정리, `.git/config` PAT Keychain 이전 및 `TELEGRAM_GROUP_ID`/BotFather 토큰 교체.
+
+### [2026-12-19] `reports/` 월별 자동 아카이브 도입 (옵션 A: 당월만 루트 유지)
+- **`archive_monthly_reports.py` 신규 추가**: KST 현재 월(`YYYY-MM`)보다 이전인 날짜 기반 리포트(`.md`, `.html`, `*_targets.json`)를 `reports/YYYY-MM/`으로 이동하고, 과거 백테스트 CSV 2종(`backtest_*.csv`)은 `reports/archive/`로 이동(`broker_upgrades.csv`, `latest_screening_snapshot.json`, `charts` 심볼릭 링크는 루트 유지).
+  - 첫 실행 결과: `reports/` 루트 **1,154개 → 135개**(약 88% 축소). 중복 `.md` 65건(`2026-06` 16건 빈 더미 포함)은 크기 기준 정본 보존(루트정본 15 / 하위정본 50), `2026-08`·`2026-09` 단독 `주말.md` 8건 유지(총 543 `.md` 무손실).
+  - 하위 폴더 HTML 상대경로 멱등 보정(`href="../index.html"` → `../../index.html`, `src="charts/` → `../../charts/`, 월 경계 형제 링크 `../YYYY-MM/파일명.html`): 총 **416건**(초기 408건 + 월 경계 8건) 자동 교정.
+- **`generate_index.py` 연동**: 시작 시 `archive_old_months()` 자동 호출, `archive`/`charts` 제외 및 `(date, type)` 중복 제거(63건 이중 등록 해소, `reportsData` 537건 / 중복 0건 / 누락 0건), 당월 HTML 하위 사본 생성 시 상대경로 자동 보정, `scr_files` 재귀 탐색 및 최신 스크리닝 링크 동적화.
+- **참조 경로 폴백 보강**: `keyword_manager.py`(`os.walk`), `restore_deleted_reports.py`(`reports/YYYY-MM/` 기존 파일 인식), `adkan연구3`의 `news_momentum_parser.py`·`trade_agent.py`·`run_feedback_pipeline.py`(루트+`YYYY-MM/` 폴백).
+- **참고**: `데일리뉴스(장전|장중|장후|주말).py` 4종은 수정하지 않았으며, 매월 1일 이후 `generate_index.py` 실행 시 전월 리포트가 자동 아카이브됩니다. 과거 월 루트 `.html`은 제거되어 예전 텔레그램 루트 URL은 404이며, 대시보드(`index.html`) 링크는 정상 동작합니다.
