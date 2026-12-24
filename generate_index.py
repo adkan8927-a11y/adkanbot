@@ -5,7 +5,52 @@ import re
 import subprocess
 import sys
 import pandas as pd
-from datetime import datetime
+from datetime import datetime, timedelta
+
+# KRX 고정 양력 휴장일 (매년 자동 적용: MM-DD)
+KRX_FIXED_CLOSED_MD = {
+    "01-01",  # 신정
+    "03-01",  # 삼일절
+    "05-01",  # 근로자의 날
+    "05-05",  # 어린이날
+    "06-06",  # 현충일
+    "08-15",  # 광복절
+    "10-03",  # 개천절
+    "10-09",  # 한글날
+    "12-25",  # 성탄절(크리스마스)
+    "12-31",  # KRX 연말 휴장일
+}
+
+# KRX 음력/대체/임시 휴장일 (YYYY-MM-DD)
+KRX_EXTRA_HOLIDAYS = {
+    # 2026년
+    "2026-02-16", "2026-02-17", "2026-02-18",  # 설날 연휴
+    "2026-03-02",                              # 삼일절 대체공휴일
+    "2026-05-24", "2026-05-25",                # 부처님오신날 및 대체공휴일
+    "2026-06-03",                              # 제9회 전국동시지방선거
+    "2026-08-17",                              # 광복절 대체공휴일
+    "2026-09-24", "2026-09-25", "2026-09-26",  # 추석 연휴
+    "2026-10-05",                              # 개천절 대체공휴일
+    # 2027년
+    "2027-02-08", "2027-02-09",                # 설날 연휴 및 대체공휴일 (2/7 일요일)
+    "2027-05-13",                              # 부처님오신날
+    "2027-08-16",                              # 광복절 대체공휴일
+    "2027-09-14", "2027-09-15", "2027-09-16",  # 추석 연휴
+    "2027-10-04",                              # 개천절 대체공휴일
+    "2027-10-11",                              # 한글날 대체공휴일
+}
+
+
+def get_next_krx_trading_day(base_dt: datetime) -> datetime:
+    """주말 및 KRX 휴장일(양력 고정 공휴일, 12/31 연말 휴장일, 설/추석/대체공휴일)을 건너뛰어 다음 거래일 반환."""
+    next_dt = base_dt + timedelta(days=1)
+    while (
+        next_dt.weekday() >= 5
+        or next_dt.strftime("%m-%d") in KRX_FIXED_CLOSED_MD
+        or next_dt.strftime("%Y-%m-%d") in KRX_EXTRA_HOLIDAYS
+    ):
+        next_dt += timedelta(days=1)
+    return next_dt
 
 def convert_md_to_html(md_path, html_path, title_str):
     # markdown 라이브러리 동적 설치 및 가져오기
@@ -575,14 +620,9 @@ def generate_index():
         
         try:
             scr_dt = datetime.strptime(scr_date_str, "%Y-%m-%d")
-            if scr_dt.weekday() == 4: # Friday
-                next_dt = scr_dt + timedelta(days=3)
-            elif scr_dt.weekday() == 5: # Saturday
-                next_dt = scr_dt + timedelta(days=2)
-            else:
-                next_dt = scr_dt + timedelta(days=1)
+            next_dt = get_next_krx_trading_day(scr_dt)
             trade_date_str = next_dt.strftime("%y-%m-%d")
-        except:
+        except Exception:
             trade_date_str = "차일"
             
         try:
