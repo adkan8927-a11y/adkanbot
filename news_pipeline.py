@@ -52,6 +52,20 @@ MODE_TITLES = {
     "주말": "# 주말 주요 뉴스",
 }
 
+MODE_ISSUE_HEADERS = {
+    "장전": "## 🔥 TODAY ISSUE (오늘의 5대 핵심 줄기)",
+    "장중": "## 🔥 장중 핵심 이슈 (실시간 5줄)",
+    "장후": "## 🔥 장후 핵심 이슈 (내일 장 체크 5줄)",
+    "주말": "## 🔥 주말 핵심 이슈 (월요일 장 체크 5줄)",
+}
+
+MODE_TELEGRAM_ISSUE_HEADERS = {
+    "장전": "🔥 TODAY ISSUE",
+    "장중": "🔥 장중 핵심 이슈",
+    "장후": "🔥 장후 핵심 이슈 (내일 장 체크)",
+    "주말": "🔥 주말 핵심 이슈 (월요일 장 체크)",
+}
+
 
 def load_config(path: Path = CONFIG_PATH) -> dict:
     if not path.exists():
@@ -199,9 +213,9 @@ def render_markdown_report(
         "",
     ]
 
-    # 상단 TODAY ISSUE 5줄 (연구1 scan_news_hidden_catalysts.py의 ^[\*\-]\s+\[ 2중 스캔 회피를 위해 ↳ 사용)
+    # 상단 모드별 핵심 5줄 (연구1 scan_news_hidden_catalysts.py의 ^[\*\-]\s+\[ 2중 스캔 회피를 위해 ↳ 사용)
     if today_issues:
-        lines.append("## 🔥 TODAY ISSUE (오늘의 5대 핵심 줄기)")
+        lines.append(MODE_ISSUE_HEADERS.get(mode, "## 🔥 TODAY ISSUE (오늘의 5대 핵심 줄기)"))
         for ti in today_issues:
             clean_t = re.sub(r"[\r\n\t]+", " ", ti["title"]).strip().replace("[", "［").replace("]", "］")
             clean_s = re.sub(r"[\r\n\t]+", " ", ti["summary"]).strip()
@@ -260,7 +274,7 @@ def send_telegram_alert(report_md: str, today_issues: list, report_date: str, mo
         "",
     ]
     if today_issues:
-        msg_lines.append("🔥 TODAY ISSUE")
+        msg_lines.append(MODE_TELEGRAM_ISSUE_HEADERS.get(mode, "🔥 TODAY ISSUE"))
         for idx, ti in enumerate(today_issues[:5], 1):
             msg_lines.append(f"{idx}. {ti['hashtag']} — {ti['summary']}")
     else:
