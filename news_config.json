@@ -1,0 +1,1399 @@
+{
+  "version": "v5.1-25sec",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "embedding_model": "jhgan/ko-sroberta-multitask",
+  "sector_order": [
+    "경제 일반",
+    "미중패권전쟁",
+    "국제 - 미국",
+    "국제 - 유럽",
+    "국제 - 중국",
+    "국제 - 그외",
+    "원자재",
+    "정부정책",
+    "반도체",
+    "자동차",
+    "이차전지",
+    "전력 / 에너지",
+    "AI / 로봇",
+    "IT / 신기술",
+    "BIO / 의료AI",
+    "조선 / 해운",
+    "우주 / 항공",
+    "코인 / STO",
+    "IP / 엔터",
+    "건설 / 인프라",
+    "국방 / 방산",
+    "정치",
+    "M&A / 주요 공시",
+    "해외 이슈",
+    "기타"
+  ],
+  "thresholds": {
+    "domestic_route": 0.55,
+    "foreign_route": 0.52,
+    "title_verify": 0.48,
+    "title_verify_rule": 0.42,
+    "dedup_sector_title": 0.6,
+    "dedup_sector_title_assist": 0.54,
+    "dedup_sector_desc": 0.68,
+    "dedup_global_title": 0.64,
+    "max_series_per_sector": 1,
+    "t4_saturation_min_high": 2,
+    "foreign_translate_max": 60,
+    "dart_max_items": 8,
+    "top_n_by_mode": {
+      "장전": 7,
+      "장중": 5,
+      "장후": 5,
+      "주말": 7
+    }
+  },
+  "scoring": {
+    "tier_weights": {
+      "T1": 0.12,
+      "S": 0.08,
+      "T2": 0.06,
+      "T3": 0.0,
+      "T4": -0.12
+    },
+    "t4_catalyst_weight": -0.04,
+    "catalyst_bonus": 0.06
+  },
+  "publishers": {
+    "tier1": [
+      "yna.co.kr",
+      "einfomax.co.kr",
+      "hankyung.com",
+      "mk.co.kr",
+      "sedaily.com",
+      "edaily.co.kr",
+      "fnnews.com",
+      "asiae.co.kr",
+      "mt.co.kr",
+      "newsis.com",
+      "news1.kr",
+      "chosun.com",
+      "biz.chosun.com",
+      "thelec.kr",
+      "naver:001",
+      "naver:015",
+      "naver:009",
+      "naver:011",
+      "naver:018",
+      "naver:014",
+      "naver:277",
+      "naver:008",
+      "naver:003",
+      "naver:421",
+      "naver:366",
+      "cnbc.com",
+      "reuters.com",
+      "bloomberg.com",
+      "wsj.com",
+      "ft.com",
+      "fda.gov",
+      "dart.fss.or.kr"
+    ],
+    "tier2": [
+      "etoday.co.kr",
+      "moneys.co.kr",
+      "joongang.co.kr",
+      "donga.com",
+      "kmib.co.kr",
+      "hankookilbo.com",
+      "khan.co.kr",
+      "dt.co.kr",
+      "heraldcorp.com",
+      "wowtv.co.kr",
+      "sbs.co.kr",
+      "kbs.co.kr",
+      "mbc.co.kr",
+      "ytn.co.kr",
+      "yonhapnewstv.co.kr",
+      "dailian.co.kr",
+      "ajunews.com",
+      "newspim.com",
+      "infostockdaily.co.kr",
+      "financialpost.co.kr",
+      "widedaily.com",
+      "seoul.co.kr",
+      "segye.com",
+      "munhwa.com",
+      "naver:417",
+      "naver:023",
+      "naver:025",
+      "naver:020",
+      "naver:005",
+      "naver:469",
+      "naver:032",
+      "naver:029",
+      "naver:016",
+      "naver:215",
+      "naver:374",
+      "naver:056",
+      "naver:214",
+      "naver:052",
+      "naver:422",
+      "naver:119",
+      "naver:081",
+      "naver:022",
+      "naver:021",
+      "scmp.com",
+      "marketwatch.com",
+      "investing.com",
+      "seekingalpha.com",
+      "prnewswire.com",
+      "businesswire.com",
+      "techcrunch.com",
+      "teslarati.com",
+      "nvidia.com"
+    ],
+    "specialist": {
+      "thelec.kr": [
+        "반도체",
+        "이차전지",
+        "IT / 신기술"
+      ],
+      "etnews.com": [
+        "반도체",
+        "AI / 로봇",
+        "IT / 신기술",
+        "이차전지",
+        "자동차"
+      ],
+      "naver:030": [
+        "반도체",
+        "AI / 로봇",
+        "IT / 신기술",
+        "이차전지",
+        "자동차"
+      ],
+      "zdnet.co.kr": [
+        "AI / 로봇",
+        "IT / 신기술",
+        "반도체",
+        "IP / 엔터"
+      ],
+      "naver:092": [
+        "AI / 로봇",
+        "IT / 신기술",
+        "반도체",
+        "IP / 엔터"
+      ],
+      "ddaily.co.kr": [
+        "반도체",
+        "AI / 로봇",
+        "IT / 신기술",
+        "이차전지"
+      ],
+      "naver:138": [
+        "반도체",
+        "AI / 로봇",
+        "IT / 신기술",
+        "이차전지"
+      ],
+      "techm.kr": [
+        "IP / 엔터",
+        "AI / 로봇",
+        "IT / 신기술",
+        "코인 / STO"
+      ],
+      "irobotnews.com": [
+        "AI / 로봇"
+      ],
+      "hellot.net": [
+        "AI / 로봇",
+        "반도체",
+        "IT / 신기술",
+        "전력 / 에너지"
+      ],
+      "thebionews.net": [
+        "BIO / 의료AI"
+      ],
+      "biospectator.com": [
+        "BIO / 의료AI"
+      ],
+      "press9.kr": [
+        "BIO / 의료AI"
+      ],
+      "medipana.com": [
+        "BIO / 의료AI"
+      ],
+      "dailypharm.com": [
+        "BIO / 의료AI"
+      ],
+      "biospace.com": [
+        "BIO / 의료AI"
+      ],
+      "tokenpost.kr": [
+        "코인 / STO"
+      ],
+      "coinreaders.com": [
+        "코인 / STO"
+      ],
+      "e-platform.net": [
+        "전력 / 에너지",
+        "원자재"
+      ],
+      "electimes.com": [
+        "전력 / 에너지"
+      ],
+      "trendforce.com": [
+        "반도체",
+        "IT / 신기술"
+      ],
+      "cnevpost.com": [
+        "이차전지",
+        "자동차"
+      ]
+    },
+    "tier4": [
+      "pinpointnews.co.kr",
+      "thefairnews.co.kr",
+      "kjdaily.com",
+      "jemin.com",
+      "wikitree.co.kr",
+      "polinews.co.kr",
+      "gukjenews.com",
+      "cbci.co.kr",
+      "topstarnews.net",
+      "00news.co.kr",
+      "gokorea.kr",
+      "bntnews.co.kr",
+      "theasian.asia",
+      "cpbc.co.kr",
+      "webeconomy.co.kr",
+      "ppss.kr",
+      "gamevu.co.kr",
+      "thevaluenews.co.kr",
+      "nbntv.co.kr",
+      "job-post.co.kr",
+      "siminilbo.co.kr",
+      "globalepic.co.kr",
+      "incheonilbo.com",
+      "kyeonggi.com",
+      "joongangenews.com",
+      "kado.net",
+      "kwnews.co.kr"
+    ]
+  },
+  "domestic_rss_feeds": [
+    {
+      "name": "연합뉴스·경제",
+      "url": "https://www.yna.co.kr/rss/economy.xml",
+      "max": 40
+    },
+    {
+      "name": "연합뉴스·산업",
+      "url": "https://www.yna.co.kr/rss/industry.xml",
+      "max": 40
+    },
+    {
+      "name": "연합뉴스·국제",
+      "url": "https://www.yna.co.kr/rss/international.xml",
+      "max": 40
+    },
+    {
+      "name": "연합뉴스·마켓",
+      "url": "https://www.yna.co.kr/rss/market.xml",
+      "max": 40
+    },
+    {
+      "name": "연합인포맥스",
+      "url": "https://news.einfomax.co.kr/rss/allArticle.xml",
+      "max": 40
+    },
+    {
+      "name": "연합인포맥스·증권",
+      "url": "https://news.einfomax.co.kr/rss/S1N2.xml",
+      "max": 25
+    },
+    {
+      "name": "인포스탁데일리",
+      "url": "https://www.infostockdaily.co.kr/rss/allArticle.xml",
+      "max": 40
+    },
+    {
+      "name": "이데일리·증권",
+      "url": "http://rss.edaily.co.kr/stock_news.xml",
+      "max": 40
+    },
+    {
+      "name": "아시아경제·증권",
+      "url": "https://www.asiae.co.kr/rss/stock.htm",
+      "max": 40
+    },
+    {
+      "name": "파이낸셜뉴스·증권",
+      "url": "https://www.fnnews.com/rss/r20/fn_realnews_stock.xml",
+      "max": 40
+    },
+    {
+      "name": "이투데이",
+      "url": "https://rss.etoday.co.kr/eto/etoday_news_all.xml",
+      "max": 40
+    },
+    {
+      "name": "한국경제·금융",
+      "url": "https://www.hankyung.com/feed/finance",
+      "max": 40
+    },
+    {
+      "name": "한국경제·국제",
+      "url": "https://www.hankyung.com/feed/international",
+      "max": 30
+    },
+    {
+      "name": "매일경제·증권",
+      "url": "https://www.mk.co.kr/rss/50200011/",
+      "max": 40
+    },
+    {
+      "name": "조선비즈",
+      "url": "https://biz.chosun.com/arc/outboundfeeds/rss/?outputType=xml",
+      "max": 40
+    },
+    {
+      "name": "뉴시스·경제",
+      "url": "https://www.newsis.com/RSS/economy.xml",
+      "max": 40
+    },
+    {
+      "name": "뉴시스·산업",
+      "url": "https://www.newsis.com/RSS/industry.xml",
+      "max": 40
+    },
+    {
+      "name": "디일렉",
+      "url": "https://www.thelec.kr/rss/allArticle.xml",
+      "max": 35
+    },
+    {
+      "name": "파이낸셜포스트",
+      "url": "https://www.financialpost.co.kr/rss/allArticle.xml",
+      "max": 25
+    },
+    {
+      "name": "와이드데일리",
+      "url": "https://www.widedaily.com/rss/allArticle.xml",
+      "max": 25
+    }
+  ],
+  "foreign_rss_feeds": [
+    {
+      "name": "CNBC",
+      "badge": "CNBC",
+      "tier_group": 1,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "cnbc.com",
+      "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+      "max": 25
+    },
+    {
+      "name": "CNBC Finance",
+      "badge": "CNBC",
+      "tier_group": 1,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "cnbc.com",
+      "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html",
+      "max": 25
+    },
+    {
+      "name": "CNBC Tech",
+      "badge": "CNBC",
+      "tier_group": 1,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "cnbc.com",
+      "url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+      "max": 25
+    },
+    {
+      "name": "CNBC World",
+      "badge": "CNBC",
+      "tier_group": 1,
+      "asia_live": true,
+      "lang": "en",
+      "domain": "cnbc.com",
+      "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+      "max": 20
+    },
+    {
+      "name": "Investing KR",
+      "badge": "Investing",
+      "tier_group": 1,
+      "asia_live": true,
+      "lang": "ko",
+      "domain": "investing.com",
+      "url": "https://kr.investing.com/rss/news.rss",
+      "max": 15
+    },
+    {
+      "name": "Investing All",
+      "badge": "Investing",
+      "tier_group": 1,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "investing.com",
+      "url": "https://www.investing.com/rss/news.rss",
+      "max": 15
+    },
+    {
+      "name": "Investing Stock",
+      "badge": "Investing",
+      "tier_group": 1,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "investing.com",
+      "url": "https://www.investing.com/rss/news_25.rss",
+      "max": 15
+    },
+    {
+      "name": "SCMP Business",
+      "badge": "SCMP",
+      "tier_group": 1,
+      "asia_live": true,
+      "lang": "en",
+      "domain": "scmp.com",
+      "url": "https://www.scmp.com/rss/92/feed",
+      "max": 25
+    },
+    {
+      "name": "SCMP Tech",
+      "badge": "SCMP",
+      "tier_group": 1,
+      "asia_live": true,
+      "lang": "en",
+      "domain": "scmp.com",
+      "url": "https://www.scmp.com/rss/36/feed",
+      "max": 25
+    },
+    {
+      "name": "SCMP China",
+      "badge": "SCMP",
+      "tier_group": 1,
+      "asia_live": true,
+      "lang": "en",
+      "domain": "scmp.com",
+      "url": "https://www.scmp.com/rss/4/feed",
+      "max": 20
+    },
+    {
+      "name": "Bloomberg Markets",
+      "badge": "Bloomberg",
+      "tier_group": 1,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "bloomberg.com",
+      "url": "https://feeds.bloomberg.com/markets/news.rss",
+      "max": 20
+    },
+    {
+      "name": "Bloomberg Tech",
+      "badge": "Bloomberg",
+      "tier_group": 1,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "bloomberg.com",
+      "url": "https://feeds.bloomberg.com/technology/news.rss",
+      "max": 20
+    },
+    {
+      "name": "WSJ Markets",
+      "badge": "WSJ",
+      "tier_group": 1,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "wsj.com",
+      "url": "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
+      "max": 20
+    },
+    {
+      "name": "MarketWatch",
+      "badge": "MarketWatch",
+      "tier_group": 1,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "marketwatch.com",
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "max": 15
+    },
+    {
+      "name": "SeekingAlpha",
+      "badge": "SeekingAlpha",
+      "tier_group": 1,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "seekingalpha.com",
+      "url": "https://seekingalpha.com/market_currents.xml",
+      "max": 15
+    },
+    {
+      "name": "Reuters (GoogleRSS)",
+      "badge": "Reuters",
+      "tier_group": 2,
+      "asia_live": true,
+      "lang": "en",
+      "domain": "reuters.com",
+      "url": "https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "max": 25
+    },
+    {
+      "name": "Bloomberg (GoogleRSS)",
+      "badge": "Bloomberg",
+      "tier_group": 2,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "bloomberg.com",
+      "url": "https://news.google.com/rss/search?q=site:bloomberg.com+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "max": 20
+    },
+    {
+      "name": "TrendForce (GoogleRSS)",
+      "badge": "TrendForce",
+      "tier_group": 2,
+      "asia_live": true,
+      "lang": "en",
+      "domain": "trendforce.com",
+      "url": "https://news.google.com/rss/search?q=site:trendforce.com+when:2d&hl=en-US&gl=US&ceid=US:en",
+      "max": 15
+    },
+    {
+      "name": "BioSpace (GoogleRSS)",
+      "badge": "BioSpace",
+      "tier_group": 2,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "biospace.com",
+      "url": "https://news.google.com/rss/search?q=site:biospace.com+when:2d&hl=en-US&gl=US&ceid=US:en",
+      "max": 15
+    },
+    {
+      "name": "NVIDIA Blog",
+      "badge": "NVIDIA",
+      "tier_group": 3,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "nvidia.com",
+      "url": "https://blogs.nvidia.com/feed/",
+      "max": 10
+    },
+    {
+      "name": "Teslarati",
+      "badge": "Teslarati",
+      "tier_group": 3,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "teslarati.com",
+      "url": "https://www.teslarati.com/feed/",
+      "max": 10
+    },
+    {
+      "name": "TechCrunch",
+      "badge": "TechCrunch",
+      "tier_group": 3,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "techcrunch.com",
+      "url": "https://techcrunch.com/feed/",
+      "max": 15
+    },
+    {
+      "name": "CnEVPost",
+      "badge": "CnEVPost",
+      "tier_group": 3,
+      "asia_live": true,
+      "lang": "en",
+      "domain": "cnevpost.com",
+      "url": "https://cnevpost.com/feed/",
+      "max": 20
+    },
+    {
+      "name": "FDA (GoogleRSS)",
+      "badge": "FDA",
+      "tier_group": 3,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "fda.gov",
+      "url": "https://news.google.com/rss/search?q=site:fda.gov/news-events/press-announcements+when:3d&hl=en-US&gl=US&ceid=US:en",
+      "max": 15
+    },
+    {
+      "name": "PRNewswire Health",
+      "badge": "PRNewswire",
+      "tier_group": 3,
+      "asia_live": true,
+      "lang": "en",
+      "domain": "prnewswire.com",
+      "url": "https://www.prnewswire.com/rss/health-latest-news/health-latest-news-list.rss",
+      "max": 15
+    },
+    {
+      "name": "PRNewswire Tech",
+      "badge": "PRNewswire",
+      "tier_group": 3,
+      "asia_live": true,
+      "lang": "en",
+      "domain": "prnewswire.com",
+      "url": "https://www.prnewswire.com/rss/technology-latest-news/technology-latest-news-list.rss",
+      "max": 15
+    },
+    {
+      "name": "BusinessWire Tech (GoogleRSS)",
+      "badge": "BusinessWire",
+      "tier_group": 3,
+      "asia_live": false,
+      "lang": "en",
+      "domain": "businesswire.com",
+      "url": "https://news.google.com/rss/search?q=site:businesswire.com+(AI+OR+semiconductor+OR+biotech+OR+FDA)+when:2d&hl=en-US&gl=US&ceid=US:en",
+      "max": 15
+    }
+  ],
+  "foreign_prefilter_keywords": [
+    "nvidia",
+    "amd",
+    "intel",
+    "tsmc",
+    "asml",
+    "micron",
+    "samsung",
+    "hynix",
+    "sk hynix",
+    "hbm",
+    "dram",
+    "nand",
+    "ssd",
+    "semiconductor",
+    "chip",
+    "foundry",
+    "ai ",
+    "openai",
+    "anthropic",
+    "claude",
+    "gemini",
+    "chatgpt",
+    "gpu",
+    "data center",
+    "datacenter",
+    "robot",
+    "humanoid",
+    "tesla",
+    "spacex",
+    "starlink",
+    "optimus",
+    "robotaxi",
+    "fsd",
+    "waymo",
+    "ev ",
+    "battery",
+    "catl",
+    "byd",
+    "lithium",
+    "solid-state",
+    "ess",
+    "lfp",
+    "hyundai",
+    "kia",
+    "fda",
+    "phase 1",
+    "phase 2",
+    "phase 3",
+    "clinical",
+    "trial",
+    "approval",
+    "drug",
+    "biotech",
+    "lilly",
+    "novo nordisk",
+    "obesity",
+    "glp-1",
+    "wegovy",
+    "ozempic",
+    "cancer",
+    "adc",
+    "biosimilar",
+    "fed",
+    "fomc",
+    "powell",
+    "cpi",
+    "pce",
+    "ppi",
+    "inflation",
+    "rate cut",
+    "rate hike",
+    "treasury",
+    "yield",
+    "tariff",
+    "trade war",
+    "export control",
+    "sanction",
+    "china",
+    "taiwan",
+    "rare earth",
+    "oil",
+    "opec",
+    "brent",
+    "wti",
+    "gold",
+    "copper",
+    "uranium",
+    "lng",
+    "natural gas",
+    "nuclear",
+    "smr",
+    "grid",
+    "transformer",
+    "power",
+    "solar",
+    "quantum",
+    "photonics",
+    "6g",
+    "defense",
+    "missile",
+    "drone",
+    "shipbuilding",
+    "navy",
+    "hormuz",
+    "iran",
+    "ukraine",
+    "israel",
+    "bitcoin",
+    "crypto",
+    "stablecoin",
+    "etf",
+    "ipo",
+    "merger",
+    "acquisition",
+    "earnings",
+    "guidance",
+    "apple",
+    "microsoft",
+    "google",
+    "alphabet",
+    "amazon",
+    "meta",
+    "broadcom",
+    "marvell",
+    "palantir",
+    "boj",
+    "ecb",
+    "yen",
+    "yuan",
+    "nikkei",
+    "nasdaq",
+    "s&p 500",
+    "dow",
+    "wall street"
+  ],
+  "sectors": {
+    "경제 일반": {
+      "routing_phrases": [
+        "코스피 코스닥 마감 시황",
+        "코스피 급등락 변동성 장세",
+        "외국인 기관 순매수 순매도 수급",
+        "개인 개미 투자자 증시 매수세",
+        "원 달러 환율 외환시장 마감",
+        "국고채 3년물 금리 채권시장",
+        "회사채 금리 기업 자금조달",
+        "한국은행 기준금리 동결 인하",
+        "공매도 재개 금지 증시 영향",
+        "신용융자 빚투 반대매매 급증",
+        "증시 거래대금 투자자 예탁금",
+        "국민연금 국내주식 투자 비중",
+        "대체거래소 넥스트레이드 NXT 거래대금",
+        "MSCI 선진국지수 WGBI 국채 편입",
+        "레버리지 곱버스 ETF 자금 유입",
+        "국내 수출입 무역수지 경기 동향",
+        "코스피 코스닥 PBR 저평가",
+        "은행 대출 금리 가계신용 금융불안"
+      ],
+      "search_queries": [
+        "코스피 코스닥 마감",
+        "외국인 기관 순매수",
+        "원달러 환율 마감",
+        "국고채 3년물 금리",
+        "한국은행 기준금리",
+        "공매도 빚투 반대매매",
+        "국민연금 국내주식",
+        "대체거래소 넥스트레이드",
+        "MSCI WGBI 편입",
+        "레버리지 ETF 자금"
+      ]
+    },
+    "미중패권전쟁": {
+      "routing_phrases": [
+        "미국 대중국 관세 무역전쟁 보복",
+        "트럼프 대중국 고율 관세 부과",
+        "미국 대중국 반도체 수출통제 규제",
+        "중국 희토류 갈륨 수출통제 무기화",
+        "미중 정상회담 무역협상 관세 유예",
+        "미국 중국 빅테크 블랙리스트 제재",
+        "틱톡 매각 미국 중국 기술 갈등",
+        "대만 해협 군사 긴장 무기판매",
+        "남중국해 영유권 분쟁 해상 충돌",
+        "EU 유럽 대중국 관세 세이프가드",
+        "중국 사이버 공격 기밀 탈취",
+        "탈중국 핵심광물 공급망 재편"
+      ],
+      "search_queries": [
+        "미중 관세 무역전쟁",
+        "대중국 반도체 수출통제",
+        "중국 희토류 수출통제",
+        "미중 정상회담 협상",
+        "대만 해협 군사 갈등",
+        "남중국해 분쟁",
+        "중국 블랙리스트 제재",
+        "EU 중국 관세"
+      ]
+    },
+    "국제 - 미국": {
+      "routing_phrases": [
+        "뉴욕증시 다우 나스닥 S&P500 마감",
+        "미국 증시 나스닥 급등락 랠리",
+        "미국 연준 Fed FOMC 금리 결정",
+        "연준 의장 파월 워시 금리 발언",
+        "미국 소비자물가 CPI 인플레이션",
+        "미국 생산자물가 PPI 도매물가",
+        "미국 개인소비지출 PCE 물가 지표",
+        "미국 신규 실업수당 청구건수 고용",
+        "미국 비농업 고용 실업률 지표",
+        "미국 국채 수익률 10년물 금리",
+        "미국 GDP 성장률 소매판매 지표",
+        "트럼프 행정부 미국 관세 무역정책",
+        "미국 연방정부 셧다운 부채한도",
+        "월가 투자은행 미국 증시 전망",
+        "미국 정크본드 스태그플레이션 우려",
+        "미국 달러 인덱스 강세 약세"
+      ],
+      "search_queries": [
+        "뉴욕증시 다우 나스닥",
+        "미국 연준 FOMC 금리",
+        "미국 CPI PPI 물가",
+        "미국 PCE 인플레이션",
+        "미국 실업수당 비농업고용",
+        "미국 국채 수익률",
+        "미국 GDP 성장률",
+        "미국 셧다운 관세 정책"
+      ]
+    },
+    "국제 - 유럽": {
+      "routing_phrases": [
+        "유럽증시 독일 영국 프랑스 마감",
+        "유럽중앙은행 ECB 기준금리 결정",
+        "영란은행 영국 기준금리 통화정책",
+        "유로존 독일 인플레이션 물가 지표",
+        "유로존 영국 PMI 제조업 경기지표",
+        "러시아 우크라이나 전쟁 교전 공습",
+        "우크라이나 러시아 휴전 종전 협상",
+        "젤렌스키 푸틴 평화회담 특사",
+        "우크라이나 전후 재건사업 모듈러주택",
+        "나토 NATO 유럽 국방예산 무기 지원",
+        "EU 유럽연합 재정규제 클라우드 주권",
+        "자포리자 원전 방사능 유럽 위기"
+      ],
+      "search_queries": [
+        "유럽증시 마감 시황",
+        "ECB 영란은행 기준금리",
+        "유로존 인플레이션 PMI",
+        "러시아 우크라이나 휴전",
+        "우크라이나 재건사업",
+        "나토 국방예산 지원"
+      ]
+    },
+    "국제 - 중국": {
+      "routing_phrases": [
+        "중국증시 상하이 선전 마감 시황",
+        "홍콩 항셍지수 중화권 증시 마감",
+        "중국 인민은행 금리 LPR 역레포",
+        "중국 경기부양책 내수 소비 부양",
+        "중국 위안화 환율 변동성",
+        "중국 수출입 소매판매 GDP 지표",
+        "중국 디플레이션 소비 둔화",
+        "중국 부동산 개발사 완커 디폴트",
+        "중국 양회 중전회 시진핑 경제정책",
+        "중국 무비자 입국 한한령 완화",
+        "대만 경제성장률 수출 경기 전망"
+      ],
+      "search_queries": [
+        "중국증시 상하이 마감",
+        "중국 인민은행 금리",
+        "중국 경기부양책 내수",
+        "중국 위안화 디플레이션",
+        "중국 부동산 디폴트",
+        "중국 양회 무비자 한한령"
+      ]
+    },
+    "국제 - 그외": {
+      "routing_phrases": [
+        "미국 이란 공습 보복 군사충돌",
+        "미국 이란 핵협상 핵시설 우라늄",
+        "이스라엘 이란 교전 전면전 위기",
+        "이스라엘 헤즈볼라 하마스 가자 휴전",
+        "호르무즈 해협 봉쇄 홍해 후티 공격",
+        "일본 도쿄증시 닛케이지수 마감",
+        "일본은행 BOJ 기준금리 인상 엔화",
+        "일본 총리 정치 경제 재정 정책",
+        "인도 인도네시아 신흥국 증시 금리",
+        "중동 전쟁 지정학 휴전 합의"
+      ],
+      "search_queries": [
+        "미국 이란 공습 협상",
+        "이스라엘 중동 휴전",
+        "호르무즈 해협 봉쇄",
+        "도쿄증시 닛케이 마감",
+        "일본은행 BOJ 금리 엔화",
+        "인도 신흥국 증시 금리"
+      ]
+    },
+    "원자재": {
+      "routing_phrases": [
+        "국제 유가 브렌트유 WTI 급등락",
+        "원유 가격 배럴당 상승 하락",
+        "OPEC 플러스 원유 증산 감산 합의",
+        "미국 원유 재고 비축유 방출",
+        "국제 금값 온스당 사상 최고치",
+        "금 은 귀금속 안전자산 랠리",
+        "구리 알루미늄 보크사이트 비철금속 가격",
+        "철강 열연 강관 관세 공급과잉",
+        "텅스텐 핵심광물 원자재 사재기",
+        "천연가스 LNG 국제 가격 급등",
+        "동해 심해 가스전 유전 시추",
+        "우라늄 석탄 곡물 원자재 가격"
+      ],
+      "search_queries": [
+        "국제유가 브렌트유 WTI",
+        "OPEC 원유 증산 감산",
+        "국제 금값 온스당",
+        "구리 알루미늄 가격",
+        "철강 관세 공급망",
+        "천연가스 가격 수급",
+        "텅스텐 핵심광물 공급망"
+      ]
+    },
+    "정부정책": {
+      "routing_phrases": [
+        "상법 개정안 이사의 충실의무 통과",
+        "자사주 소각 의무화 주가 누르기 방지법",
+        "기업 밸류업 프로그램 증시 개혁 정책",
+        "대주주 양도세 배당소득 법인세 세제 개편",
+        "국민성장펀드 국부펀드 정책금융 조성",
+        "한미 관세협상 대미투자 통상전략",
+        "정부 첨단산업 육성 규제완화 국정과제",
+        "의대 정원 증원 전공의 의료개혁",
+        "노란봉투법 최저임금 노사정 노동정책",
+        "대형마트 의무휴업 소비쿠폰 내수대책",
+        "저출생 고령화 인구구조 연금개혁",
+        "금산분리 완화 공정위 금융위 규제개편",
+        "대통령 정상외교 경제사절단 G7 APEC"
+      ],
+      "search_queries": [
+        "상법 개정안 자사주",
+        "밸류업 세제 개편",
+        "국민성장펀드 국부펀드",
+        "한미 관세협상 대미투자",
+        "정부 첨단산업 지원",
+        "노란봉투법 의무휴업",
+        "금융위 공정위 규제완화"
+      ]
+    },
+    "반도체": {
+      "routing_phrases": [
+        "D램 낸드 메모리 가격 급등 슈퍼사이클",
+        "HBM4 HBM3E 고대역폭메모리 경쟁",
+        "삼성전자 SK하이닉스 반도체 실적 투자",
+        "엔비디아 AI칩 블랙웰 GPU 공급망",
+        "TSMC 삼성 파운드리 2나노 수주",
+        "반도체 유리기판 TGV 기판 양산",
+        "FC-BGA 패키지 기판 품귀 수혜",
+        "TC본더 하이브리드 본딩 후공정 장비",
+        "기업용 고용량 eSSD AI 서버 수요",
+        "마이크론 인텔 ARM 글로벌 반도체",
+        "반도체 소부장 EUV 포토레지스트 국산화",
+        "반도체 테스트소켓 계측 검사장비",
+        "중국 창신메모리 CXMT DDR5 공급",
+        "차량용 반도체 자율주행 칩 팹리스",
+        "CXL PIM 온디바이스 AI 반도체"
+      ],
+      "search_queries": [
+        "D램 낸드 메모리 가격",
+        "HBM4 HBM3E 하이닉스",
+        "삼성 파운드리 TSMC",
+        "반도체 유리기판 FC-BGA",
+        "TC본더 하이브리드본딩",
+        "엔비디아 AI칩 패키징",
+        "반도체 소부장 장비 수주",
+        "기업용 SSD 메모리",
+        "마이크론 인텔 반도체"
+      ]
+    },
+    "자동차": {
+      "routing_phrases": [
+        "현대차 기아 글로벌 자동차 판매량",
+        "전기차 하이브리드 HEV 친환경차 판매",
+        "테슬라 로보택시 FSD 완전자율주행",
+        "웨이모 현대차 레벨4 자율주행 협력",
+        "현대차그룹 미국 공장 HMGMA 생산",
+        "미국 EU 전기차 보조금 IRA 관세",
+        "중국산 전기차 BYD 지커 글로벌 진출",
+        "완성차 노조 파업 공장 가동률",
+        "전기차 충전기 무선충전 인프라 실증",
+        "자동차 전장부품 SDV 차량용 소프트웨어",
+        "테슬라 사이버트럭 리비안 폭스바겐 신차"
+      ],
+      "search_queries": [
+        "현대차 기아 판매량",
+        "테슬라 로보택시 FSD",
+        "자율주행 웨이모 현대차",
+        "전기차 하이브리드 판매",
+        "전기차 관세 보조금",
+        "전기차 충전기 인프라",
+        "완성차 전장부품 SDV"
+      ]
+    },
+    "이차전지": {
+      "routing_phrases": [
+        "K배터리 LG엔솔 삼성SDI SK온 실적 수주",
+        "AI 데이터센터 테슬라 ESS 배터리 공급",
+        "전고체 배터리 파일럿 라인 전해질 양산",
+        "LFP 리튬인산철 양극재 배터리 양산",
+        "나트륨 이온 배터리 CATL 차세대 개발",
+        "리튬 수산화리튬 가격 반등 광물 추출",
+        "양극재 음극재 실리콘음극재 동박 소재",
+        "폐배터리 사용후배터리 리사이클링 재활용",
+        "4680 원통형 각형 배터리 공급계약",
+        "배터리 합작공장 단독법인 전기차 캐즘",
+        "배터리 열폭주 지연 분리막 장비 수주"
+      ],
+      "search_queries": [
+        "LG엔솔 삼성SDI ESS",
+        "전고체 배터리 양산",
+        "LFP 양극재 배터리",
+        "나트륨 배터리 CATL",
+        "리튬 가격 배터리 소재",
+        "폐배터리 리사이클링",
+        "4680 원통형 각형 배터리",
+        "이차전지 합작공장 수주"
+      ]
+    },
+    "전력 / 에너지": {
+      "routing_phrases": [
+        "AI 데이터센터 전력난 전력수요 급증",
+        "초고압 변압기 전력기기 미국 수출",
+        "소형모듈원자로 SMR 차세대 원전 승인",
+        "체코 신규 원전 본계약 한수원 수주",
+        "글로벌 원전 르네상스 원전 재가동",
+        "송배전 전력망 에너지 고속도로 투자",
+        "두산에너빌리티 한전 열병합 가스복합발전 수주",
+        "태양광 해상풍력 재생에너지 대규모 투자",
+        "핵융합 에너지 원전 해체 핵연료 공급",
+        "수소 경제 생태계 연료전지 청정수소",
+        "탄소배출권 RE100 신재생에너지 정책"
+      ],
+      "search_queries": [
+        "데이터센터 전력난 변압기",
+        "전력기기 초고압 수출",
+        "SMR 소형모듈원자로",
+        "체코 원전 한수원 수주",
+        "전력망 에너지 고속도로",
+        "두산에너빌리티 발전 수주",
+        "태양광 해상풍력 투자",
+        "핵융합 수소 인프라"
+      ]
+    },
+    "AI / 로봇": {
+      "routing_phrases": [
+        "휴머노이드 로봇 아틀라스 옵티머스 상용화",
+        "피지컬 AI 로봇 훈련소 협동로봇 자동화",
+        "보스턴다이내믹스 로봇 감속기 액추에이터 부품",
+        "오픈AI 챗GPT 앤트로픽 차세대 AI 모델",
+        "일론 머스크 xAI 딥시크 생성형 AI",
+        "초대형 AI 데이터센터 스타게이트 AI 팩토리",
+        "AI 에이전트 AX 전환 기업용 LLM 솔루션",
+        "소버린 AI 국가 인프라 클라우드 GPU 확보",
+        "네이버 삼성SDS LG CNS 빅테크 AI 협력",
+        "AI 스타트업 투자 AI 비전 로보틱스"
+      ],
+      "search_queries": [
+        "휴머노이드 로봇 상용화",
+        "피지컬AI 협동로봇",
+        "로봇 감속기 액추에이터",
+        "오픈AI 앤트로픽 AI모델",
+        "AI 데이터센터 스타게이트",
+        "AI 에이전트 생성형AI",
+        "소버린AI AI팩토리"
+      ]
+    },
+    "IT / 신기술": {
+      "routing_phrases": [
+        "양자컴퓨팅 양자칩 상용화 양자기술",
+        "양자암호통신 양자보안 차세대 통신",
+        "광통신 광케이블 CPO 데이터 병목 해소",
+        "사이버보안 해킹 취약점 개인정보 유출",
+        "6G AI랜 무선통신장비 기지국 수주",
+        "애플 아이폰 갤럭시 스마트폰 판매 신제품",
+        "폴더블 아이폰 OLED 디스플레이 패널 공급",
+        "XR 스마트안경 비전프로 AR VR 헤드셋",
+        "액침냉각 데이터센터 클라우드 장애 보안",
+        "상온 초전도체 신소재 원천기술 실험",
+        "핀테크 애플페이 간편결제 알뜰폰 플랫폼"
+      ],
+      "search_queries": [
+        "양자컴퓨팅 양자암호",
+        "광통신 광케이블 CPO",
+        "사이버보안 해킹 개인정보유출",
+        "6G 무선통신장비 AI랜",
+        "폴더블 아이폰 OLED",
+        "XR 스마트안경 비전프로",
+        "액침냉각 초전도체"
+      ]
+    },
+    "BIO / 의료AI": {
+      "routing_phrases": [
+        "비만치료제 GLP-1 위고비 마운자로 임상",
+        "먹는 비만약 경구용 체중감량 신약",
+        "일라이릴리 노보노르디스크 빅파마 비만 당뇨",
+        "신약 임상 1상 2상 3상 전임상 결과",
+        "미국 FDA 신약 승인 품목허가 IND",
+        "항암제 이중항체 ADC 면역세포치료제 CAR-NK",
+        "K바이오 글로벌 빅파마 기술이전 라이선스아웃",
+        "바이오시밀러 CDMO 위탁생산 생물보안법 수혜",
+        "알츠하이머 치매 파킨슨 희귀질환 신약",
+        "의료AI 진단 솔루션 병원 도입 FDA",
+        "보툴리눔 톡신 필러 에스테틱 해외 수출",
+        "셀트리온 알테오젠 에이비엘바이오 자가면역 학회",
+        "의약품 관세 건강보험 적용 백신 치료제"
+      ],
+      "search_queries": [
+        "비만치료제 위고비 마운자로",
+        "신약 임상 3상 FDA 승인",
+        "항암제 ADC 이중항체",
+        "바이오 기술이전 계약",
+        "바이오시밀러 CDMO 생물보안법",
+        "알츠하이머 치매 신약",
+        "의료AI FDA 승인",
+        "보툴리눔 톡신 수출"
+      ]
+    },
+    "조선 / 해운": {
+      "routing_phrases": [
+        "한미 조선협력 마스가 MASGA 필리조선소",
+        "미 해군 함정 MRO 유지보수 정비 수주",
+        "캐나다 잠수함 수주전 핵추진 잠수함 건조",
+        "KDDX 군함 호위함 구축함 선도함 건조",
+        "K조선 한화오션 HD현대중공업 삼성중공업 수주",
+        "LNG 운반선 FLNG 부유식 설비 신조선가",
+        "글로벌 컨테이너 해상운임지수 SCFI 상승",
+        "조선 기자재 선박 엔진 LNG 밸브 납품",
+        "북극항로 쇄빙선 자율운항 스마트 조선소"
+      ],
+      "search_queries": [
+        "한미 조선협력 필리조선소",
+        "미 해군 함정 MRO",
+        "캐나다 잠수함 KDDX 핵잠",
+        "LNG 운반선 FLNG 수주",
+        "글로벌 해운운임 컨테이너",
+        "조선 기자재 신조선가",
+        "북극항로 쇄빙선"
+      ]
+    },
+    "우주 / 항공": {
+      "routing_phrases": [
+        "스페이스X IPO 나스닥 상장 공모 청약",
+        "스페이스X 스타십 시험비행 로켓 발사",
+        "스타링크 저궤도 위성통신 서비스 도입",
+        "우주 AI 데이터센터 스페이스X 공급망",
+        "NASA 아르테미스 달 탐사 화성 블루오리진",
+        "누리호 재사용 발사체 우주항공청 스타트업",
+        "위성 안테나 위성 부품 우주산업 ETF",
+        "UAM 도심항공교통 드론 항공기 발주"
+      ],
+      "search_queries": [
+        "스페이스X IPO 상장",
+        "스타링크 저궤도 위성",
+        "스타십 우주 데이터센터",
+        "아르테미스 NASA 발사체",
+        "누리호 우주항공청 위성",
+        "UAM 도심항공교통 드론",
+        "스페이스X"
+      ]
+    },
+    "코인 / STO": {
+      "routing_phrases": [
+        "원화 스테이블코인 발행 입법 제도화",
+        "스테이블코인 결제 상표권 출원 활용",
+        "테더 서클 글로벌 스테이블코인 규제",
+        "비트코인 이더리움 가상자산 시세 급등락",
+        "비트코인 알트코인 현물 ETF 자금 유입",
+        "토큰증권 STO 법제화 가이드라인 제도권",
+        "실물자산 토큰화 RWA 금융기관 경쟁",
+        "한국은행 CBDC 디지털화폐 실거래 테스트",
+        "두나무 업비트 빗썸 가상자산 거래소 지분",
+        "가상자산 과세 유예 법인투자 금가분리",
+        "블록체인 웹3 위믹스 디지털자산 생태계"
+      ],
+      "search_queries": [
+        "원화 스테이블코인 입법",
+        "테더 서클 스테이블코인",
+        "비트코인 현물 ETF",
+        "토큰증권 STO RWA",
+        "한국은행 CBDC 디지털화폐",
+        "두나무 업비트 빗썸",
+        "가상자산 과세 금가분리"
+      ]
+    },
+    "IP / 엔터": {
+      "routing_phrases": [
+        "K팝 BTS 블랙핑크 에스파 앨범 컴백",
+        "하이브 엔터 기획사 월드투어 공연 흥행",
+        "신작 게임 정식 출시 사전예약 흥행",
+        "넥슨 넷마블 펄어비스 엔씨 크래프톤 신작",
+        "붉은사막 스텔라블레이드 콘솔 게임 출시",
+        "웹툰 웹소설 애니메이션 글로벌 IP 확장",
+        "넷플릭스 글로벌 OTT K콘텐츠 드라마 영화",
+        "중국 게임 판호 발급 한한령 해제 엔터"
+      ],
+      "search_queries": [
+        "BTS 하이브 K팝 컴백",
+        "신작 게임 출시 사전예약",
+        "넥슨 넷마블 펄어비스 신작",
+        "웹툰 애니메이션 IP 확장",
+        "넷플릭스 OTT K콘텐츠",
+        "중국 판호 한한령 엔터"
+      ]
+    },
+    "건설 / 인프라": {
+      "routing_phrases": [
+        "건설사 도시정비 시공사 선정 수주",
+        "국토부 주택 공급대책 인허가 착공",
+        "레미콘 시멘트 건설현장 타설 중단 공사비",
+        "GTX 철도 지하화 가덕도 신공항 토목",
+        "해외 플랜트 사우디 네옴시티 중동 수주",
+        "건설사 에너지 인프라 EPC 해외 진출",
+        "철근 누락 부실시공 건설 안전 사고",
+        "서울 아파트 매매가 집값 상승",
+        "강남 아파트 신고가 집값 양극화",
+        "수도권 아파트 전셋값 전세대출",
+        "주택담보대출 주담대 금리 코픽스",
+        "가계대출 DSR 스트레스 대출규제",
+        "재건축 재개발 아파트 분양 청약",
+        "지방 미분양 주택 경기 침체",
+        "부동산 PF 연체율 우발채무 리스크",
+        "토지거래허가제 토허제 그린벨트 해제",
+        "아파트 경매 낙찰가율 영끌 매수",
+        "다주택자 양도세 종부세 부동산 규제",
+        "전세사기 임대차법 주택시장"
+      ],
+      "search_queries": [
+        "건설사 도시정비 수주",
+        "국토부 주택 공급대책",
+        "레미콘 건설현장 공사비",
+        "GTX 철도 신공항 토목",
+        "해외 플랜트 중동 수주",
+        "사우디 네옴시티 인프라",
+        "서울 아파트 집값",
+        "주담대 금리 코픽스",
+        "가계대출 DSR 규제",
+        "수도권 전셋값 전세대출",
+        "지방 미분양 청약",
+        "부동산 PF 연체율",
+        "토허제 그린벨트 해제",
+        "철도 지하화",
+        "수도권 전세"
+      ]
+    },
+    "국방 / 방산": {
+      "routing_phrases": [
+        "K방산 K2 전차 K9 자주포 수출 수주",
+        "천무 천궁 해궁 유도무기 미사일 해외수출",
+        "유럽 폴란드 중동 방위비 증액 방산 계약",
+        "현대로템 한화에어로스페이스 LIG넥스원 방산",
+        "북한 탄도미사일 방사포 군사 도발",
+        "북핵 우라늄 핵실험 비핵화 한반도 안보",
+        "군용 무인기 공격드론 방산 배터리 국산화",
+        "한미 동맹 전작권 전환 확장억제"
+      ],
+      "search_queries": [
+        "K방산 K2전차 K9자주포",
+        "폴란드 중동 방산 수출",
+        "현대로템 LIG넥스원 수주",
+        "천궁 천무 해궁 수출",
+        "북한 탄도미사일 도발",
+        "방산 무인기 드론 국산화"
+      ]
+    },
+    "정치": {
+      "routing_phrases": [
+        "대통령 국정 지지율 여론조사 추이",
+        "민주당 국민의힘 여야 정당 지지율",
+        "대선 후보 출마 경선 공약 선거운동",
+        "지방선거 총선 여야 공천 선거전",
+        "여야 국회 입법 대치 특검법 통과",
+        "정치인 검찰 기소 재판 1심 선고",
+        "대통령 특별사면 복권 정치권 행보",
+        "전당대회 당대표 탈당 당권 경쟁",
+        "여야 유력 정치인 관련 테마주 동향"
+      ],
+      "search_queries": [
+        "대통령 정당 지지율",
+        "대선 지방선거 경선",
+        "여야 국회 특검법 대치",
+        "전당대회 당대표 공천"
+      ]
+    },
+    "M&A / 주요 공시": {
+      "routing_phrases": [
+        "주주배정 제3자배정 유상증자 결정 공시",
+        "기업 무상증자 권리락 전환사채 CB 발행",
+        "공모주 일반청약 경쟁률 청약 증거금",
+        "IPO 기관 수요예측 흥행 코스닥 상장",
+        "자사주 매입 소각 결정 주주가치 제고",
+        "중간배당 분기배당 현물배당 주주환원",
+        "경영권 분쟁 공개매수 지분 확보 경쟁",
+        "계열사 지분 매각 처분 주식 추가취득",
+        "기업 인수합병 M&A 흡수합병 본계약",
+        "대규모 블록딜 시간외 대량매매 사모펀드",
+        "주요 주주 지분 5% 보유 변동 공시",
+        "회사채 수요예측 발행 어닝 서프라이즈 실적"
+      ],
+      "search_queries": [
+        "유상증자 제3자배정 결정",
+        "공모주 청약 경쟁률 수요예측",
+        "자사주 소각 배당 주주환원",
+        "경영권 분쟁 공개매수",
+        "지분 매각 인수합병 M&A",
+        "블록딜 지분 처분",
+        "전환사채 발행 무상증자"
+      ]
+    },
+    "해외 이슈": {
+      "routing_phrases": [
+        "글로벌 빅테크 애플 MS 구글 아마존 실적",
+        "월가 대형 기술기업 IPO 인수합병 빅딜",
+        "글로벌 공급망 충격 지정학 무역 규제"
+      ],
+      "search_queries": [
+        "글로벌 빅테크 실적 투자",
+        "월가 대형 IPO 인수합병"
+      ]
+    },
+    "기타": {
+      "routing_phrases": [
+        "K뷰티 화장품 ODM 북미 유럽 수출 호조",
+        "K푸드 식품 라면 건기식 해외 수출",
+        "아프리카돼지열병 ASF 구제역 가축 방역",
+        "폭염 폭우 태풍 싱크홀 이상기후 재난",
+        "방한 외국인 관광객 면세점 여행 소비"
+      ],
+      "search_queries": [
+        "K뷰티 화장품 수출",
+        "K푸드 식품 해외 수출",
+        "ASF 구제역 가축 방역",
+        "폭염 폭우 이상기후 재난",
+        "외국인 관광객 면세점"
+      ]
+    }
+  }
+}

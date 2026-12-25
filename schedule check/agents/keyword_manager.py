@@ -189,7 +189,7 @@ def discover_hot_keywords():
     except Exception as ollama_err:
         print(f"⚠️ 로컬 Ollama 호출 실패/타임아웃 ({ollama_err}). Gemini API 폴백 시도...")
         if GEMINI_API_KEY:
-            for model_id in ["gemini-2.0-flash", "gemini-1.5-flash"]:
+            for model_id in ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]:
                 try:
                     gemini_url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={GEMINI_API_KEY}"
                     g_payload = {

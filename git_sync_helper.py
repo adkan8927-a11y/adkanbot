@@ -28,6 +28,7 @@ AUTO_GENERATED_FILES = {
     "schedule check/schedule.html",
     "schedule check/master_schedule_db.csv",
     "schedule check/vip_momentum_alerts.csv",
+    "schedule check/keyword_analytics.csv",
     "reports/broker_upgrades.csv",
     "reports/latest_screening_snapshot.json",
 }

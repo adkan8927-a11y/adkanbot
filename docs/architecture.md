@@ -24,7 +24,12 @@
 ├── index.html                   # 🎯 메인 대시보드 (뉴스 리포트 + 주간 캘린더 + 베타테스트 패널)
 ├── generate_index.py            # 메인 대시보드(index.html) 생성기
 ├── reports/                     # 에이전트가 요약한 데일리 뉴스 리포트 HTML (장전/장중/장후/주말)
-├── 데일리뉴스*.py                # 뉴스 크롤러 봇 스크립트들 (.env 기반 보안 구동)
+├── news_config.json             # 25섹터 v5.1 키워드·쿼리·5계층 언론사 티어·국내/외신 RSS·임계치 중앙 설정
+├── news_sources.py              # 네이버 API(originallink) + 국내 RSS 20피드 + 외신 1~3계층 27피드 + DART 공시
+├── news_ranker.py               # 25섹터 라우팅 + Title 보정 + P3+ 5계층 랭킹 + 1차 임베딩 디듀프(0.60/0.64)
+├── today_issue_curator.py       # Gemini 3.5 Flash-Lite 1회(문맥 중복/잡음/기반영/TODAY ISSUE 5줄) + 안전장치 4줄
+├── news_pipeline.py             # 통합 데일리 뉴스 실행 엔진 (analytics 일괄 저장 · 텔레그램 알림)
+├── 데일리뉴스*.py                # news_pipeline.py를 호출하는 얇은 래퍼 4종 (장전/장중/장후/주말)
 └── schedule check/              # 글로벌 투자 일정 및 VIP 모멘텀 스케줄러 시스템
     ├── master_schedule_db.csv   # 전체 일정이 누적되는 마스터 데이터베이스
     ├── vip_momentum_alerts.csv  # VIP 돌발 핫 모멘텀 데이터베이스
@@ -57,12 +62,12 @@
 ## 4. 데이터 흐름 및 NLP 정제 알고리즘 (Data Flow & NLP Processing)
 1. **[Trigger]**: 크론잡(Cron-job.org / Launchd)이 지정된 시간(예: 05:30, 11:30, 17:30, 23:30)에 백그라운드에서 스크립트를 실행합니다.
 2. **[Security Authentication]**: `python-dotenv`가 `.env`에서 보안키를 로드하여 안전하게 외부 API(DART, Gemini, Telegram 등)와 통신합니다.
-3. **[3단계 하이브리드 뉴스 수집 & 정제 파이프라인 (3-Stage News Pipeline)]**:
-   - **1단계 (풍부한 수집)**: 네이버 API 및 해외 RSS 수집 시 기사 `Title + Description 150자`를 결합하여 1차 임베딩 라우팅을 진행함으로써 풍부한 정보량과 나만의 키워드 학습 데이터를 확보합니다.
-   - **2단계 (섹터 오분류 핀포인트 보정)**: 라우팅 후 `부동산/아파트`, `현대차/수소차`, `유전자/바이오`, `RWA/블록체인`, `M&A/자사주/밸류업 공시`, `글로벌 반도체` 등 강제 룰을 통해 섹터 억지 분류(예: 반도체 벨트 아파트, HD현대 자사주 공시가 미국으로 튀는 현상)를 100% 교정합니다.
-   - **3단계 (동일 섹터 내 Title-Only 중복 축소 & 금액 우선 교체)**: 오직 **'동일한 섹터 내부'에서만** 기사 제목(`Title-Only`) 간 유사도(0.65 기준)를 비교하여 중복 기사를 1개로 좁히며, `29조원`, `1367억` 등 구체적 수주/투자 금액 명시 기사를 우선 대표 기사로 채택합니다.
-4. **[Financial Amount Priority Deduplication & Filtering]**:
-   - 동일 섹터 중복 검사 시, 구체적인 투자/수주 금액 수치(예: `29조원`, `1367억`, `198억달러`)가 명시된 고가치 기사를 최우선으로 채택하고 단순 시황/중복 기사는 자동 소거합니다.
+3. **[통합 데일리 뉴스 파이프라인 (`news_pipeline.py` · 25섹터 `v5.1` · `P3+` 5계층)]**:
+   - **1단계 (멀티 소스 수집 — `news_sources.py`)**: 네이버 검색 API(`originallink` 보존 · `178` 전용 쿼리) + 국내 검증 RSS 14개 매체(20피드) + 해외 외신 1~3계층(27피드, 영문 프리필터 60건 `gemini-3.5-flash-lite` 1회 번역, `Investing KR` 무번역) + 당일 OpenDART 핵심 공시(`M&A / 주요 공시` 직통).
+   - **2단계 (25섹터 라우팅·`P3+` 랭킹·1차 디듀프 — `news_ranker.py`)**: `부동산`→`건설 / 인프라` 통합 25섹터 `ko-sroberta` 라우팅(국내 `0.55` / 외신 `0.52` / 2차 Title-Only `0.48`) + `Title` 중심 보정 + `P3+` 5계층(`T1/S전문지/T2/T3/T4`) + 콘텐츠 하드컷 + 포화(`T1+T2+S >= 2`) 무촉매 `T4` 컷 + 기획 시리즈 섹터당 1건 + 1차 2단계 디듀프(동일 섹터 `0.60`/본문 보조 `0.54+0.68`, 전역 `0.64`).
+   - **3단계 (2차 문맥 중복 제거 · 기반영 판별 · `TODAY ISSUE 5줄` — `today_issue_curator.py`)**: 직전 리포트(`reports/`+`YYYY-MM/` 폴백, 최대 95건) 대조 + `gemini-3.5-flash-lite` 단일 1회 호출(`dedup_groups`, `noise_drops`, `🔁 ［기반영］`, `TODAY ISSUE 5줄`) + 파이썬 안전장치 4줄(기업명/금액 불일치 거부 · 최고 티어 자동 승격 · 단독 거시지표/타 섹터 보호 · `기반영` URL/코사인 유사도 실측 검증).
+4. **[Financial Amount & Tier Priority Deduplication]**:
+   - 동일 섹터 중복 검사 시, 동급 이상 언론사 티어이면서 구체적인 투자/수주 금액 수치(예: `29조원`, `1367억`, `198억달러`)가 명시된 고가치 기사를 우선 채택하고 단순 중복 기사는 자동 소거합니다.
 5. **[Storage & Rendering]**:
    - 원본 일정 데이터는 `master_schedule_db.csv` 와 `vip_momentum_alerts.csv` 에 유지합니다.
    - 렌더링 직전 `[권리락] [종목명] ...` 형태를 `[종목명] 유상/무상증자 권리락` 형태로 일관되게 정제합니다.
@@ -82,6 +87,7 @@
 | `DART_API_KEY` | 금융감독원 DART 전자공시 OpenAPI 인증키 | **필수** |
 | `TELEGRAM_BOT_TOKEN` | 리포트 생성 완료 텔레그램 알림 봇 토큰 | 선택 |
 | `TELEGRAM_CHAT_ID` | 텔레그램 알림 수신 채널 / 채팅방 ID | 선택 |
+| `TELEGRAM_GROUP_ID` | 텔레그램 추가 그룹방/채널 ID (하드코딩 제거 대응) | 선택 |
 
 ### 🚨 트러블슈팅 및 장애 예방 규칙
 1. **API 키 재발급 시 동기화 의무**: API 키(Gemini, Naver, Telegram 등)나 깃허브 PAT 토큰을 새로 발급받았을 경우, **로컬 `.env` 파일과 GitHub Secrets 양쪽 모두에 즉시 동기화 반영**해야 합니다. (Secrets 미업데이트 시 API 예외로 깃허브 액션 종료됨)
@@ -105,5 +111,10 @@
 ### [2026-12-19] `reports/` 월별 자동 아카이브 구조 전환 (옵션 A)
 - **`reports/` 디렉토리 정책**: 루트에는 **당월(`YYYY-MM`) 리포트**와 활성 파일(`broker_upgrades.csv`, `latest_screening_snapshot.json`, `charts -> ../charts`)만 유지하고, 과거 월 리포트(`.md`, `.html`, `*_targets.json`)는 `reports/YYYY-MM/`에, 과거 백테스트 CSV는 `reports/archive/`에 보관(`archive_monthly_reports.py`).
 - **경로·정본 무결성**: `generate_index.py`가 빌드 시작 시 전월 파일을 자동 아카이브하며, 중복 `.md`는 큰 정본 우선 보존, 하위 HTML의 `../../index.html`·`../../charts/`·월 경계 `../YYYY-MM/` 링크를 멱등 보정, `(date, type)` 중복을 제거(`1,154개 → 135개`, `reportsData` 537건·중복 0건).
-- **교차 저장소 호환**: `keyword_manager.py`, `restore_deleted_reports.py`, `adkan연구3`(`news_momentum_parser.py`, `trade_agent.py`, `run_feedback_pipeline.py`) 모두 `reports/` 및 `reports/YYYY-MM/` 폴백 탐색을 지원 (`데일리뉴스*.py` 4종 무수정).
+- **교차 저장소 호환**: `keyword_manager.py`, `restore_deleted_reports.py`, `adkan연구3`(`news_momentum_parser.py`, `trade_agent.py`, `run_feedback_pipeline.py`) 모두 `reports/` 및 `reports/YYYY-MM/` 폴백 탐색을 지원.
+
+### [2026-12-25] Wave 4 × `Signal Report` 통합 뉴스 파이프라인 전환 (`v5.1` 25섹터 · `P3+` 5계층 · `gemini-3.5-flash-lite`)
+- **모듈 단일화**: 4종 복붙 스크립트(`3,959줄`)를 `news_config.json` + `news_sources.py` + `news_ranker.py` + `today_issue_curator.py` + `news_pipeline.py`로 통합하고 기존 `데일리뉴스(장전|장중|장후|주말).py`는 얇은 래퍼로 전환.
+- **소스·품질 고도화**: 네이버 API(`originallink` 보존) + 국내 검증 RSS 20피드 + 해외 외신 1~3계층 27피드 + OpenDART 당일 핵심 공시 병합(슬롯 캡 `장전` 3건 / `장중·장후·주말` 4건), 25섹터(`부동산`→`건설 / 인프라` 통합), `P3+` 5계층 티어, 1차 임베딩(`0.60`/`0.64`) + 2차 `gemini-3.5-flash-lite` 1회(`dedup_groups`, `noise_drops`, `🔁 ［기반영］`, `TODAY ISSUE 5줄`) + 파이썬 안전장치 4줄 적용.
+- **CI · 정합성**: `daily_news.yml` `concurrency` 및 `DART_API_KEY`/`TELEGRAM_GROUP_ID` 주입, `git_sync_helper.py` `AUTO_GENERATED_FILES`에 `keyword_analytics.csv` 추가(오염 1,367행 정제 완료), 월요일 새벽 `04:50 장전`(`일 17:00~월 04:30`) 지원. *(보안 키 교체 · `charts/` 용량 정리 · Phase E `장전긴급` 3슬롯 전환은 추후 별도 트랙)*
 
