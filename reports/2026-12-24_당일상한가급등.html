@@ -1,215 +1,180 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔥 2026-12-24 당일 상한가/급등주 분석 보고서</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #0b0f19;
-  --card-bg: rgba(22, 28, 45, 0.75);
-  --card-border: rgba(255, 255, 255, 0.08);
-  --primary: #f43f5e;
-  --text: #f3f4f6;
-  --muted: #9ca3af;
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-  background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh;
-  background-image: radial-gradient(circle at 15% 15%, rgba(244, 63, 94, 0.15) 0%, transparent 45%), radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.12) 0%, transparent 45%);
-  background-attachment: fixed; padding-bottom: 5rem;
-}
-header { text-align: center; padding: 3.5rem 1.5rem 2rem; }
-.badge-main { display: inline-block; background: linear-gradient(135deg, #f43f5e, #a855f7); color: #fff; padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
-h1 { font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 800; background: linear-gradient(to right, #ffffff, #fca5a5, #f43f5e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.6rem; }
-.subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 0.4rem; }
-container { max-width: 1150px; margin: 0 auto; padding: 0 1.5rem; display: block; }
-.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
-.stat-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.2rem; text-align: center; backdrop-filter: blur(12px); }
-.stat-num { font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 800; color: #f43f5e; }
-.stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 0.2rem; }
-.section { margin-bottom: 3.5rem; }
-.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.8rem; }
-.section-title { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; }
-.section-count { background: rgba(255, 255, 255, 0.06); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; color: var(--muted); }
-.stock-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-.stock-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden; backdrop-filter: blur(12px); transition: transform 0.2s, border-color 0.2s; }
-.stock-card:hover { transform: translateY(-3px); border-color: rgba(244, 63, 94, 0.4); }
-.stock-header { padding: 1.2rem 1.5rem; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; }
-.stock-name-box { display: flex; align-items: center; gap: 0.8rem; }
-.stock-name { font-size: 1.25rem; font-weight: 700; color: #fff; }
-.stock-code { font-size: 0.85rem; color: var(--muted); background: rgba(255, 255, 255, 0.05); padding: 0.2rem 0.5rem; border-radius: 6px; }
-.tag-badge { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 50px; }
-.tag-top1 { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
-.tag-sub { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
-.stock-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; padding: 1.5rem; }
-@media (max-width: 850px) { .stock-body { grid-template-columns: 1fr; } }
-.chart-container { border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border); background: #000; }
-.chart-img { width: 100%; height: auto; display: block; }
-.info-panel { display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
-.metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
-.metric-box { background: rgba(0, 0, 0, 0.2); border: 1px solid var(--card-border); border-radius: 10px; padding: 0.6rem; text-align: center; }
-.metric-val { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.1rem; }
-.metric-lbl { font-size: 0.75rem; color: var(--muted); }
-.opinion-box { background: rgba(244, 63, 94, 0.06); border: 1px solid rgba(244, 63, 94, 0.2); border-radius: 12px; padding: 1rem; font-size: 0.88rem; line-height: 1.5; color: #e5e7eb; }
-footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 4rem; padding: 2rem; border-top: 1px solid var(--card-border); }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Evening · 시황요약 — 2026-12-24</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e14; --card: #131823; --card-alt: #181f2e; --border: rgba(255,255,255,0.09);
+      --text: #e8ecf4; --muted: #94a3b8; --dim: #64748b;
+      --up: #fb7185; --down: #60a5fa; --accent: #38bdf8; --gold: #fbbf24; --purple: #c084fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55; padding-bottom: 3rem;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1rem; }
+    header {
+      border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.2rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.75rem;
+    }
+    .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+    h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 0.15rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
+    .hash-tag {
+      background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.28);
+      padding: 0.14rem 0.55rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .nav-btn {
+      font-size: 0.78rem; color: var(--text); text-decoration: none;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 0.35rem 0.7rem; border-radius: 8px; font-weight: 600;
+    }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* KPI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.7rem; margin-bottom: 1.35rem; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1rem; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .kpi-num { font-size: 1.02rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi-drv { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
+    .kpi-flow { font-size: 0.79rem; color: #93c5fd; margin-top: 0.22rem; font-variant-numeric: tabular-nums; }
+
+    /* Section Title */
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin: 1.4rem 0 0.75rem; gap: 0.5rem; flex-wrap: wrap; }
+    .sec-title { font-size: 1.08rem; font-weight: 800; }
+    .sec-sub { font-size: 0.76rem; color: var(--dim); }
+
+    /* 한 장으로 보는 이브닝 그리드 */
+    .board-grid {
+      display: grid; gap: 0.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    }
+    .board-card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0.85rem 0.95rem; transition: border-color 0.15s, transform 0.15s;
+    }
+    .board-card:hover { border-color: rgba(56,189,248,0.5); transform: translateY(-1px); }
+    .board-hot { border-color: rgba(251,113,133,0.5); background: linear-gradient(160deg, rgba(251,113,133,0.08), var(--card) 55%); }
+    .board-down { border-color: rgba(96,165,250,0.28); background: linear-gradient(160deg, rgba(96,165,250,0.06), var(--card) 60%); }
+    .board-single { border-color: rgba(192,132,252,0.35); }
+    .b-head { display: flex; justify-content: space-between; align-items: center; gap: 0.35rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border); margin-bottom: 0.45rem; }
+    .b-title { font-size: 0.84rem; font-weight: 800; display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+    .b-amt { font-size: 0.72rem; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .b-list { display: flex; flex-direction: column; gap: 0.22rem; }
+    .b-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem; font-size: 0.8rem; }
+    .b-name { font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .b-rate { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.78rem; }
+    .b-empty { font-size: 0.76rem; color: var(--dim); }
+    .tri-up { color: var(--up); font-size: 0.65rem; margin-left: 0.2rem; }
+    .pm-dot { font-size: 0.7rem; margin-left: 0.2rem; }
+    .hot-badge { background: #e11d48; color: #fff; font-size: 0.63rem; font-weight: 800; padding: 0.08rem 0.36rem; border-radius: 4px; }
+    .down-badge { background: rgba(96,165,250,0.18); color: #93c5fd; font-size: 0.63rem; font-weight: 700; padding: 0.08rem 0.36rem; border-radius: 4px; }
+
+    /* to the DEEP cards */
+    .deep-stack { display: flex; flex-direction: column; gap: 0.85rem; }
+    .deep-card {
+      background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+      border-radius: 12px; padding: 0.95rem 1.1rem; scroll-margin-top: 1rem;
+    }
+    .deep-hot { border-left-color: var(--up); }
+    .deep-down { border-left-color: var(--down); }
+    .deep-single { border-left-color: var(--purple); }
+    .deep-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.45rem; }
+    .deep-title { font-size: 0.96rem; font-weight: 800; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .deep-meta { font-size: 0.75rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .deep-reason { font-size: 0.84rem; color: #cbd5e1; margin-top: 0.35rem; }
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
+    .st-chip {
+      background: var(--card-alt); border: 1px solid rgba(255,255,255,0.07);
+      padding: 0.24rem 0.55rem; border-radius: 7px; font-size: 0.79rem;
+    }
+    .st-amt { color: var(--dim); font-size: 0.74rem; font-variant-numeric: tabular-nums; }
+    .st-code { color: var(--dim); font-size: 0.75rem; font-family: ui-monospace, monospace; }
+    .pm-badge { background: rgba(251,191,36,0.16); color: var(--gold); font-size: 0.68rem; font-weight: 700; padding: 0.05rem 0.32rem; border-radius: 4px; margin-left: 0.28rem; }
+    .upper-pill { background: rgba(251,113,133,0.18); color: var(--up); font-size: 0.68rem; font-weight: 700; padding: 0.06rem 0.34rem; border-radius: 4px; margin-left: 0.2rem; }
+    .hist-row { margin-top: 0.28rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .hist-pill { background: rgba(255,255,255,0.05); color: var(--muted); font-size: 0.72rem; padding: 0.08rem 0.4rem; border-radius: 4px; }
+
+    /* Single stocks */
+    .single-list { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .single-row { padding: 0.55rem 0.7rem; background: var(--card-alt); border-radius: 9px; border: 1px solid rgba(255,255,255,0.05); }
+    .single-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; }
+    .single-name { font-size: 0.88rem; }
+    .single-metrics { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .single-reason { font-size: 0.82rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .news-link { color: #7dd3fc; text-decoration: none; }
+    .news-link:hover { text-decoration: underline; }
+
+    /* Chart folds */
+    .chart-fold { margin-top: 0.6rem; }
+    .chart-fold summary {
+      cursor: pointer; font-size: 0.78rem; font-weight: 600; color: var(--muted);
+      list-style: none; display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.22rem 0.55rem; border-radius: 6px; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    }
+    .chart-fold summary:hover { color: var(--accent); border-color: var(--accent); }
+    .chart-wrap { margin-top: 0.55rem; text-align: center; }
+    .chart-wrap img { max-width: 100%; width: 640px; border-radius: 10px; border: 1px solid var(--border); }
+
+    /* Appendix folds */
+    .appendix-stack { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1.4rem; }
+    .appendix-fold { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.95rem; }
+    .appendix-fold summary { cursor: pointer; font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .sum-preview { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+    .appendix-list { list-style: none; margin-top: 0.5rem; padding-top: 0.45rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.32rem; font-size: 0.81rem; color: #cbd5e1; }
+    .tag-pill { background: rgba(56,189,248,0.14); color: #7dd3fc; padding: 0.06rem 0.38rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+    .disc-pill { background: rgba(251,191,36,0.16); color: var(--gold); padding: 0.05rem 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; margin-right: 0.35rem; }
+
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.74rem; color: var(--dim); }
+
+    @media (max-width: 520px) {
+      .board-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Signal Evening · 장마감 시황요약</div>
+        <h1>2026-12-24 (목)</h1>
+        <div class="tags"><span class="hash-tag">#자동차·로봇</span><span class="hash-tag">#스페이스X·우주항공</span><span class="hash-tag">#반도체·AI</span></div>
+      </div>
+      <div class="nav-links">
+        <a class="nav-btn" href="../index.html">🏠 대시보드</a>
+        <a class="nav-btn" href="./2026-12-24_스크리닝.html">📈 매매전 스크리닝</a>
+      </div>
+    </header>
 
-<header>
-  <div class="badge-main">실전플랜 1 · 당일 상한가/급등주 리포트</div>
-  <h1>🔥 2026-12-24 시장 주도주 분석</h1>
-  <div class="subtitle">당일 상한가 및 거래대금 150억+ & +15% 이상 폭등주 분석 카드</div>
-  <div><a href="2026-12-24_스크리닝.html" style="display:inline-flex; align-items:center; gap:0.4rem; background:rgba(99, 102, 241, 0.2); border:1px solid rgba(99, 102, 241, 0.4); color:#a5b4fc; text-decoration:none; padding:0.4rem 1rem; border-radius:50px; font-size:0.85rem; font-weight:700; margin-top:0.8rem;">📈 매매전 스크리닝 보고서 보기 &rarr;</a></div>
-</header>
+    <section class="kpi-grid"><div class="kpi-card">  <div class="kpi-top"><span class="kpi-label">KOSPI</span>  <span class="kpi-num" style="color:#fb7185;">5,246.43(+0.44%)</span></div>  <div class="kpi-drv">美-中 무역 갈등 일부 완화(+) / 미래대응기금 호재 속 대규모 기관 순매수(+) / 외국인/개인 순매도(-)</div>  <div class="kpi-flow">기관 +1조5,421억 · 외인 -3,955억 · 개인 -1조1,780억</div></div><div class="kpi-card">  <div class="kpi-top"><span class="kpi-label">KOSDAQ</span>  <span class="kpi-num" style="color:#60a5fa;">737.23(-0.45%)</span></div>  <div class="kpi-drv">기관 순매도(-) / 외국인/개인 순매수(+)</div>  <div class="kpi-flow">기관 -508억 · 외인 +333억 · 개인 +599억</div></div></section>
 
-<container>
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-num">4개</div>
-      <div class="stat-label">총 주도주 포착 종목</div>
+    <div class="sec-head">
+      <h2 class="sec-title">🗺 한 장으로 보는 이브닝</h2>
+      <span class="sec-sub">클릭하면 아래 상세로 이동 · ▲ 상한가 · 🔁 장전 언급 · 마감 17:10</span>
     </div>
-    <div class="stat-card">
-      <div class="stat-num">2개</div>
-      <div class="stat-label">상한가/하한가 달성 종목</div>
+    <section class="board-grid"><a class="board-card" href="#theme-0">  <div class="b-head">    <span class="b-title">스페이스X · 우주항공산업</span>    <span class="b-amt">6,158억</span>  </div>  <div class="b-list"><div class="b-row"><span class="b-name">아주IB투자</span><span class="b-rate" style="color:#fb7185;">+23.87%</span></div><div class="b-row"><span class="b-name">미래에셋벤처투자</span><span class="b-rate" style="color:#fb7185;">+9.49%</span></div><div class="b-row"><span class="b-name">켄코아에어로스페이스</span><span class="b-rate" style="color:#fb7185;">+6.88%</span></div><div class="b-row"><span class="b-name">세아베스틸지주</span><span class="b-rate" style="color:#fb7185;">+6.44%</span></div><div class="b-row"><span class="b-name">쎄트렉아이</span><span class="b-rate" style="color:#fb7185;">+5.02%</span></div><div class="b-row"><span class="b-name">미래에셋증권</span><span class="b-rate" style="color:#fb7185;">+2.33%</span></div></div></a><a class="board-card" href="#theme-1">  <div class="b-head">    <span class="b-title">반도체·AI 인프라 관련주</span>    <span class="b-amt">3,071억</span>  </div>  <div class="b-list"><div class="b-row"><span class="b-name">세미티에스</span><span class="b-rate" style="color:#fb7185;">+8.28%</span></div><div class="b-row"><span class="b-name">프로이천</span><span class="b-rate" style="color:#fb7185;">+8.22%</span></div><div class="b-row"><span class="b-name">LG씨엔에스</span><span class="b-rate" style="color:#fb7185;">+7.18%</span></div><div class="b-row"><span class="b-name">네오셈</span><span class="b-rate" style="color:#fb7185;">+6.58%</span></div><div class="b-row"><span class="b-name">오이솔루션</span><span class="b-rate" style="color:#fb7185;">+3.07%</span></div></div></a><a class="board-card board-hot" href="#theme-2">  <div class="b-head">    <span class="b-title">자동차 대표주 · 로봇<span class="hot-badge">HOT</span></span>    <span class="b-amt">9,758억</span>  </div>  <div class="b-list"><div class="b-row"><span class="b-name">알체라</span><span class="b-rate" style="color:#fb7185;">+16.97%</span></div><div class="b-row"><span class="b-name">네오오토</span><span class="b-rate" style="color:#fb7185;">+13.09%</span></div><div class="b-row"><span class="b-name">화신정공</span><span class="b-rate" style="color:#fb7185;">+11.04%</span></div><div class="b-row"><span class="b-name">디케이티</span><span class="b-rate" style="color:#fb7185;">+10.24%</span></div><div class="b-row"><span class="b-name">현대오토에버</span><span class="b-rate" style="color:#fb7185;">+8.83%</span></div><div class="b-row"><span class="b-name">스트라드비젼</span><span class="b-rate" style="color:#fb7185;">+8.08%</span></div><div class="b-row"><span class="b-name">노타</span><span class="b-rate" style="color:#fb7185;">+6.81%</span></div><div class="b-row"><span class="b-name">세원정공</span><span class="b-rate" style="color:#fb7185;">+6.38%</span></div></div></a><a class="board-card" href="#theme-3">  <div class="b-head">    <span class="b-title">보안주(정보)</span>    <span class="b-amt">2,660억</span>  </div>  <div class="b-list"><div class="b-row"><span class="b-name">지니언스</span><span class="b-rate" style="color:#fb7185;">+13.98%</span></div><div class="b-row"><span class="b-name">이글루</span><span class="b-rate" style="color:#fb7185;">+11.11%</span></div><div class="b-row"><span class="b-name">파이오링크</span><span class="b-rate" style="color:#fb7185;">+8.41%</span></div><div class="b-row"><span class="b-name">파수AI</span><span class="b-rate" style="color:#fb7185;">+6.45%</span></div></div></a><a class="board-card" href="#theme-4">  <div class="b-head">    <span class="b-title">정치 · 인맥(한동훈)</span>    <span class="b-amt">17억</span>  </div>  <div class="b-list"><div class="b-row"><span class="b-name">아티스트컴퍼니</span><span class="b-rate" style="color:#fb7185;">+11.15%</span></div></div></a><a class="board-card" href="#theme-5">  <div class="b-head">    <span class="b-title">방위산업 · 전쟁 및 테러</span>    <span class="b-amt">608억</span>  </div>  <div class="b-list"><div class="b-row"><span class="b-name">그린광학</span><span class="b-rate" style="color:#fb7185;">+13.20%</span></div><div class="b-row"><span class="b-name">RF머트리얼즈</span><span class="b-rate" style="color:#fb7185;">+5.73%</span></div></div></a><a class="board-card board-down" href="#theme-6">  <div class="b-head">    <span class="b-title">희귀금속(희토류 등)<span class="down-badge">하락</span></span>    <span class="b-amt"></span>  </div>  <div class="b-list"><div class="b-empty">매칭 종목 없음</div></div></a><a class="board-card board-down" href="#theme-7">  <div class="b-head">    <span class="b-title">정유 · LPG<span class="down-badge">하락</span></span>    <span class="b-amt"></span>  </div>  <div class="b-list"><div class="b-empty">매칭 종목 없음</div></div></a><a class="board-card board-single" href="#singles-section">  <div class="b-head">    <span class="b-title">개별주</span>    <span class="b-amt">8종목</span>  </div>  <div class="b-list"><div class="b-row"><span class="b-name">제논<span class="tri-up">▲</span></span><span class="b-rate" style="color:#fb7185;">+185.63%</span></div><div class="b-row"><span class="b-name">비에이치</span><span class="b-rate" style="color:#fb7185;">+17.49%</span></div><div class="b-row"><span class="b-name">진흥기업</span><span class="b-rate" style="color:#fb7185;">+16.22%</span></div><div class="b-row"><span class="b-name">오가노이드사이언스</span><span class="b-rate" style="color:#fb7185;">+15.48%</span></div><div class="b-row"><span class="b-name">엠비디</span><span class="b-rate" style="color:#fb7185;">+7.94%</span></div><div class="b-row"><span class="b-name">코오롱</span><span class="b-rate" style="color:#fb7185;">+5.84%</span></div><div class="b-row"><span class="b-name">LG이노텍</span><span class="b-rate" style="color:#fb7185;">+5.60%</span></div><div class="b-row"><span class="b-name">RF시스템즈</span><span class="b-rate" style="color:#fb7185;">+4.77%</span></div></div></a></section>
+
+    <div class="sec-head">
+      <h2 class="sec-title">🔎 시장 주도 종목 — to the DEEP</h2>
+      <span class="sec-sub">상승 테마 대장주 1개 차트 제공 (기본 접힘)</span>
     </div>
-    <div class="stat-card">
-      <div class="stat-num">2개</div>
-      <div class="stat-label">150억+ & +15%+ 폭등주</div>
-    </div>
+    <section class="deep-stack"><article id="theme-0" class="deep-card">  <div class="deep-head">    <h3 class="deep-title">&lt; 스페이스X · 우주항공산업 &gt;</h3>    <span class="deep-meta">거래대금 6,158억</span>  </div>  <p class="deep-reason">스 페이스X, 스타십·슈퍼헤비 더블 포착 성공 및 엔비디아 AI 칩 약 2,500억 달러 구매 추진</p>  <div class="chip-grid"><span class="st-chip"><b>아주IB투자</b> <span style="color:#fb7185;font-weight:700;">+23.87%</span> <span class="st-amt">(3,408억)</span></span><span class="st-chip"><b>미래에셋벤처투자</b> <span style="color:#fb7185;font-weight:700;">+9.49%</span> <span class="st-amt">(1,958억)</span></span><span class="st-chip"><b>켄코아에어로스페이스</b> <span style="color:#fb7185;font-weight:700;">+6.88%</span> <span class="st-amt">(283억)</span></span><span class="st-chip"><b>세아베스틸지주</b> <span style="color:#fb7185;font-weight:700;">+6.44%</span> <span class="st-amt">(142억)</span></span><span class="st-chip"><b>쎄트렉아이</b> <span style="color:#fb7185;font-weight:700;">+5.02%</span> <span class="st-amt">(71억)</span></span><span class="st-chip"><b>미래에셋증권</b> <span style="color:#fb7185;font-weight:700;">+2.33%</span> <span class="st-amt">(296억)</span></span></div>  <details class="chart-fold"><summary>📈 대장주 차트 보기 · 아주IB투자 (+23.87% · 3,408억)</summary><div class="chart-wrap"><img src="charts/chart_surge_20261224_027360_아주IB투자.png" alt="아주IB투자 차트"/></div></details></article><article id="theme-1" class="deep-card">  <div class="deep-head">    <h3 class="deep-title">&lt; 반도체·AI 인프라 관련주 &gt;</h3>    <span class="deep-meta">거래대금 3,071억</span>  </div>  <p class="deep-reason">트럼프, 반도체 수출통제법 거부권 시사 발언 · 관련주 상승</p>  <div class="chip-grid"><span class="st-chip"><b>세미티에스</b> <span style="color:#fb7185;font-weight:700;">+8.28%</span> <span class="st-amt">(8억)</span></span><span class="st-chip"><b>프로이천</b> <span style="color:#fb7185;font-weight:700;">+8.22%</span> <span class="st-amt">(30억)</span></span><span class="st-chip"><b>LG씨엔에스</b> <span style="color:#fb7185;font-weight:700;">+7.18%</span> <span class="st-amt">(2,728억)</span></span><span class="st-chip"><b>네오셈</b> <span style="color:#fb7185;font-weight:700;">+6.58%</span> <span class="st-amt">(181억)</span></span><span class="st-chip"><b>오이솔루션</b> <span style="color:#fb7185;font-weight:700;">+3.07%</span> <span class="st-amt">(124억)</span></span></div>  <details class="chart-fold"><summary>📈 대장주 차트 보기 · LG씨엔에스 (+7.18% · 2,728억)</summary><div class="chart-wrap"><img src="charts/chart_surge_20261224_064400_LG씨엔에스.png" alt="LG씨엔에스 차트"/></div></details></article><article id="theme-2" class="deep-card deep-hot">  <div class="deep-head">    <h3 class="deep-title">&lt; 자동차 대표주 · 로봇 &gt;<span class="hot-badge">HOT</span></h3>    <span class="deep-meta">거래대금 9,758억</span>  </div>  <p class="deep-reason">&#x27;CES 2027&#x27; 기대감 지속, 휴머노이드 로봇 및 자율주행 사업 기대감</p>  <div class="chip-grid"><span class="st-chip"><b>알체라</b> <span style="color:#fb7185;font-weight:700;">+16.97%</span> <span class="st-amt">(36억)</span></span><span class="st-chip"><b>네오오토</b> <span style="color:#fb7185;font-weight:700;">+13.09%</span> <span class="st-amt">(176억)</span></span><span class="st-chip"><b>화신정공</b> <span style="color:#fb7185;font-weight:700;">+11.04%</span> <span class="st-amt">(1,013억)</span></span><span class="st-chip"><b>디케이티</b> <span style="color:#fb7185;font-weight:700;">+10.24%</span> <span class="st-amt">(236억)</span></span><span class="st-chip"><b>현대오토에버</b> <span style="color:#fb7185;font-weight:700;">+8.83%</span> <span class="st-amt">(1,150억)</span></span><span class="st-chip"><b>스트라드비젼</b> <span style="color:#fb7185;font-weight:700;">+8.08%</span> <span class="st-amt">(19억)</span></span><span class="st-chip"><b>노타</b> <span style="color:#fb7185;font-weight:700;">+6.81%</span> <span class="st-amt">(80억)</span></span><span class="st-chip"><b>세원정공</b> <span style="color:#fb7185;font-weight:700;">+6.38%</span> <span class="st-amt">(3억)</span></span></div>  <details class="chart-fold"><summary>📈 대장주 차트 보기 · 현대차 (+2.68% · 4,112억)</summary><div class="chart-wrap"><img src="charts/chart_surge_20261224_005380_현대차.png" alt="현대차 차트"/></div></details></article><article id="theme-3" class="deep-card">  <div class="deep-head">    <h3 class="deep-title">&lt; 보안주(정보) &gt;</h3>    <span class="deep-meta">거래대금 2,660억</span>  </div>  <p class="deep-reason">한전 지난달 해킹으로 비공개 군사정보 6건 유출 소식 등 AI 해킹 우려 지속에 상승</p>  <div class="chip-grid"><span class="st-chip"><b>지니언스</b> <span style="color:#fb7185;font-weight:700;">+13.98%</span> <span class="st-amt">(1,940억)</span></span><span class="st-chip"><b>이글루</b> <span style="color:#fb7185;font-weight:700;">+11.11%</span> <span class="st-amt">(400억)</span></span><span class="st-chip"><b>파이오링크</b> <span style="color:#fb7185;font-weight:700;">+8.41%</span> <span class="st-amt">(66억)</span></span><span class="st-chip"><b>파수AI</b> <span style="color:#fb7185;font-weight:700;">+6.45%</span> <span class="st-amt">(254억)</span></span></div>  <details class="chart-fold"><summary>📈 대장주 차트 보기 · 지니언스 (+13.98% · 1,940억)</summary><div class="chart-wrap"><img src="charts/chart_surge_20261224_263860_지니언스.png" alt="지니언스 차트"/></div></details></article><article id="theme-4" class="deep-card">  <div class="deep-head">    <h3 class="deep-title">&lt; 정치 · 인맥(한동훈) &gt;</h3>    <span class="deep-meta">거래대금 17억</span>  </div>  <p class="deep-reason">배현진, 징계 무효소송 승소 속 한동훈 징계 철회 촉구 및 한동훈, 차기 대선후보 적합도 2위</p>  <div class="chip-grid"><span class="st-chip"><b>아티스트컴퍼니</b> <span style="color:#fb7185;font-weight:700;">+11.15%</span> <span class="st-amt">(17억)</span></span></div>  </article><article id="theme-5" class="deep-card">  <div class="deep-head">    <h3 class="deep-title">&lt; 방위산업 · 전쟁 및 테러 &gt;</h3>    <span class="deep-meta">거래대금 608억</span>  </div>  <p class="deep-reason">국방예산 확대 기대감 지속 및 주요 기업 대규모 계약 체결 · 일부 관련주 상승</p>  <div class="chip-grid"><span class="st-chip"><b>그린광학</b> <span style="color:#fb7185;font-weight:700;">+13.20%</span> <span class="st-amt">(427억)</span></span><span class="st-chip"><b>RF머트리얼즈</b> <span style="color:#fb7185;font-weight:700;">+5.73%</span> <span class="st-amt">(181억)</span></span></div>  <details class="chart-fold"><summary>📈 대장주 차트 보기 · 그린광학 (+13.20% · 427억)</summary><div class="chart-wrap"><img src="charts/chart_surge_20261224_0015G0_그린광학.png" alt="그린광학 차트"/></div></details></article><article id="theme-6" class="deep-card deep-down">  <div class="deep-head">    <h3 class="deep-title">&lt; 희귀금속(희토류 등) &gt;<span class="down-badge">하락</span></h3>    <span class="deep-meta"></span>  </div>  <p class="deep-reason">美-中 무역 휴전 연장 · 무역 전쟁 우려 완화</p>  </article><article id="theme-7" class="deep-card deep-down">  <div class="deep-head">    <h3 class="deep-title">&lt; 정유 · LPG &gt;<span class="down-badge">하락</span></h3>    <span class="deep-meta"></span>  </div>  <p class="deep-reason">국제유가 급락 영향</p>  </article><article id="singles-section" class="deep-card deep-single">  <div class="deep-head">    <h3 class="deep-title">&lt; 개별주 &gt;</h3>    <span class="deep-meta">테마 외 고유 재료 8종목</span>  </div>  <div class="single-list"><div class="single-row">  <div class="single-top">    <span><b class="single-name">제논</b> <span class="st-code">0158J0</span> <span class="upper-pill">상한가</span></span>    <span class="single-metrics"><b style="color:#fb7185;">+185.63%</b> · -</span>  </div>  <div class="single-reason">지능형로봇/인공지능(AI) 테마 상승 속 신규 상장 첫날 급등</div>  </div><div class="single-row">  <div class="single-top">    <span><b class="single-name">비에이치</b> <span class="st-code">090460</span> </span>    <span class="single-metrics"><b style="color:#fb7185;">+17.49%</b> · 1,211억</span>  </div>  <div class="single-reason">애플·삼성전자 폴더블폰 생산 확대에 따른 실적 개선 및 휴머노이드 로봇 부품 공급 확 대 기대감 · 급등</div>  <div class="hist-row"><span class="hist-pill">📜 `2026-09-08 피드백` 이력 있음</span> <span class="hist-pill">📜 `2026-09-07 스크리닝` 이력 있음</span></div>  <details class="chart-fold"><summary>📈 차트 보기 · 비에이치</summary><div class="chart-wrap"><img src="charts/chart_surge_20261224_090460_비에이치.png" alt="비에이치 차트"/></div></details></div><div class="single-row">  <div class="single-top">    <span><b class="single-name">진흥기업</b> <span class="st-code">002780</span> </span>    <span class="single-metrics"><b style="color:#fb7185;">+16.22%</b> · 85억</span>  </div>  <div class="single-reason">효성그룹, 경영권 매각 작업 본격화 · 급등</div>  </div><div class="single-row">  <div class="single-top">    <span><b class="single-name">오가노이드사이언스</b> <span class="st-code">476040</span> </span>    <span class="single-metrics"><b style="color:#fb7185;">+15.48%</b> · 65억</span>  </div>  <div class="single-reason">?&#x27;ATORM-C&#x27; 방사선 직장염 임상 개시 모멘텀 지속 · 급등</div>  </div><div class="single-row">  <div class="single-top">    <span><b class="single-name">엠비디</b> <span class="st-code">498150</span> </span>    <span class="single-metrics"><b style="color:#fb7185;">+7.94%</b> · 152억</span>  </div>  <div class="single-reason">동물실험 대체 오가노이드 분야 지속 부각 · 강세</div>  <div class="hist-row"><span class="hist-pill">📜 `2026-07-31 위클리브리핑` 이력 있음</span></div>  <details class="chart-fold"><summary>📈 차트 보기 · 엠비디</summary><div class="chart-wrap"><img src="charts/chart_surge_20261224_498150_엠비디.png" alt="엠비디 차트"/></div></details></div><div class="single-row">  <div class="single-top">    <span><b class="single-name">코오롱</b> <span class="st-code">002020</span> </span>    <span class="single-metrics"><b style="color:#fb7185;">+5.84%</b> · 73억</span>  </div>  <div class="single-reason">주가 누르기 방지법 시행으로 배당 확대 기대감 지속 · 지주사 테마 상승 · 급등</div>  <div class="hist-row"><span class="hist-pill">📜 `2026-12-23 스크리닝` 이력 있음</span> <span class="hist-pill">📜 `2026-12-22 스크리닝` 이력 있음</span></div>  </div><div class="single-row">  <div class="single-top">    <span><b class="single-name">LG이노텍</b> <span class="st-code">011070</span> </span>    <span class="single-metrics"><b style="color:#fb7185;">+5.60%</b> · 839억</span>  </div>  <div class="single-reason">피지컬 AI/휴머노이드 로봇/ 자율주행차/ 자동차부품 테마 및 일부 반도체 관련주 상승 속 우주용…</div>  <div class="hist-row"><span class="hist-pill">📜 `2026-12-21 주말` 이력 있음</span> <span class="hist-pill">📜 `2026-12-16 장전` 이력 있음</span></div>  <details class="chart-fold"><summary>📈 차트 보기 · LG이노텍</summary><div class="chart-wrap"><img src="charts/chart_surge_20261224_011070_LG이노텍.png" alt="LG이노텍 차트"/></div></details></div><div class="single-row">  <div class="single-top">    <span><b class="single-name">RF시스템즈</b> <span class="st-code">474610</span> </span>    <span class="single-metrics"><b style="color:#fb7185;">+4.77%</b> · 31억</span>  </div>  <div class="single-reason">방산에서 민수와 우주로 사업 영역 확 대 기대감 · 강세</div>  </div></div></article></section>
+
+    <section class="appendix-stack"><details class="appendix-fold"><summary>🚀 신고가 Top 5 (전체 9건) <span class="sum-preview">— 네오오토 · 지니언스 · 이글루 · 태양금속 · BGF</span></summary><ul class="appendix-list"><li><b>네오오토</b> <span class="st-code">(212560 +14.08%)</span> — <span class="tag-pill">[자동차·로봇]</span></li><li><b>지니언스</b> <span class="st-code">(263860 +13.98%)</span> — <span class="tag-pill">[보안주(정보)]</span></li><li><b>이글루</b> <span class="st-code">(067920 +12.04%)</span> — <span class="tag-pill">[보안주(정보)]</span></li><li><b>태양금속</b> <span class="st-code">(004100 +6.82%)</span> — <span class="tag-pill">[정치(한동훈)]</span></li><li><b>BGF</b> <span class="st-code">(027410 +6.00%)</span> — 주가 누르기 방지법 시행으로 배당 확대 기대감 지속 · 지주사</li></ul></details><details class="appendix-fold"><summary>📋 주요공시 핵심 Top 5 (전체 18건)</summary><ul class="appendix-list"><li><span class="disc-pill">수주</span><b>LIG디펜스앤에어로스페이스</b> <span class="st-code">(079550)</span> — 방위사업청과 2,178.85억원 공급계약(해양정보함-III 정보수집체계 3종 체계개발) 체결.…</li><li><span class="disc-pill">수주</span><b>비트플래닛</b> <span class="st-code">(049470)</span> — 중앙선거관리 위원회와 23.58억원 공급계약(2027-2028년 전산장비 및 업무용PC 유지보수…</li><li><span class="disc-pill">CB</span><b>성호전자</b> <span class="st-code">(043260)</span> — 자기 전환사채 만기전 취득 결정(제16회차, 취득금액:129.28억원)</li><li><span class="disc-pill">수주</span><b>동아제약</b> <span class="st-code">(000640)</span> — 자회사 비티젠, 305.34억원 공급계약(위탁생산계약)</li><li><span class="disc-pill">수주</span><b>혜인</b> <span class="st-code">(003010)</span> — 카카오엔터프라이즈와 294.90억원 공급계약(캄스퀘어 안산DC 납품계약)</li></ul></details><details class="appendix-fold"><summary>💧 초저유동성 상한가/급등 (2건 · 거래대금 30억 미만)</summary><ul class="appendix-list"><li><b>뉴온</b> <span class="st-code">(123840)</span> <span style="color:#fb7185;font-weight:700;">+29.73%</span> · 28억 — <a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE45bjMxWkNSOUpKaVNkV29PODJEXzYzOEZ2elNkRkp4dWNEdHB4REpvT1gzTTRtVGN3UjZmbnZRMFdmYkhwcGsyck5OOGVySHFMbkF1Z0h4aXV0Q0Qx?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">뉴온, 롯데와 손잡고 기능성 소재 사업 확대 &rarr;</a></li><li><b>파이온엑스</b> <span class="st-code">(900100)</span> <span style="color:#fb7185;font-weight:700;">+30.00%</span> · 3억 — <a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE1GUkhCci1udHR5cEVydlQ5REZQQlo2NC1rOUV6OEUwTmJhU0ZUNDVUZWxWLXlncG9aNnVpZllPQmpjaG9BajZBbFBjOGtMZXJ6Ql9yQnRHazJUeWNa?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">파이온엑스, 100억 유상증자로 최대주주 변경 추진 &rarr;</a></li></ul></details></section>
+
+    <footer>
+      키움 0700 증시요약(1~6) + 마감체크 + KRX 마감 시세 통합 · 생성일시: 2026-12-26 18:49
+    </footer>
   </div>
-
-  <div class="section" style="margin-bottom:2rem;"><div class="section-header"><h2 class="section-title">📰 오늘의 시장 요약</h2><div class="section-count">키움 0700 증시요약(1~6) 통합 · 각 섹션 Top 5</div></div><div class="stock-card" style="padding:1.15rem 1.35rem;font-size:0.88rem;line-height:1.5;"><div style="margin-bottom:0.9rem;"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.65rem;"><div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.7rem 0.9rem;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;"><span style="font-size:0.78rem;font-weight:700;color:#cbd5e1;">KOSPI <span style="font-weight:400;color:#6b7280;">17:10</span></span><span style="font-size:0.95rem;font-weight:700;color:#fda4af;font-variant-numeric:tabular-nums;">5,246.43(+0.44%)</span></div><div style="margin-top:0.18rem;font-size:0.79rem;color:#9ca3af;">美-中 무역 갈등 일부 완화(+) / 미래대응기금 호재 속 대규모 기관 순매수(+) / 외국인/개인 순매도(-)</div><div style="margin-top:0.25rem;font-size:0.79rem;color:#93c5fd;font-variant-numeric:tabular-nums;">기관 +1조5,421억 · 외인 -3,955억 · 개인 -1조1,780억</div></div><div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.7rem 0.9rem;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;"><span style="font-size:0.78rem;font-weight:700;color:#cbd5e1;">KOSDAQ <span style="font-weight:400;color:#6b7280;">17:10</span></span><span style="font-size:0.95rem;font-weight:700;color:#93c5fd;font-variant-numeric:tabular-nums;">737.23(-0.45%)</span></div><div style="margin-top:0.18rem;font-size:0.79rem;color:#9ca3af;">기관 순매도(-) / 외국인/개인 순매수(+)</div><div style="margin-top:0.25rem;font-size:0.79rem;color:#93c5fd;font-variant-numeric:tabular-nums;">기관 -508억 · 외인 +333억 · 개인 +599억</div></div></div></div><div style="margin-bottom:0.9rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.07);"><div style="display:flex;align-items:center;gap:0.45rem;margin-bottom:0.25rem;"><span style="background:rgba(56,189,248,0.16);color:#38bdf8;padding:0.12rem 0.5rem;border-radius:6px;font-size:0.76rem;font-weight:700;">🧭 주도 테마 · 관련주 (8개 중 Top 5)</span><span style="font-size:0.75rem;color:#6b7280;">17:08</span></div><ul style="list-style:none;padding:0;margin:0;"><li style="padding:0.32rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="color:#38bdf8;font-weight:700;margin-right:0.35rem;">1.</span><b style="color:#f1f5f9;">스페이스X · 우주항공산업</b> <span style="color:#cbd5e1;font-size:0.83rem;">— 스 페이스X, 스타십·슈퍼헤비 더블 포착 성공 및 엔비디아 AI 칩 약 2,500억 달러…</span><div style="margin-top:0.15rem;padding-left:0.95rem;font-size:0.79rem;color:#94a3b8;">↳ 아주IB투자, 세아베스틸지주, 미래에셋벤처투자, 미래에셋증권, 켄코아에어로스페이스 외</div></li><li style="padding:0.32rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="color:#38bdf8;font-weight:700;margin-right:0.35rem;">2.</span><b style="color:#f1f5f9;">반도체·AI 인프라 관련주</b> <span style="color:#cbd5e1;font-size:0.83rem;">— 트럼프, 반도체 수출통제법 거부권 시사 발언 · 관련주 상승</span></li><li style="padding:0.32rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="color:#38bdf8;font-weight:700;margin-right:0.35rem;">3.</span><b style="color:#f1f5f9;">자동차 대표주 · 로봇</b> <span style="color:#cbd5e1;font-size:0.83rem;">— &#x27;CES 2027&#x27; 기대감 지속, 휴머노이드 로봇 및 자율주행 사업 기대감 · 상승</span><div style="margin-top:0.15rem;padding-left:0.95rem;font-size:0.79rem;color:#94a3b8;">↳ 현대차, 현대오토에버, 현대모비스, 기아, HL만도 외</div></li><li style="padding:0.32rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="color:#38bdf8;font-weight:700;margin-right:0.35rem;">4.</span><b style="color:#f1f5f9;">보안주(정보)</b> <span style="color:#cbd5e1;font-size:0.83rem;">— 한전 지난달 해킹으로 비공개 군사정보 6건 유출 소식 등 AI 해킹 우려 지속에 상승</span></li><li style="padding:0.32rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="color:#38bdf8;font-weight:700;margin-right:0.35rem;">5.</span><b style="color:#f1f5f9;">정치 · 인맥(한동훈)</b> <span style="color:#cbd5e1;font-size:0.83rem;">— 배현진, 징계 무효소송 승소 속 한동훈 징계 철회 촉구 및 한동훈, 차기 대선후보 적합도…</span></li></ul></div><div style="padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.07);"><div style="display:flex;align-items:center;gap:0.45rem;margin-bottom:0.25rem;"><span style="background:rgba(168,85,247,0.18);color:#d8b4fe;padding:0.12rem 0.5rem;border-radius:6px;font-size:0.76rem;font-weight:700;">⚡ 특징·급등종목 (60건 중 Top 5)</span><span style="font-size:0.75rem;color:#6b7280;">17:10</span></div><ul style="list-style:none;padding:0;margin:0;"><li style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.45rem;padding:0.28rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="min-width:140px;"><b style="color:#f8fafc;">제논</b> <span style="color:#6b7280;font-size:0.76rem;">0158J0</span></span><span style="color:#fda4af;font-weight:700;font-variant-numeric:tabular-nums;font-size:0.81rem;">+185.63%</span><span style="flex:1;min-width:180px;"><span style="color:#d1d5db;font-size:0.82rem;">지능형로봇/인공지능(AI) 테마 상승 속 신규 상장 첫날 급등</span></span></li><li style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.45rem;padding:0.28rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="min-width:140px;"><b style="color:#f8fafc;">아주IB투자</b> <span style="color:#6b7280;font-size:0.76rem;">027360</span></span><span style="color:#fda4af;font-weight:700;font-variant-numeric:tabular-nums;font-size:0.81rem;">+25.24%</span><span style="flex:1;min-width:180px;"><span style="display:inline-block;background:rgba(56,189,248,0.14);color:#7dd3fc;padding:0.06rem 0.42rem;border-radius:4px;font-size:0.76rem;font-weight:600;">[스페이스X·우주항공]</span> <span style="display:inline-block;background:rgba(244,63,94,0.14);color:#fda4af;padding:0.05rem 0.38rem;border-radius:4px;font-size:0.72rem;font-weight:600;">↓하단 차트</span></span></li><li style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.45rem;padding:0.28rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="min-width:140px;"><b style="color:#f8fafc;">비에이치</b> <span style="color:#6b7280;font-size:0.76rem;">090460</span></span><span style="color:#fda4af;font-weight:700;font-variant-numeric:tabular-nums;font-size:0.81rem;">+22.76%</span><span style="flex:1;min-width:180px;"><span style="color:#d1d5db;font-size:0.82rem;">애플·삼성전자 폴더블폰 생산 확대에 따른 실적 개선 및 휴머노이드 로봇 부품 공급 확 대 기대감 · 급등</span> <span style="display:inline-block;background:rgba(244,63,94,0.14);color:#fda4af;padding:0.05rem 0.38rem;border-radius:4px;font-size:0.72rem;font-weight:600;">↓하단 차트</span></span></li><li style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.45rem;padding:0.28rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="min-width:140px;"><b style="color:#f8fafc;">진흥기업</b> <span style="color:#6b7280;font-size:0.76rem;">002780</span></span><span style="color:#fda4af;font-weight:700;font-variant-numeric:tabular-nums;font-size:0.81rem;">+22.29%</span><span style="flex:1;min-width:180px;"><span style="color:#d1d5db;font-size:0.82rem;">효성그룹, 경영권 매각 작업 본격화 · 급등</span></span></li><li style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.45rem;padding:0.28rem 0;border-bottom:1px solid rgba(255,255,255,0.05);"><span style="min-width:140px;"><b style="color:#f8fafc;">알체라</b> <span style="color:#6b7280;font-size:0.76rem;">347860</span></span><span style="color:#fda4af;font-weight:700;font-variant-numeric:tabular-nums;font-size:0.81rem;">+18.55%</span><span style="flex:1;min-width:180px;"><span style="display:inline-block;background:rgba(56,189,248,0.14);color:#7dd3fc;padding:0.06rem 0.42rem;border-radius:4px;font-size:0.76rem;font-weight:600;">[자동차·로봇]</span></span></li></ul></div><details style="margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid rgba(255,255,255,0.07);"><summary style="cursor:pointer;font-size:0.83rem;font-weight:700;color:#fca5a5;">🚀 신고가 Top 5 (전체 9건) <span style="font-weight:400;color:#9ca3af;">— 네오오토 · 지니언스 · 이글루 · 태양금속 · BGF</span></summary><ul style="list-style:none;padding-left:0.2rem;margin-top:0.28rem;color:#d1d5db;font-size:0.82rem;"><li style="margin-top:0.22rem;"><b>네오오토</b> <span style="color:#9ca3af;font-size:0.77rem;">(212560 +14.08%)</span> — <span style="background:rgba(56,189,248,0.14);color:#7dd3fc;padding:0.04rem 0.36rem;border-radius:4px;font-size:0.75rem;">[자동차·로봇]</span></li><li style="margin-top:0.22rem;"><b>지니언스</b> <span style="color:#9ca3af;font-size:0.77rem;">(263860 +13.98%)</span> — <span style="background:rgba(56,189,248,0.14);color:#7dd3fc;padding:0.04rem 0.36rem;border-radius:4px;font-size:0.75rem;">[보안주(정보)]</span></li><li style="margin-top:0.22rem;"><b>이글루</b> <span style="color:#9ca3af;font-size:0.77rem;">(067920 +12.04%)</span> — <span style="background:rgba(56,189,248,0.14);color:#7dd3fc;padding:0.04rem 0.36rem;border-radius:4px;font-size:0.75rem;">[보안주(정보)]</span></li><li style="margin-top:0.22rem;"><b>태양금속</b> <span style="color:#9ca3af;font-size:0.77rem;">(004100 +6.82%)</span> — <span style="background:rgba(56,189,248,0.14);color:#7dd3fc;padding:0.04rem 0.36rem;border-radius:4px;font-size:0.75rem;">[정치(한동훈)]</span></li><li style="margin-top:0.22rem;"><b>BGF</b> <span style="color:#9ca3af;font-size:0.77rem;">(027410 +6.00%)</span> — 주가 누르기 방지법 시행으로 배당 확대 기대감 지속 · 지주사</li></ul></details><details style="margin-top:0.4rem;"><summary style="cursor:pointer;font-size:0.83rem;font-weight:700;color:#fde68a;">📋 주요공시 핵심 Top 5 (전체 18건)</summary><ul style="list-style:none;padding-left:0.2rem;margin-top:0.28rem;color:#d1d5db;font-size:0.81rem;"><li style="margin-top:0.22rem;"><span style="background:rgba(255,255,255,0.08);color:#fde68a;padding:0.06rem 0.35rem;border-radius:4px;font-size:0.73rem;margin-right:0.35rem;">수주</span><b>LIG디펜스앤에어로스페이스</b> <span style="color:#9ca3af;font-size:0.77rem;">(079550)</span> — 방위사업청과 2,178.85억원 공급계약(해양정보함-III 정보수집체계 3종 체계개발) 체결.…</li><li style="margin-top:0.22rem;"><span style="background:rgba(255,255,255,0.08);color:#fde68a;padding:0.06rem 0.35rem;border-radius:4px;font-size:0.73rem;margin-right:0.35rem;">수주</span><b>비트플래닛</b> <span style="color:#9ca3af;font-size:0.77rem;">(049470)</span> — 중앙선거관리 위원회와 23.58억원 공급계약(2027-2028년 전산장비 및 업무용PC 유지보수…</li><li style="margin-top:0.22rem;"><span style="background:rgba(255,255,255,0.08);color:#fde68a;padding:0.06rem 0.35rem;border-radius:4px;font-size:0.73rem;margin-right:0.35rem;">CB</span><b>성호전자</b> <span style="color:#9ca3af;font-size:0.77rem;">(043260)</span> — 자기 전환사채 만기전 취득 결정(제16회차, 취득금액:129.28억원)</li><li style="margin-top:0.22rem;"><span style="background:rgba(255,255,255,0.08);color:#fde68a;padding:0.06rem 0.35rem;border-radius:4px;font-size:0.73rem;margin-right:0.35rem;">수주</span><b>동아제약</b> <span style="color:#9ca3af;font-size:0.77rem;">(000640)</span> — 자회사 비티젠, 305.34억원 공급계약(위탁생산계약)</li><li style="margin-top:0.22rem;"><span style="background:rgba(255,255,255,0.08);color:#fde68a;padding:0.06rem 0.35rem;border-radius:4px;font-size:0.73rem;margin-right:0.35rem;">수주</span><b>혜인</b> <span style="color:#9ca3af;font-size:0.77rem;">(003010)</span> — 카카오엔터프라이즈와 294.90억원 공급계약(캄스퀘어 안산DC 납품계약)</li></ul></details></div></div>
-  
-        <div class="section">
-          <div class="section-header">
-            <h2 class="section-title">🔴 당일 상한가/하한가 달성 종목 (Top 2)</h2>
-            <div class="section-count">2개 종목</div>
-          </div>
-          <div class="stock-grid">
-        
-            <div class="stock-card">
-              <div class="stock-header">
-                <div class="stock-name-box">
-                  <span class="stock-name">뉴온</span>
-                  <span class="stock-code">123840</span>
-                  <span class="tag-badge tag-top1">🔥 상한가</span>
-                </div>
-                <div style="font-size:1.1rem; font-weight:700; color:#ef4444">+29.73%</div>
-              </div>
-              <div class="stock-body">
-                <div class="chart-container">
-                  <img src="charts/chart_surge_20261224_123840_뉴온.png" alt="뉴온 차트" class="chart-img">
-                </div>
-                <div class="info-panel">
-                  <div class="metrics-row">
-                    <div class="metric-box"><div class="metric-val">2,090원</div><div class="metric-lbl">종가</div></div>
-                    <div class="metric-box"><div class="metric-val" style="color:#ef4444">27.5억</div><div class="metric-lbl">거래대금</div></div>
-                    <div class="metric-box"><div class="metric-val" style="color:#ef4444">+29.73%</div><div class="metric-lbl">등락률</div></div>
-                  </div>
-                  <div class="opinion-box">
-                    <strong>💡 당일 핵심 뉴스 & 모멘텀:</strong><br><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE45bjMxWkNSOUpKaVNkV29PODJEXzYzOEZ2elNkRkp4dWNEdHB4REpvT1gzTTRtVGN3UjZmbnZRMFdmYkhwcGsyck5OOGVySHFMbkF1Z0h4aXV0Q0Qx?oc=5" target="_blank" rel="noopener noreferrer" style="color:#60a5fa; font-weight:600; text-decoration:none;">🔗 뉴온, 롯데와 손잡고 기능성 소재 사업 확대 &rarr;</a>
-                    
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div class="stock-card">
-              <div class="stock-header">
-                <div class="stock-name-box">
-                  <span class="stock-name">파이온엑스</span>
-                  <span class="stock-code">900100</span>
-                  <span class="tag-badge tag-top1">🔥 상한가</span>
-                </div>
-                <div style="font-size:1.1rem; font-weight:700; color:#ef4444">+30.00%</div>
-              </div>
-              <div class="stock-body">
-                <div class="chart-container">
-                  <img src="charts/chart_surge_20261224_900100_파이온엑스.png" alt="파이온엑스 차트" class="chart-img">
-                </div>
-                <div class="info-panel">
-                  <div class="metrics-row">
-                    <div class="metric-box"><div class="metric-val">1,131원</div><div class="metric-lbl">종가</div></div>
-                    <div class="metric-box"><div class="metric-val" style="color:#ef4444">3.0억</div><div class="metric-lbl">거래대금</div></div>
-                    <div class="metric-box"><div class="metric-val" style="color:#ef4444">+30.00%</div><div class="metric-lbl">등락률</div></div>
-                  </div>
-                  <div class="opinion-box">
-                    <strong>💡 당일 핵심 뉴스 & 모멘텀:</strong><br><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE1GUkhCci1udHR5cEVydlQ5REZQQlo2NC1rOUV6OEUwTmJhU0ZUNDVUZWxWLXlncG9aNnVpZllPQmpjaG9BajZBbFBjOGtMZXJ6Ql9yQnRHazJUeWNa?oc=5" target="_blank" rel="noopener noreferrer" style="color:#60a5fa; font-weight:600; text-decoration:none;">🔗 파이온엑스, 100억 유상증자로 최대주주 변경 추진 &rarr;</a>
-                    <div style="margin-top:0.5rem;"><span style="background:rgba(255,255,255,0.06); padding:0.15rem 0.5rem; border-radius:4px; font-size:0.78rem; margin-right:0.3rem;">📜 `2026-07-31 위클리브리핑` 이력 있음</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div></div>
-        <div class="section">
-          <div class="section-header">
-            <h2 class="section-title">🚀 거래대금 150억+ & +15% 이상 폭등주 (Top 2)</h2>
-            <div class="section-count">2개 종목</div>
-          </div>
-          <div class="stock-grid">
-        
-            <div class="stock-card">
-              <div class="stock-header">
-                <div class="stock-name-box">
-                  <span class="stock-name">아주IB투자</span>
-                  <span class="stock-code">027360</span>
-                  <span class="tag-badge tag-sub">🚀 폭등주</span>
-                </div>
-                <div style="font-size:1.1rem; font-weight:700; color:#f43f5e">+23.87%</div>
-              </div>
-              <div class="stock-body">
-                <div class="chart-container">
-                  <img src="charts/chart_surge_20261224_027360_아주IB투자.png" alt="아주IB투자 차트" class="chart-img">
-                </div>
-                <div class="info-panel">
-                  <div class="metrics-row">
-                    <div class="metric-box"><div class="metric-val">5,190원</div><div class="metric-lbl">종가</div></div>
-                    <div class="metric-box"><div class="metric-val" style="color:#ef4444">3408.2억</div><div class="metric-lbl">거래대금</div></div>
-                    <div class="metric-box"><div class="metric-val" style="color:#f43f5e">+23.87%</div><div class="metric-lbl">등락률</div></div>
-                  </div>
-                  <div class="opinion-box">
-                    <strong>💡 당일 핵심 뉴스 & 모멘텀:</strong><br><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1MVWVRMXNhWWJpamtkdVMwYS1BLTlyUkdLUDBNa2FYWVU1eDVBR3NYU3dOYzhVZWpsajlYSWNLeEt2UzBERFJIUERpN0pBbTNjaGo0eEFub05kVE9yWnRWd3BWZlEyNlhISzhLRg?oc=5" target="_blank" rel="noopener noreferrer" style="color:#60a5fa; font-weight:600; text-decoration:none;">🔗 [특징주] 아주IB투자, 국민성장펀드 해외 확대·야놀자 상장 기대감에 17%대 급등 &rarr;</a><div style="margin-top:0.4rem;font-size:0.83rem;color:#fda4af;">🧾 <b>인포스탁 상한가·급등:</b> <span style="color:#fecdd3;">스페이스X, 스타십·슈퍼헤비 더블 포착 성공 및 엔비디아 AI 칩 약 2,500억 달 러 구매…</span></div>
-                    <div style="margin-top:0.5rem;"><span style="background:rgba(255,255,255,0.06); padding:0.15rem 0.5rem; border-radius:4px; font-size:0.78rem; margin-right:0.3rem;">📜 `2026-12-23 스크리닝` 이력 있음</span><span style="background:rgba(255,255,255,0.06); padding:0.15rem 0.5rem; border-radius:4px; font-size:0.78rem; margin-right:0.3rem;">📜 `2026-12-18 스크리닝` 이력 있음</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div class="stock-card">
-              <div class="stock-header">
-                <div class="stock-name-box">
-                  <span class="stock-name">비에이치</span>
-                  <span class="stock-code">090460</span>
-                  <span class="tag-badge tag-sub">🚀 폭등주</span>
-                </div>
-                <div style="font-size:1.1rem; font-weight:700; color:#f43f5e">+17.49%</div>
-              </div>
-              <div class="stock-body">
-                <div class="chart-container">
-                  <img src="charts/chart_surge_20261224_090460_비에이치.png" alt="비에이치 차트" class="chart-img">
-                </div>
-                <div class="info-panel">
-                  <div class="metrics-row">
-                    <div class="metric-box"><div class="metric-val">19,820원</div><div class="metric-lbl">종가</div></div>
-                    <div class="metric-box"><div class="metric-val" style="color:#ef4444">1211.1억</div><div class="metric-lbl">거래대금</div></div>
-                    <div class="metric-box"><div class="metric-val" style="color:#f43f5e">+17.49%</div><div class="metric-lbl">등락률</div></div>
-                  </div>
-                  <div class="opinion-box">
-                    <strong>💡 당일 핵심 뉴스 & 모멘텀:</strong><br><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOUVA3NktXT3BuRHdLRTlvNGhEZXBIMWNVTmF1TWpvYzdtTVA5UmZvejZiM1R1SHVYc3FXOTJfNVpXTkIzU18tMkxKZnNyQVd4bHo2YkYzTlpCUzBtMk96UmNoX3VvVmdLSzdobUVpMU9GUVIxOUMzZG9QNjByYWNYbWRKdTlNdldL0gGcAUFVX3lxTFBVUXZNSkNsSWxpY0JpeWhNSkRUeVZ4M0pCWWUxNG52MlFZMGZSS293Qm5GaHFCNm9MLUhOOFZ5dzFMMWMyWmJxbHdtTnJwbDdxbWZmenROMFVYRFdtaEtWXzk0Q1VNMXRvalRNZUUwaU1RZGN4MHJ3dldoZTgzOEZZQ3ota2xOaFN1c29LSVNRYlAxd0FNVmcyLVVQXw?oc=5" target="_blank" rel="noopener noreferrer" style="color:#60a5fa; font-weight:600; text-decoration:none;">🔗 [특징주] 비에이치, 내년 휴머노이드 사업 본격화 기대감에 22% 급등 &rarr;</a><div style="margin-top:0.4rem;font-size:0.83rem;color:#fda4af;">🧾 <b>인포스탁 상한가·급등:</b> <span style="color:#fecdd3;">애플·삼성전자 폴더블폰 생산 확대에 따른 실적 개선 및 휴머노이드 로봇 부품 공급 확 대 기대감 · 급등</span></div>
-                    <div style="margin-top:0.5rem;"><span style="background:rgba(255,255,255,0.06); padding:0.15rem 0.5rem; border-radius:4px; font-size:0.78rem; margin-right:0.3rem;">📜 `2026-09-08 피드백` 이력 있음</span><span style="background:rgba(255,255,255,0.06); padding:0.15rem 0.5rem; border-radius:4px; font-size:0.78rem; margin-right:0.3rem;">📜 `2026-09-07 스크리닝` 이력 있음</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div></div>
-</container>
-
-<footer>
-  실전플랜 1 · 당일 상한가/급등주 보고서 · 생성일시: 2026-12-26 18:37 · 리포트 시스템
-</footer>
-
 </body>
 </html>
