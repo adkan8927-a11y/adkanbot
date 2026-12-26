@@ -118,3 +118,7 @@
 - **소스·품질 고도화**: 네이버 API(`originallink` 보존) + 국내 검증 RSS 20피드 + 해외 외신 1~3계층 27피드 + OpenDART 당일 핵심 공시 병합(슬롯 캡 `장전` 3건 / `장중·장후·주말` 4건), 25섹터(`부동산`→`건설 / 인프라` 통합), `P3+` 5계층 티어, 1차 임베딩(`0.60`/`0.64`) + 2차 `gemini-3.5-flash-lite` 1회(`dedup_groups`, `noise_drops`, `🔁 ［기반영］`, `TODAY ISSUE 5줄`) + 파이썬 안전장치 4줄 적용.
 - **CI · 정합성**: `daily_news.yml` `concurrency` 및 `DART_API_KEY`/`TELEGRAM_GROUP_ID` 주입, `git_sync_helper.py` `AUTO_GENERATED_FILES`에 `keyword_analytics.csv` 추가(오염 1,367행 정제 완료), 월요일 새벽 `04:50 장전`(`일 17:00~월 04:30`) 지원. *(보안 키 교체 · `charts/` 용량 정리 · Phase E `장전긴급` 3슬롯 전환은 추후 별도 트랙)*
 
+### [2026-12-26] P0 운영 안정화 (무한 아카이브 루프 차단 · 모드별 요약 · 필터 정교화)
+- **`schedule_orchestrator.py` 당월 선별 동기화**: `adkan연구3/reports/`의 과거 8월 파일 47건이 매 6시간마다 `adkan연구2/reports/`로 복사→재아카이브되던 Git 비대화 루프를 원천 차단.
+- **뉴스 품질 미세 보강**: 모드별(`장전`/`장중`/`장후`/`주말`) 상단 5줄 헤더·큐레이션 기준 분리, `[시론]`/`[논설실]`/`[논현광장]` 하드컷 추가, PRNewswire/BusinessWire 홍보성·비영문 노이즈 차단.
+

@@ -125,3 +125,7 @@
   - `P3+` 5계층(`T1`/`S 전문지 19개`/`T2`/`T3`/`T4`) + 콘텐츠 하드컷 + 포화(`T1+T2+S >= 2`) 무촉매 `T4` 컷 + 기획 시리즈 섹터당 1건 + DART 공시 섹터 슬롯 캡(`장전` 3건 / `장중·장후·주말` 4건) + 1차 임베딩 디듀프(`0.60`/`0.54+0.68`/`0.64`) + 2차 `gemini-3.5-flash-lite` 1회(`dedup_groups`, `noise_drops`, 직전 리포트 대조 `🔁 ［기반영］`, `🔥 TODAY ISSUE 5줄`) + 파이썬 안전장치 4줄.
   - 월요일 새벽 `04:50 장전` 자동 시간창(`일 17:00 ~ 월 04:30`) 지원 (`장중`/`장전긴급` 3슬롯 전환은 추후 별도).
 - **CI · 동기화 · 호환성**: `daily_news.yml`에 `concurrency` 추가 및 `DART_API_KEY`/`TELEGRAM_GROUP_ID` env 주입, `git_sync_helper.py` `AUTO_GENERATED_FILES`에 `keyword_analytics.csv` 등록, `keyword_manager.py` 구형 `2.0/1.5-flash` 폴백 → `3.5-flash-lite`/`3.1-flash-lite` 교체, `연구1`·`연구3` 파서 `🔁 ［기반영］` 중복 스킵 반영.
+
+### [2026-12-26] P0 운영 안정화 & 필터 정교화
+- **8월 아카이브 무한 복사·삭제 루프 차단**: `schedule_orchestrator.py`가 `adkan연구3/reports/`에서 당월(`YYYY-MM-*`) 최신 파일만 선별 동기화하도록 수정하고, `adkan연구3/reports/` 잔여 8월 파일 47건을 `_archived_202608/`로 격리.
+- **모드별 5줄 요약 분리 & 오피니언/PR 필터 강화**: `장전`/`장중`/`장후`/`주말`별 상단 5줄 헤더·LLM 큐레이션 기준 분리(`news_pipeline.py`, `today_issue_curator.py`), `[시론]`·`[논설실]`·`[논현광장]` 하드컷(`news_ranker.py`) 및 PRNewswire/BusinessWire 홍보성·비영문 보도자료 차단(`news_sources.py`).

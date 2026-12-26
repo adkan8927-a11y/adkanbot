@@ -883,13 +883,30 @@ def git_push_changes():
 
     import subprocess
     try:
-        # 1. adkan연구3의 최신 리포트와 차트를 adkan연구2로 복사
+        # 1. adkan연구3의 당월(YYYY-MM) 리포트·신규 차트만 선별 동기화 (과거 아카이브 파일 부활 루프 차단)
         src_reports = os.path.join(os.path.dirname(project_root), "adkan연구3", "reports")
         src_charts = os.path.join(os.path.dirname(project_root), "adkan연구3", "charts")
         dst_reports = os.path.join(project_root, "reports")
         dst_charts = os.path.join(project_root, "charts")
-        subprocess.run(f"cp -r '{src_reports}'/* '{dst_reports}'/ 2>/dev/null || true", shell=True, cwd=project_root)
-        subprocess.run(f"cp -r '{src_charts}'/* '{dst_charts}'/ 2>/dev/null || true", shell=True, cwd=project_root)
+        cur_ym = datetime.now().strftime("%Y-%m")
+        if os.path.isdir(src_reports):
+            import shutil
+            os.makedirs(dst_reports, exist_ok=True)
+            for fname in os.listdir(src_reports):
+                if not fname.startswith(f"{cur_ym}-"):
+                    continue
+                sp = os.path.join(src_reports, fname)
+                dp = os.path.join(dst_reports, fname)
+                if os.path.isfile(sp) and (not os.path.exists(dp) or os.path.getmtime(sp) > os.path.getmtime(dp)):
+                    shutil.copy2(sp, dp)
+        if os.path.isdir(src_charts):
+            import shutil
+            os.makedirs(dst_charts, exist_ok=True)
+            for fname in os.listdir(src_charts):
+                sp = os.path.join(src_charts, fname)
+                dp = os.path.join(dst_charts, fname)
+                if os.path.isfile(sp) and (not os.path.exists(dp) or os.path.getmtime(sp) > os.path.getmtime(dp)):
+                    shutil.copy2(sp, dp)
 
         # 2. 무충돌 헬퍼(git_sync_helper)로 락 + 선커밋 + origin/main merge + index.html 재빌드 + push
         if project_root not in sys.path:

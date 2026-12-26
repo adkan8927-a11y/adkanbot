@@ -386,11 +386,31 @@ def collect_foreign_rss(
                 else:
                     raw_en.append(it)
 
+    # 보도자료 피드(PRNewswire/BusinessWire) 홍보성·비영문 노이즈 차단 + 하드 촉매 검증
+    pr_noise_pat = re.compile(
+        r"(after-sales|customer satisfaction|small business|energy supplier|switching business|"
+        r"best place to work|great place to work|awarded|honored|celebrates|named a leader|"
+        r"market size|cagr|market report|researchandmarkets|reportlinker|"
+        r"\bacquiert\b|\breconnaissance\b|\bmise en\b|\bpour les\b|\bavec\b|\bfür\b|\büber\b)",
+        re.I,
+    )
+    pr_catalyst_pat = re.compile(
+        r"(fda|clinical|phase\s*[123]|orphan\s*drug|ind\b|approval|breakthrough|clearance|"
+        r"contract|order|partnership|collaboration|license|licensing|acquisition|merger|ipo|"
+        r"billion|million|nvidia|tsmc|samsung|sk\s*hynix|amd|intel|broadcom|apple|tesla|"
+        r"hbm|semiconductor|foundry|humanoid|robot|battery|solid-state|smr|nuclear|defense)",
+        re.I,
+    )
+
     # 영문 1차 프리필터 (촉매·티커 매칭 우선 → 상위 translate_max건만 번역)
     kw_lower = [k.lower() for k in (prefilter_keywords or [])]
     scored_en = []
     for it in raw_en:
         blob = (it["title"] + " " + it.get("desc", "")[:160]).lower()
+        dom = (it.get("domain_hint") or "").lower()
+        if dom in ("prnewswire.com", "businesswire.com"):
+            if pr_noise_pat.search(blob) or not pr_catalyst_pat.search(it["title"]):
+                continue
         hits = sum(1 for kw in kw_lower if kw in blob)
         if hits == 0 and it.get("tier_group", 2) > 1:
             continue
