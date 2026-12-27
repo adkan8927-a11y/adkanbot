@@ -246,11 +246,21 @@ def render_markdown_report(
     return "\n".join(lines).strip() + "\n"
 
 
+DEFAULT_TELEGRAM_CHANNEL_ID = "-1004406319941"
+
+
 def send_telegram_alert(report_md: str, today_issues: list, report_date: str, mode: str):
-    """환경변수(TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, 선택 TELEGRAM_GROUP_ID) 기반 알림 전송."""
+    """환경변수(TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, TELEGRAM_GROUP_ID) 기반 알림 전송.
+    TELEGRAM_GROUP_ID 미설정 시 기본 채널(-1004406319941) 자동 포함 ('none'/'off'로 비활성 가능).
+    """
     bot_token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
     raw_chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     raw_group = (os.environ.get("TELEGRAM_GROUP_ID") or "").strip()
+
+    if not raw_group:
+        raw_group = DEFAULT_TELEGRAM_CHANNEL_ID
+    elif raw_group.lower() in ("none", "off", "false", "0"):
+        raw_group = ""
 
     chat_ids = []
     for raw in (raw_chat, raw_group):
