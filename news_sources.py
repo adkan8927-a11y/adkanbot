@@ -29,17 +29,65 @@ HTTP_HEADERS = {
     "Accept": "application/rss+xml, application/xml, text/xml, application/json, */*",
 }
 
-# OpenDART 핵심 공시 우선순위 패턴 (자본/경영권/M&A 최우선, 신규 단일판매·공급계약 차선)
+# OpenDART 핵심 공시 우선순위 패턴 (무조건 삭제 대신 규모·시총으로 차등 — 대형주 담보·소각·수주 생존!)
 DART_PRIORITY_PATTERNS = [
-    (10, re.compile(r"(유상증자결정|무상증자결정|자기주식취득결정|자기주식소각결정|주식소각결정|공개매수|회사합병결정|회사분할결정|영업양수결정|영업양도결정|최대주주변경)")),
-    (9, re.compile(r"(기술이전|품목허가|임상시험|거래정지|상장폐지|신규시설투자|타법인주식및출자증권취득결정)")),
+    (10, re.compile(r"(공개매수|회사합병결정|회사분할결정|영업양수결정|영업양도결정|유상증자결정|무상증자결정)")),
+    (9, re.compile(r"(기술이전|품목허가|임상시험|거래정지|상장폐지|신규시설투자|타법인주식및출자증권취득결정|자기주식취득결정|자기주식소각결정|주식소각결정)")),
     (8, re.compile(r"(단일판매|공급계약체결)")),
     (7, re.compile(r"(전환사채권발행결정|신주인수권부사채권발행결정)")),
+    (6, re.compile(r"최대주주변경(?!.*주식담보)")),
+    (5, re.compile(r"주식담보제공계약")),
 ]
 DART_EXCLUDE_PAT = re.compile(
     r"(자회사의\s*주요경영사항|종속회사의\s*주요경영사항|증권발행실적보고서|첨부정정|안내공시|소유상황보고서|임원ㆍ주요주주|"
-    r"\[기재정정\]\s*단일판매|\[기재정정\]\s*공급계약)"
+    r"\[기재정정\]\s*단일판매|\[기재정정\]\s*공급계약|\[기재정정\].*주식담보)"
 )
+
+
+def _parse_market_cap_eok(raw_val: str) -> int:
+    """'1,047조 685억' / '1,859억' 형태를 억원 정수(int)로 변환."""
+    if not raw_val:
+        return 0
+    s = str(raw_val).replace(",", "")
+    jo = 0
+    eok = 0
+    m_jo = re.search(r"(\d+)\s*조", s)
+    m_eok = re.search(r"(\d+)\s*억", s)
+    if m_jo:
+        jo = int(m_jo.group(1))
+    if m_eok:
+        eok = int(m_eok.group(1))
+    return jo * 10000 + eok
+
+
+def _fetch_market_cap_eok(stock_code: str) -> int:
+    """네이버 증권 경량 JSON API로 시가총액(억원) 조회 (실패 시 0)."""
+    sc = (stock_code or "").strip()
+    if not re.match(r"^\d{6}$", sc):
+        return 0
+    try:
+        r = requests.get(
+            f"https://m.stock.naver.com/api/stock/{sc}/integration",
+            headers={"User-Agent": HTTP_HEADERS["User-Agent"]},
+            timeout=3,
+        )
+        if r.status_code != 200:
+            return 0
+        infos = r.json().get("totalInfos", [])
+        for x in infos:
+            if isinstance(x, dict) and x.get("code") == "marketValue":
+                return _parse_market_cap_eok(x.get("value", ""))
+    except Exception:
+        return 0
+    return 0
+
+
+def _fmt_mcap_label(eok: int) -> str:
+    if eok >= 10000:
+        return f"시총 {eok / 10000:.1f}조원"
+    if eok > 0:
+        return f"시총 {eok:,}억원"
+    return ""
 
 
 def clean_html(text: str) -> str:
@@ -479,6 +527,7 @@ def collect_dart_disclosures(dart_api_key: str, start_time: datetime, end_time: 
                     break
                 for row in items:
                     corp_name = (row.get("corp_name") or "").strip()
+                    stock_code = (row.get("stock_code") or "").strip()
                     report_nm = (row.get("report_nm") or "").strip()
                     rcept_no = (row.get("rcept_no") or "").strip()
                     rcept_dt = (row.get("rcept_dt") or "").strip()
@@ -501,9 +550,11 @@ def collect_dart_disclosures(dart_api_key: str, start_time: datetime, end_time: 
                         continue
                     seen_key.add(dedup_k)
 
+                    # KOSPI 기본 가점 (소형 코스닥 담보/단발 공시가 상단을 독점하지 않도록 보정)
+                    base_score = matched_pri + (2 if corp_cls == "Y" else 0)
                     link = f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={rcept_no}"
                     candidates.append((
-                        matched_pri,
+                        base_score,
                         rcept_dt,
                         rcept_no,
                         {
@@ -517,6 +568,10 @@ def collect_dart_disclosures(dart_api_key: str, start_time: datetime, end_time: 
                             "is_dart": True,
                             "force_sector": "M&A / 주요 공시",
                             "corp_name": corp_name,
+                            "stock_code": stock_code,
+                            "corp_cls": corp_cls,
+                            "corp_mcap_eok": 0,
+                            "base_pri": matched_pri,
                         },
                     ))
                 if len(items) < 100:
@@ -524,7 +579,31 @@ def collect_dart_disclosures(dart_api_key: str, start_time: datetime, end_time: 
             except Exception:
                 break
 
+    # 상위 20개 후보만 시총 병렬 조회 (0.5~1s, API 키 불필요) → 삼전급 담보/소각/대형 수주 최상단 보장!
     candidates.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
-    selected = [x[3] for x in candidates[:max_items]]
-    print(f"📥 [DART 핵심 공시] 후보 {len(candidates)}건 중 상위 {len(selected)}건 선별")
+    mcap_pool = candidates[:20]
+    codes = {it[3].get("stock_code", "") for it in mcap_pool if it[3].get("stock_code")}
+    mcap_map = {}
+    if codes:
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            futs = {ex.submit(_fetch_market_cap_eok, sc): sc for sc in codes}
+            for fut in as_completed(futs):
+                sc = futs[fut]
+                mcap_map[sc] = fut.result()
+
+    rescored = []
+    for base_score, rcept_dt, rcept_no, item in candidates:
+        mcap_eok = mcap_map.get(item.get("stock_code", ""), 0)
+        item["corp_mcap_eok"] = mcap_eok
+        mcap_lbl = _fmt_mcap_label(mcap_eok)
+        if mcap_lbl:
+            item["desc"] = f"{mcap_lbl} · {item['desc']}"
+        # 시총 가산: 5조+(+10) > 1조+(+6) > 5,000억+(+3) > 소형주(+0)
+        mcap_bonus = 10 if mcap_eok >= 50000 else (6 if mcap_eok >= 10000 else (3 if mcap_eok >= 5000 else 0))
+        # 소형주(5,000억 미만) 단순 주식담보제공계약은 핵심 공시 선별 순위를 최하위로 유지
+        rescored.append((base_score + mcap_bonus, rcept_dt, rcept_no, item))
+
+    rescored.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+    selected = [x[3] for x in rescored[:max_items]]
+    print(f"📥 [DART 핵심 공시] 후보 {len(candidates)}건 (시총 조회 {len(mcap_map)}종목) 중 상위 {len(selected)}건 선별")
     return selected

@@ -203,7 +203,11 @@ def curate_and_dedup_with_llm(
 
 [작업 4: today_issues — `{mode}` 핵심 5줄 요약]
 - `drop_ids`, `noise_drops`, `priced_in_items`를 제외한 살아남은 **신규** 기사 중 {curation_guide}
-- 우선순위: ① 구체 금액·수주·공시 ② 정부정책·법안·규제 ③ 글로벌 빅테크·관세·매크로 ④ 공급부족·가격급등 ⑤ 지정학·대형 M&A/IPO
+- **반드시 서로 다른 섹터 5개**로 다양하게 구성하세요. (같은 섹터 중복 금지)
+- **규모·파급력 우선순위 (장전·장후 공통)**:
+  - **1순위 (대형 테마/섹터 파급)**: 정부 대형 정책·인프라(전력망/HVDC·반도체 클러스터 등), 글로벌 빅테크·삼성전자·SK하이닉스·현대차·방산 대형주 등 **여러 관련주가 동반 부각될 큰 줄기**
+  - **2순위 (초대형 계약·대형주 공시)**: 수천억~조 단위 수주·공급계약·기술이전·법안 시행 및 **시총 1조원+ 초대형주 핵심 공시**(대형주 담보제공·소각·M&A 포함)
+  - **3순위 (중소형 개별주·소형 공시)**: 중소형 개별주 단일 납품·시총 5,000억원 미만 단발 `[DART공시]`(단순 소각·담보 등)는 **1·2순위가 부족할 때만** 채우세요.
 {prev_block}
 [후보 기사 목록]
 {chr(10).join(cand_lines)}
@@ -391,9 +395,11 @@ def curate_and_dedup_with_llm(
         cp["novelty"] = "priced_in" if idx in priced_in_set else "new"
         final_items.append(cp)
 
-    # TODAY ISSUE 검증 (실제 살아남은 신규 기사 URL만 100% 매칭; 기반영 제외 우선)
+    # TODAY ISSUE 검증 (실제 살아남은 신규 기사 URL만 100% 매칭; 기반영 제외 + 섹터당 최대 1건 강제)
     today_issues = []
     used_ti_ids = set()
+    used_ti_secs = set()
+    deferred_ti = []
     for ti in llm_res.get("today_issues", []):
         tid = ti.get("id")
         if not isinstance(tid, int) or not (1 <= tid <= valid_n):
@@ -402,18 +408,23 @@ def curate_and_dedup_with_llm(
             continue
         it = stage1_items[tid - 1]
         used_ti_ids.add(tid)
-        today_issues.append({
+        entry = {
             "hashtag": str(ti.get("hashtag", "")).strip() or f"#{it['sector'].replace(' ', '')}",
             "summary": str(ti.get("summary", "")).strip() or it["title"],
             "title": it["title"],
             "link": it["link"],
             "tier": it["tier"],
             "domain": it["domain"],
-        })
+        }
+        if it["sector"] in used_ti_secs:
+            deferred_ti.append(entry)
+            continue
+        used_ti_secs.add(it["sector"])
+        today_issues.append(entry)
         if len(today_issues) >= 5:
             break
 
-    # 만약 기반영 제외 후 5줄 미만이면 남은 상위 신규 기사로 보충
+    # 섹터 중복 제외 후 5줄 미만이면 남은 상위 신규 기사(다른 섹터 우선 → deferred)로 보충
     if len(today_issues) < 5 and final_items:
         used_links = {x["link"] for x in today_issues}
         for fb in _fallback_today_issues(final_items, max_n=8):
@@ -422,6 +433,13 @@ def curate_and_dedup_with_llm(
                 used_links.add(fb["link"])
                 if len(today_issues) >= 5:
                     break
+        if len(today_issues) < 5:
+            for entry in deferred_ti:
+                if entry["link"] not in used_links:
+                    today_issues.append(entry)
+                    used_links.add(entry["link"])
+                    if len(today_issues) >= 5:
+                        break
 
     meta = {
         "llm_called": True,

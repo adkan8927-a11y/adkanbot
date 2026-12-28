@@ -269,9 +269,18 @@ def route_and_rank(
     r_dom = _route_pool(domestic_items, float(th["domestic_route"]), {"해외 이슈"})
     r_for = _route_pool(foreign_items, float(th["foreign_route"]), set())
 
-    # 당일 DART 핵심 공시 병합 (M&A / 주요 공시 직통)
+    # 당일 DART 핵심 공시 병합 (M&A / 주요 공시 직통 — 시총 규모별 rank_score 차등!)
     for d_item in (dart_items or []):
         sec = d_item.get("force_sector", "M&A / 주요 공시")
+        mcap_eok = int(d_item.get("corp_mcap_eok", 0) or 0)
+        if mcap_eok >= 50000:      # 시총 5조원+ (삼전/하닉/현대차 등 대형주)
+            d_rank = 1.18
+        elif mcap_eok >= 10000:    # 시총 1조원+
+            d_rank = 1.12
+        elif mcap_eok >= 5000:     # 시총 5,000억원+
+            d_rank = 1.06
+        else:                      # 소형주/미확인 (본문 하단 보존, 상단 독점 방지)
+            d_rank = 0.94
         cp = dict(d_item)
         cp.update({
             "orig_sector": sec,
@@ -279,7 +288,7 @@ def route_and_rank(
             "matched_keyword": "DART공시",
             "sim_score": 0.90,
             "title_sim": 0.90,
-            "rank_score": 1.08,
+            "rank_score": d_rank,
             "tier": "T1",
             "domain": "dart.fss.or.kr",
             "has_catalyst": True,
