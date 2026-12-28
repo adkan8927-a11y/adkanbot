@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>당일 시황 분석 — 2026-12-28</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e14; --card: #131823; --card-alt: #181f2e; --border: rgba(255,255,255,0.09);
+      --text: #e8ecf4; --muted: #94a3b8; --dim: #64748b;
+      --up: #fb7185; --down: #60a5fa; --accent: #38bdf8; --gold: #fbbf24; --purple: #c084fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5; padding-bottom: 3rem;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1rem; }
+    header {
+      border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.15rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.75rem;
+    }
+    .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); }
+    h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 0.15rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
+    .hash-tag {
+      background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.28);
+      padding: 0.14rem 0.55rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .nav-btn {
+      font-size: 0.78rem; color: var(--text); text-decoration: none;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 0.35rem 0.7rem; border-radius: 8px; font-weight: 600;
+    }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* KPI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; margin-bottom: 1.25rem; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1rem; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .kpi-num { font-size: 1.02rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .kpi-drv { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
+    .kpi-flow { font-size: 0.79rem; color: #93c5fd; margin-top: 0.22rem; font-variant-numeric: tabular-nums; }
+
+    /* Section Title */
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin: 1.2rem 0 0.75rem; gap: 0.5rem; flex-wrap: wrap; }
+    .sec-title { font-size: 1.08rem; font-weight: 800; }
+    .sec-sub { font-size: 0.75rem; color: var(--dim); }
+
+    /* 한 장으로 보는 금일시황 — 3열 고정 반응형 그리드 */
+    .board-grid {
+      display: grid; gap: 0.85rem; align-items: start;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .board-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .board-hot { border-color: rgba(251,113,133,0.52); background: linear-gradient(160deg, rgba(251,113,133,0.08), var(--card) 55%); }
+    .board-down { border-color: rgba(96,165,250,0.3); background: linear-gradient(160deg, rgba(96,165,250,0.06), var(--card) 60%); }
+    .board-single { border-color: rgba(192,132,252,0.42); background: linear-gradient(160deg, rgba(192,132,252,0.06), var(--card) 60%); }
+
+    .b-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; padding-bottom: 0.42rem; border-bottom: 1px solid var(--border); }
+    .b-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+    .b-amt { font-size: 0.73rem; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .b-reason { font-size: 0.77rem; color: var(--muted); line-height: 1.42; }
+    .b-list { display: flex; flex-direction: column; gap: 0.28rem; margin-top: 0.1rem; }
+    .b-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+      font-size: 0.81rem; padding: 0.14rem 0;
+    }
+    .b-name { font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .b-metrics { display: inline-flex; align-items: baseline; gap: 0.32rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .b-rate { font-weight: 700; font-size: 0.79rem; }
+    .b-val { font-size: 0.73rem; color: var(--dim); min-width: 3.1rem; text-align: right; }
+    .b-empty { font-size: 0.76rem; color: var(--dim); }
+    .tri-up { color: var(--up); font-size: 0.65rem; margin-left: 0.18rem; }
+    .pm-dot { font-size: 0.68rem; margin-left: 0.18rem; }
+    .chart-dot { font-size: 0.68rem; margin-left: 0.2rem; opacity: 0.85; }
+    .hot-badge { background: #e11d48; color: #fff; font-size: 0.63rem; font-weight: 800; padding: 0.08rem 0.36rem; border-radius: 4px; }
+    .down-badge { background: rgba(96,165,250,0.18); color: #93c5fd; font-size: 0.63rem; font-weight: 700; padding: 0.08rem 0.36rem; border-radius: 4px; }
+
+    /* 개별주 인라인 접힘 */
+    .single-inline-list { gap: 0.22rem; }
+    .single-inline-fold {
+      border-radius: 7px; border: 1px solid transparent; transition: background 0.12s, border-color 0.12s;
+    }
+    .single-inline-fold:hover { background: rgba(255,255,255,0.03); }
+    .single-inline-fold[open] { background: var(--card-alt); border-color: rgba(192,132,252,0.3); padding: 0.22rem 0.45rem 0.45rem; }
+    .single-sum { cursor: pointer; list-style: none; padding: 0.18rem 0.15rem; }
+    .single-sum::-webkit-details-marker { display: none; }
+    .single-detail { margin-top: 0.28rem; padding-top: 0.28rem; border-top: 1px dashed var(--border); }
+    .single-reason { font-size: 0.77rem; color: #cbd5e1; line-height: 1.45; }
+    .hist-row { margin-top: 0.25rem; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    .hist-pill { background: rgba(255,255,255,0.05); color: var(--muted); font-size: 0.7rem; padding: 0.06rem 0.36rem; border-radius: 4px; }
+    .news-link { color: #7dd3fc; text-decoration: none; }
+    .news-link:hover { text-decoration: underline; }
+
+    /* 카드 내 대장주 차트 접힘 */
+    .card-chart-fold { margin-top: 0.2rem; padding-top: 0.4rem; border-top: 1px dashed var(--border); }
+    .card-chart-fold summary {
+      cursor: pointer; list-style: none; font-size: 0.75rem; font-weight: 600; color: var(--muted);
+      padding: 0.18rem 0.45rem; border-radius: 6px; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      display: inline-block;
+    }
+    .card-chart-fold summary::-webkit-details-marker { display: none; }
+    .card-chart-fold summary:hover { color: var(--accent); border-color: var(--accent); }
+    .chart-wrap { margin-top: 0.45rem; text-align: center; }
+    .chart-wrap img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+
+    /* Appendix folds */
+    .appendix-stack { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1.4rem; }
+    .appendix-fold { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.95rem; }
+    .appendix-fold summary { cursor: pointer; font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .sum-preview { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+    .appendix-list { list-style: none; margin-top: 0.5rem; padding-top: 0.45rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.32rem; font-size: 0.81rem; color: #cbd5e1; }
+    .st-code { color: var(--dim); font-size: 0.75rem; font-family: ui-monospace, monospace; }
+    .tag-pill { background: rgba(56,189,248,0.14); color: #7dd3fc; padding: 0.06rem 0.38rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+    .disc-pill { background: rgba(251,191,36,0.16); color: var(--gold); padding: 0.05rem 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; margin-right: 0.35rem; }
+
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.74rem; color: var(--dim); }
+
+    @media (max-width: 920px) {
+      .board-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .board-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">장마감 · 당일 시황 분석</div>
+        <h1>2026-12-28 (월)</h1>
+        <div class="tags"><span class="hash-tag">#보안주(정보)</span><span class="hash-tag">#제약·바이오</span><span class="hash-tag">#로봇</span></div>
+      </div>
+      <div class="nav-links">
+        <a class="nav-btn" href="../../index.html">🏠 대시보드</a>
+        <a class="nav-btn" href="./2026-12-28_스크리닝.html">📈 매매전 스크리닝</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid"><div class="kpi-card">  <div class="kpi-top"><span class="kpi-label">KOSPI</span>  <span class="kpi-num" style="color:#fb7185;">5,139.09(-2.05%)</span></div>  <div class="kpi-drv">美 대중 반도체 수출 규제 우려 속 반도체주 약세(-) / 개인 순매도(-)</div>  <div class="kpi-flow">개인이 2조1,603억 순매도, 외국인과 기관은 각 각 5,411억, 1조7,007억 순매수</div></div><div class="kpi-card">  <div class="kpi-top"><span class="kpi-label">KOSDAQ</span>  <span class="kpi-num" style="color:#60a5fa;">737.70(+0.06%)</span></div>  <div class="kpi-drv">외국인/기관 순매수(+) / 개인 순매도(-)</div>  <div class="kpi-flow">기관 +1,745억 · 외인 +1,869억 · 개인 -3,458억</div></div></section>
+
+    <div class="sec-head">
+      <h2 class="sec-title">🗺 한 장으로 보는 금일시황</h2>
+      <span class="sec-sub">▲ 상한가 · 🔁 장전 언급 · 📈 차트 포함(클릭) · 마감 17:02</span>
+    </div>
+    <section class="board-grid"><article class="board-card">  <div class="b-head">    <span class="b-title">제약 · 바이오 관련주</span>    <span class="b-amt">4,226억</span>  </div>  <p class="b-reason">AI 신약 사업 확대 및 JP모건 헬스케어 콘퍼런스 기대감 지속</p>  <div class="b-list"><div class="b-row"><span class="b-name">바이오톡스텍<span class="tri-up">▲</span></span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+31.73%</span><span class="b-val">91억</span></span></div><div class="b-row"><span class="b-name">소마젠<span class="tri-up">▲</span></span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+28.19%</span><span class="b-val">125억</span></span></div><div class="b-row"><span class="b-name">드림씨아이에스</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+25.03%</span><span class="b-val">134억</span></span></div><div class="b-row"><span class="b-name">지니너스</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+23.85%</span><span class="b-val">70억</span></span></div><div class="b-row"><span class="b-name">마크로젠</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+23.54%</span><span class="b-val">650억</span></span></div><div class="b-row"><span class="b-name">오리엔트바이오</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+17.92%</span><span class="b-val">31억</span></span></div><div class="b-row"><span class="b-name">바이오니아</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+17.24%</span><span class="b-val">106억</span></span></div><div class="b-row"><span class="b-name">메쥬</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+17.09%</span><span class="b-val">372억</span></span></div></div>  <details class="card-chart-fold"><summary>📈 대장주 차트 · 삼성에피스홀딩스 (+7.67% · 827억)</summary><div class="chart-wrap"><img src="../../charts/chart_surge_20261228_0126Z0_삼성에피스홀딩스.png" alt="삼성에피스홀딩스 차트"/></div></details></article><article class="board-card">  <div class="b-head">    <span class="b-title">희귀금속(희토류 등)</span>    <span class="b-amt">2,427억</span>  </div>  <p class="b-reason">美 반도체 수출통제 강화에 따른 中 희토류 수출 제한 가능성 부각</p>  <div class="b-list"><div class="b-row"><span class="b-name">LS에코에너지</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+21.40%</span><span class="b-val">1,562억</span></span></div><div class="b-row"><span class="b-name">유니온</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+18.66%</span><span class="b-val">139억</span></span></div><div class="b-row"><span class="b-name">현대비앤지스틸</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+18.08%</span><span class="b-val">449억</span></span></div><div class="b-row"><span class="b-name">삼화전자</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+12.50%</span><span class="b-val">37억</span></span></div><div class="b-row"><span class="b-name">티플랙스</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+11.23%</span><span class="b-val">141억</span></span></div><div class="b-row"><span class="b-name">노바텍</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+10.77%</span><span class="b-val">98억</span></span></div></div>  <details class="card-chart-fold"><summary>📈 대장주 차트 · LS에코에너지 (+21.40% · 1,562억)</summary><div class="chart-wrap"><img src="../../charts/chart_surge_20261228_229640_LS에코에너지.png" alt="LS에코에너지 차트"/></div></details></article><article class="board-card board-hot">  <div class="b-head">    <span class="b-title">보안주(정보)<span class="hot-badge">HOT</span></span>    <span class="b-amt">7,599억</span>  </div>  <p class="b-reason">삼성전자 등 국내·글로벌 해킹 여파 지속</p>  <div class="b-list"><div class="b-row"><span class="b-name">파라택시스이더리움<span class="tri-up">▲</span></span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+27.56%</span><span class="b-val">4억</span></span></div><div class="b-row"><span class="b-name">페스카로</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+20.17%</span><span class="b-val">925억</span></span></div><div class="b-row"><span class="b-name">휴네시온</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+19.59%</span><span class="b-val">80억</span></span></div><div class="b-row"><span class="b-name">이글루</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+16.33%</span><span class="b-val">495억</span></span></div><div class="b-row"><span class="b-name">안랩<span class="pm-dot" title="당일 장전 리포트 언급">🔁</span></span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+14.53%</span><span class="b-val">5,360억</span></span></div><div class="b-row"><span class="b-name">파이오링크</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+14.31%</span><span class="b-val">118억</span></span></div><div class="b-row"><span class="b-name">아톤</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+8.58%</span><span class="b-val">598억</span></span></div><div class="b-row"><span class="b-name">싸이버원</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+7.67%</span><span class="b-val">19억</span></span></div></div>  <details class="card-chart-fold"><summary>📈 대장주 차트 · 안랩 (+14.53% · 5,360억)</summary><div class="chart-wrap"><img src="../../charts/chart_surge_20261228_053800_안랩.png" alt="안랩 차트"/></div></details></article><article class="board-card">  <div class="b-head">    <span class="b-title">원격진료 · 비대면진료</span>    <span class="b-amt">969억</span>  </div>  <p class="b-reason">비대면진료 정식 시행 부각</p>  <div class="b-list"><div class="b-row"><span class="b-name">GC메디아이</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+8.41%</span><span class="b-val">969억</span></span></div></div>  <details class="card-chart-fold"><summary>📈 대장주 차트 · GC메디아이 (+8.41% · 969억)</summary><div class="chart-wrap"><img src="../../charts/chart_surge_20261228_032620_GC메디아이.png" alt="GC메디아이 차트"/></div></details></article><article class="board-card">  <div class="b-head">    <span class="b-title">손해보험 · 생명보험</span>    <span class="b-amt"></span>  </div>  <p class="b-reason">금융당국, 해약환급금 준비금 부담 약 40조 원 완화 및 배당 여력 확대 기대감</p>  <div class="b-list"><div class="b-empty">매칭 종목 없음</div></div>  </article><article class="board-card">  <div class="b-head">    <span class="b-title">2차전지 · 태양광에너지</span>    <span class="b-amt">723억</span>  </div>  <p class="b-reason">中, 내년 태양광·배터리 생산능력 통제 계 획 발표 · 관련주 상승</p>  <div class="b-list"><div class="b-row"><span class="b-name">나노신소재</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+11.17%</span><span class="b-val">319억</span></span></div><div class="b-row"><span class="b-name">알멕</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+8.82%</span><span class="b-val">184억</span></span></div><div class="b-row"><span class="b-name">강원에너지</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+8.82%</span><span class="b-val">93억</span></span></div><div class="b-row"><span class="b-name">지에프아이</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+8.07%</span><span class="b-val">14억</span></span></div><div class="b-row"><span class="b-name">엠플러스</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+7.41%</span><span class="b-val">112억</span></span></div></div>  <details class="card-chart-fold"><summary>📈 대장주 차트 · 나노신소재 (+11.17% · 319억)</summary><div class="chart-wrap"><img src="../../charts/chart_surge_20261228_121600_나노신소재.png" alt="나노신소재 차트"/></div></details></article><article class="board-card">  <div class="b-head">    <span class="b-title">로봇</span>    <span class="b-amt">2,735억</span>  </div>  <p class="b-reason">CES 2027 로봇 기대감 지속 · 관련주 상승</p>  <div class="b-list"><div class="b-row"><span class="b-name">KH바텍</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+12.73%</span><span class="b-val">1,702억</span></span></div><div class="b-row"><span class="b-name">다비오</span><span class="b-metrics"><span class="b-rate" style="color:#fb7185;">+5.75%</span><span class="b-val">1,033억</span></span></div></div>  <details class="card-chart-fold"><summary>📈 대장주 차트 · KH바텍 (+12.73% · 1,702억)</summary><div class="chart-wrap"><img src="../../charts/chart_surge_20261228_060720_KH바텍.png" alt="KH바텍 차트"/></div></details></article><article class="board-card board-down">  <div class="b-head">    <span class="b-title">반도체 관련주<span class="down-badge">하락</span></span>    <span class="b-amt"></span>  </div>  <p class="b-reason">美, 대중 반도체 수출통제 법안 발효 우려</p>  <div class="b-list"><div class="b-empty">매칭 종목 없음</div></div>  </article><article class="board-card board-single">  <div class="b-head">    <span class="b-title">개별주</span>    <span class="b-amt">8종목</span>  </div>  <p class="b-reason">종목 클릭 시 부각 이유 · 차트(📈) 표시</p>  <div class="b-list single-inline-list"><details class="single-inline-fold">  <summary class="b-row single-sum">    <span class="b-name">엠비디</span>    <span class="b-metrics">      <span class="b-rate" style="color:#fb7185;">+27.30%</span>      <span class="b-val">275억</span>    </span>  </summary>  <div class="single-detail">    <div class="single-reason">제약/바이오 관련주 상승 속 동물실험 대체 오가노이드 분야 지속 부각 · 급등</div>    <div class="hist-row"><span class="hist-pill">📜 `2026-07-31 위클리브리핑` 이력 있음</span></div>      </div></details><details class="single-inline-fold">  <summary class="b-row single-sum">    <span class="b-name">제논<span class="tri-up">▲</span><span class="chart-dot" title="차트 포함">📈</span></span>    <span class="b-metrics">      <span class="b-rate" style="color:#fb7185;">+22.47%</span>      <span class="b-val">2,457억</span>    </span>  </summary>  <div class="single-detail">    <div class="single-reason">키페어와 양자내성암호 기반 AI 플랫폼 공동개발 · 상한가, 신규 상장 이틀째 급등</div>    <div class="hist-row"><span class="hist-pill">📜 `2026-12-16 장전` 이력 있음</span> <span class="hist-pill">📜 `2026-11-03 장전` 이력 있음</span></div>    <div class="chart-wrap"><img src="../../charts/chart_surge_20261228_0158J0_제논.png" alt="제논 차트"/></div>  </div></details><details class="single-inline-fold">  <summary class="b-row single-sum">    <span class="b-name">아이빔테크놀로지</span>    <span class="b-metrics">      <span class="b-rate" style="color:#fb7185;">+20.23%</span>      <span class="b-val">32억</span>    </span>  </summary>  <div class="single-detail">    <div class="single-reason">의료기기테마 상승 속 AI 신약 생체 내 검증 플랫폼 개발 모멘텀 지속에 급등</div>    <div class="hist-row"><span class="hist-pill">📜 `2026-07-31 위클리브리핑` 이력 있음</span></div>      </div></details><details class="single-inline-fold">  <summary class="b-row single-sum">    <span class="b-name">오가노이드사이언스</span>    <span class="b-metrics">      <span class="b-rate" style="color:#fb7185;">+17.24%</span>      <span class="b-val">79억</span>    </span>  </summary>  <div class="single-detail">    <div class="single-reason">제약/바이오 관련주 상승 속 &#x27;ATORM-C&#x27; 방사선 직장염 임상 개시 모멘텀 지속 · 급등</div>          </div></details><details class="single-inline-fold">  <summary class="b-row single-sum">    <span class="b-name">지슨</span>    <span class="b-metrics">      <span class="b-rate" style="color:#fb7185;">+11.79%</span>      <span class="b-val">62억</span>    </span>  </summary>  <div class="single-detail">    <div class="single-reason">내년 흑자전환 전망 · 급등</div>    <div class="hist-row"><span class="hist-pill">📜 `2026-11-26 피드백` 이력 있음</span> <span class="hist-pill">📜 `2026-11-25 피드백` 이력 있음</span></div>      </div></details><details class="single-inline-fold">  <summary class="b-row single-sum">    <span class="b-name">인터엑스<span class="chart-dot" title="차트 포함">📈</span></span>    <span class="b-metrics">      <span class="b-rate" style="color:#fb7185;">+8.70%</span>      <span class="b-val">1,635억</span>    </span>  </summary>  <div class="single-detail">    <div class="single-reason">일부 스마트팩토리(스마트공장) 테마 상승 및 AI 기판 검사 솔루션, 삼성전자·SK하이닉스·마이크론…</div>        <div class="chart-wrap"><img src="../../charts/chart_surge_20261228_480200_인터엑스.png" alt="인터엑스 차트"/></div>  </div></details><details class="single-inline-fold">  <summary class="b-row single-sum">    <span class="b-name">루닛<span class="chart-dot" title="차트 포함">📈</span></span>    <span class="b-metrics">      <span class="b-rate" style="color:#fb7185;">+8.53%</span>      <span class="b-val">446억</span>    </span>  </summary>  <div class="single-detail">    <div class="single-reason">제약/바이오 관련주 상승 속 이집트 국가 유방암 검진 사업 수주 소식에 급등</div>    <div class="hist-row"><span class="hist-pill">📜 `2026-12-27 주말` 이력 있음</span> <span class="hist-pill">📜 `2026-11-19 피드백` 이력 있음</span></div>    <div class="chart-wrap"><img src="../../charts/chart_surge_20261228_328130_루닛.png" alt="루닛 차트"/></div>  </div></details><details class="single-inline-fold">  <summary class="b-row single-sum">    <span class="b-name">아이엠바이오로직스</span>    <span class="b-metrics">      <span class="b-rate" style="color:#fb7185;">+8.19%</span>      <span class="b-val">108억</span>    </span>  </summary>  <div class="single-detail">    <div class="single-reason">제약/바이오 관련주 상승 속 주요 파이프라인 임상 결과 기대감 · 급등</div>          </div></details></div></article></section>
+
+    <section class="appendix-stack"><details class="appendix-fold"><summary>🚀 신고가 Top 5 (전체 12건) <span class="sum-preview">— 바이오톡스텍 · 소마젠 · 마크로젠 · 휴네시온 · 이글루</span></summary><ul class="appendix-list"><li><b>바이오톡스텍</b> <span class="st-code">(086040 +29.91%)</span> — <span class="tag-pill">[제약·바이오]</span></li><li><b>소마젠</b> <span class="st-code">(950200 +29.78%)</span> — <span class="tag-pill">[제약·바이오]</span></li><li><b>마크로젠</b> <span class="st-code">(038290 +27.44%)</span> — 제약/바이오 관련주 및 원격진료/비대면진료(U-Healthcare)</li><li><b>휴네시온</b> <span class="st-code">(290270 +19.59%)</span> — <span class="tag-pill">[보안주(정보)]</span></li><li><b>이글루</b> <span class="st-code">(067920 +15.63%)</span> — <span class="tag-pill">[보안주(정보)]</span></li></ul></details><details class="appendix-fold"><summary>📋 주요공시 핵심 Top 5 (전체 17건)</summary><ul class="appendix-list"><li><span class="disc-pill">수주</span><b>현대로템</b> <span class="st-code">(064350)</span> — 방위사업청과 3,728.74억원 공급계약(K2전차 4차 양산(해병대))</li><li><span class="disc-pill">수주</span><b>SNT에너지</b> <span class="st-code">(100840)</span> — HYUNDAI ENGINEERING CO.,LTD.와 1,173.20억원(최근매출액대비…</li><li><span class="disc-pill">수주</span><b>SNT홀딩 스</b> <span class="st-code">(036530)</span> — 자회사 SNT에너지, HYUNDAI ENGINEERING CO.,LTD.와 1,173.20억원…</li><li><span class="disc-pill">수주</span><b>디아이</b> <span class="st-code">(003160)</span> — Samsung (China) Semiconductor Co.Ltd와 210.00억원…</li><li><span class="disc-pill">소각</span><b>디오</b> <span class="st-code">(039840)</span> — 보통주 635,000주 소각 결정</li></ul></details><details class="appendix-fold"><summary>💧 초저유동성 상한가/급등 (3건 · 거래대금 30억 미만)</summary><ul class="appendix-list"><li><b>유니온머티리얼</b> <span class="st-code">(047400)</span> <span style="color:#fb7185;font-weight:700;">+29.92%</span> · 18억 — 美 반도체 수출통제 강화에 따른 中 희토류 수출 제 한 가능성 부각 · 희귀금속(희토류 등) 테마…</li><li><b>한국첨단솔루션</b> <span class="st-code">(223310)</span> <span style="color:#fb7185;font-weight:700;">+29.86%</span> · 16억 — 양자내성 암호 메일 서비스 출시 · 상한가</li><li><b>범양건영</b> <span class="st-code">(002410)</span> <span style="color:#60a5fa;font-weight:700;">-96.74%</span> · 9억 — <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9XbjNaTHN0X0dmUktZS1BkMGRib2NnN2xIU05CVTRXdDdGQWlqd3dER3FlLUJ2ZVdybTdaMzNGN2xpVy02WnY5MXhHWDNnVVNrbm90Wkl6Zk01WXfSAWBBVV95cUxPQW54eU1ELVk2b2YtRkE0bWg2djVUbklVZGYzRkFrcEYzMlhYYlRkWThzOUlNLTBZZDA2dHVjOC0xNWMtWVlPbE14SUZwNk1HVVQwcEhFM05Nc1dzc3NWQnA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">[특징주] 상장폐지 앞둔 범양건영, 정리매매 첫날 95%↓ &rarr;</a></li></ul></details></section>
+
+    <footer>
+      키움 0700 증시요약(1~6) + 마감체크 + KRX 마감 시세 통합 · 생성일시: 2026-12-28 17:20
+    </footer>
+  </div>
+</body>
+</html>
