@@ -293,15 +293,39 @@ def send_telegram_alert(report_md: str, today_issues: list, report_date: str, mo
 
     message = "\n".join(msg_lines)[:3900]
     api_url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
-    for cid in chat_ids:
-        try:
-            r = requests.post(api_url, json={"chat_id": cid, "text": message, "disable_web_page_preview": True}, timeout=10)
-            if r.status_code == 200:
-                print(f"✅ 텔레그램 알림 전송 성공 ({cid})")
-            else:
-                print(f"❌ 텔레그램 전송 실패 ({cid}): HTTP {r.status_code}")
-        except Exception as e:
-            print(f"⚠️ 텔레그램 전송 오류 ({cid}): {e}")
+    for idx, cid in enumerate(chat_ids):
+        if idx > 0:
+            time.sleep(0.4)
+        for attempt in range(1, 4):
+            try:
+                r = requests.post(
+                    api_url,
+                    json={"chat_id": cid, "text": message, "disable_web_page_preview": True},
+                    timeout=15,
+                )
+                if r.status_code == 200:
+                    print(f"✅ 텔레그램 알림 전송 성공 ({cid})" + (f" [재시도 {attempt}/3]" if attempt > 1 else ""))
+                    break
+                body_snip = (r.text or "").replace(bot_token, "***")[:180]
+                if r.status_code == 429 or r.status_code >= 500:
+                    wait_sec = 1.5 * attempt
+                    if r.status_code == 429:
+                        try:
+                            wait_sec = max(wait_sec, float(r.json().get("parameters", {}).get("retry_after", wait_sec)))
+                        except Exception:
+                            pass
+                    print(f"⚠️ 텔레그램 일시 오류 ({cid}, HTTP {r.status_code}, 시도 {attempt}/3): {body_snip}")
+                    if attempt < 3:
+                        time.sleep(min(wait_sec, 10.0))
+                        continue
+                else:
+                    print(f"❌ 텔레그램 전송 실패 ({cid}): HTTP {r.status_code} | {body_snip}")
+                    break
+            except Exception as e:
+                err_msg = str(e).replace(bot_token, "***")
+                print(f"⚠️ 텔레그램 전송 오류 ({cid}, 시도 {attempt}/3): {err_msg}")
+                if attempt < 3:
+                    time.sleep(1.5 * attempt)
 
 
 def run_pipeline(
