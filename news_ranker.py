@@ -37,7 +37,28 @@ CATALYST_PAT = re.compile(
 )
 
 FINANCIAL_AMT_PAT = re.compile(r"\d+(?:,\d+)*(?:\.\d+)?\s*(?:조|억|만)?\s*(?:원|달러|弗|엔|유로)")
+# 블랙스완 돌발 지정학 위기 직통 패스트트랙 (국가명 고정 없이 주요국·중동 산유국 위기 포착)
+GEO_CRISIS_PAT = re.compile(
+    r"(공습|폭격|침공|군사\s*작전|군사시설\s*파괴|선전포고|전쟁\s*발발|전면전|해상\s*봉쇄|송유관\s*피격|원유\s*시설\s*공격|유엔\s*안보리|외교관\s*추방|계엄)"
+)
+GEO_MAJOR_ACTOR_PAT = re.compile(
+    r"(미국|美|미군|트럼프|(?<![가-힣])미(?=[,\s·\-])|중국|中|(?<![가-힣])중(?=[,\s·\-])|러시아|(?<![가-힣])러(?=[,\s·\-])|"
+    r"대만|북한|중동|이란|이스라엘|사우디|UAE|카타르|이라크|예멘|후티|원유|유가|송유관|해협|호르무즈|홍해|OPEC|나토|NATO|유엔|안보리)"
+)
 TIER_RANK = {"T1": 1, "S": 2, "T2": 3, "T3": 4, "T4": 5}
+
+
+def _geopolitics_bypass_sector(title: str) -> str:
+    t = title or ""
+    if not (GEO_CRISIS_PAT.search(t) and GEO_MAJOR_ACTOR_PAT.search(t)):
+        return ""
+    if any(k in t for k in ("원유", "유가", "송유관", "OPEC", "정유시설")):
+        return "원자재"
+    if any(k in t for k in ("우크라", "러시아")) and not any(k in t for k in ("쿠바", "중국", "中", "중동", "이란", "사우디")):
+        return "국제 - 유럽"
+    if any(k in t for k in ("대만 침공", "대만 해협", "남중국해")):
+        return "미중패권전쟁"
+    return "국제 - 그외"
 
 
 def is_content_hard_cut(title: str) -> bool:
@@ -264,6 +285,29 @@ def route_and_rank(
                     "has_catalyst": cat_flag,
                 })
                 routed[final_sec].append(cp)
+            else:
+                # 블랙스완 지정학 위기 바이패스: 주요국(미·중·러)·중동 산유국 급변 사태는 T1/T2에 한해 임베딩 컷 통과
+                geo_sec = _geopolitics_bypass_sector(n.get("title", ""))
+                if geo_sec:
+                    tier, dom = classify_publisher(
+                        n.get("link", ""), n.get("originallink", ""), geo_sec, pub_cfg, n.get("domain_hint", "")
+                    )
+                    if tier in ("T1", "T2"):
+                        tw = float(tier_weights.get(tier, 0.0))
+                        eff_sc = max(max_sc, 0.66)
+                        cp = dict(n)
+                        cp.update({
+                            "orig_sector": geo_sec,
+                            "sector": geo_sec,
+                            "matched_keyword": "지정학위기_직통",
+                            "sim_score": max_sc,
+                            "rank_score": eff_sc + tw + cat_bonus,
+                            "tier": tier,
+                            "domain": dom,
+                            "has_catalyst": True,
+                            "geo_bypass": True,
+                        })
+                        routed[geo_sec].append(cp)
         return routed
 
     r_dom = _route_pool(domestic_items, float(th["domestic_route"]), {"해외 이슈"})
@@ -327,6 +371,8 @@ def route_and_rank(
         for i, it in enumerate(merged):
             if it.get("is_dart"):
                 it["title_sim"] = 0.90
+            elif it.get("geo_bypass"):
+                it["title_sim"] = max(it.get("sim_score", 0.0), 0.66)
             elif sec not in ("기타", "해외 이슈") and sec_kw_embs is not None:
                 sc2 = float(torch.max(torch.matmul(t_embs[i], sec_kw_embs.T)))
                 min_t2 = float(th["title_verify_rule"]) if it["sector"] != it["orig_sector"] else float(th["title_verify"])
